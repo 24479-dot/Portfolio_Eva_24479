@@ -9,12 +9,14 @@
 
     <title>Portefólio | Eva Guedelha</title>
 
-    <link rel="stylesheet" href="./style.css?v=37">
+    <link rel="stylesheet" href="./style.css?v=38">
 </head>
 
 <body>
 
-    <!-- CABEÇALHO -->
+    <!-- =====================================
+         CABEÇALHO E NAVEGAÇÃO
+    ====================================== -->
 
     <header class="cabecalho">
 
@@ -27,10 +29,11 @@
 
     </header>
 
-
     <main>
 
-        <!-- TÍTULO PRINCIPAL -->
+        <!-- =====================================
+             LOGÓTIPO PRINCIPAL
+        ====================================== -->
 
         <section id="inicio" class="inicio">
 
@@ -38,26 +41,23 @@
                 Portefólio de Eva Guedelha
             </h1>
 
-            <!--
-                TÍTULO EM SVG PARA MÁXIMA NITIDEZ.
+            <div class="logo-topo">
 
-                Colocar portfolio.svg na pasta imagens.
+                <img
+                    src="./imagens/logotipo_portefolio.png"
+                    alt="Logótipo Portefólio de Eva Guedelha"
+                    class="logo-portefolio"
+                    fetchpriority="high"
+                >
 
-                Se ainda não existir, o navegador
-                utiliza temporariamente portfolio.png.
-            -->
-
-            <img
-                src="./imagens/portfolio.svg"
-                alt="Portefólio de Eva Guedelha"
-                class="imagem-titulo"
-                onerror="this.onerror=null;this.src='./imagens/portfolio.png';"
-            >
+            </div>
 
         </section>
 
 
-        <!-- SOBRE MIM -->
+        <!-- =====================================
+             SOBRE MIM
+        ====================================== -->
 
         <section id="sobre" class="sobre">
 
@@ -94,7 +94,7 @@
                     o Adobe Illustrator e Photoshop.
                 </p>
 
-                <!-- PROGRAMAS -->
+                <!-- PROGRAMAS UTILIZADOS -->
 
                 <div class="programas">
 
@@ -123,7 +123,9 @@
         </section>
 
 
-        <!-- CONTACTOS -->
+        <!-- =====================================
+             CONTACTOS
+        ====================================== -->
 
         <section id="contactos" class="contactos">
 
@@ -146,6 +148,7 @@
                         alt=""
                         class="icone-contacto"
                     >
+
                     <span>e.sanha_</span>
                 </a>
 
@@ -160,6 +163,7 @@
                         alt=""
                         class="icone-contacto"
                     >
+
                     <span>962900535</span>
                 </a>
 
@@ -174,6 +178,7 @@
                         alt=""
                         class="icone-contacto"
                     >
+
                     <span>evaguedelha@gmail.com</span>
                 </a>
 
@@ -182,9 +187,13 @@
         </section>
 
 
-        <!-- EXPERIÊNCIA AR -->
+        <!-- =====================================
+             EXPERIÊNCIA AR
+        ====================================== -->
 
         <section id="experiencia-ar" class="experiencia-ar">
+
+            <!-- ESTRELA PARA O RECONHECIMENTO -->
 
             <div class="zona-trigger">
 
@@ -208,6 +217,8 @@
 
             </div>
 
+            <!-- TEXTO DA EXPERIÊNCIA -->
+
             <h2>Scan me!</h2>
 
             <p>
@@ -215,7 +226,7 @@
                 descobre o que acontece!
             </p>
 
-            <!-- ACESSO À EXPERIÊNCIA AR -->
+            <!-- BOTÃO DE ACESSO À EXPERIÊNCIA -->
 
             <a
                 href="./ar.html?v=35"
@@ -229,7 +240,9 @@
         </section>
 
 
-        <!-- GALERIA DE ILUSTRAÇÕES -->
+        <!-- =====================================
+             GALERIA
+        ====================================== -->
 
         <section
             id="galeria"
@@ -280,8 +293,8 @@
 
                     <img
                         src="./imagens/estrela clara.png"
-                        class="decoracao estrela-galeria-2"
                         alt=""
+                        class="decoracao estrela-galeria-2"
                     >
 
                 </div>
@@ -337,6 +350,8 @@
         </section>
 
     </main>
+
+    <!-- JAVASCRIPT DO PORTEFÓLIO -->
 
     <script src="./script.js"></script>
 
