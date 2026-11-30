@@ -100,7 +100,6 @@ h2 {
 
     width: 100%;
     padding: 22px 20px 0;
-
     background: white;
 }
 
@@ -123,7 +122,6 @@ h2 {
 
 .menu a {
     color: white;
-
     font-size: 18px;
     font-weight: 700;
     line-height: 1.35;
@@ -153,7 +151,7 @@ h2 {
 }
 
 /* =========================================
-   5. PÁGINA INICIAL SIMPLIFICADA
+   5. PÁGINA INICIAL
 ========================================= */
 
 .inicio {
@@ -188,7 +186,7 @@ h2 {
 .logo-portefolio {
     display: block;
 
-    width: 60%;
+    width: 65%;
     max-width: 900px;
     height: auto;
 
@@ -227,7 +225,6 @@ h2 {
 
 .boas-vindas p {
     max-width: 900px;
-
     color: #536f96;
 
     font-size: clamp(17px, 1.8vw, 25px);
@@ -239,34 +236,50 @@ h2 {
 
 /* =========================================
    8. SOBRE MIM
+   LARGURA TOTAL E ALINHAMENTO HORIZONTAL
 ========================================= */
 
 .sobre {
-    width: 90%;
-    max-width: 1000px;
+    width: calc(100% - 40px);
+    max-width: none;
 
     margin: 0 auto;
 
     display: grid;
-    grid-template-columns: 52% minmax(0, 1fr);
+
+    grid-template-columns:
+        minmax(0, 0.95fr)
+        minmax(0, 1.05fr);
 
     align-items: center;
-    gap: 18px;
 
-    padding: 55px 0 45px;
+    gap: clamp(35px, 5vw, 100px);
+
+    padding: 55px 0 65px;
 }
+
+/* FOTOGRAFIA À ESQUERDA */
 
 .fotografia {
     position: relative;
+
     width: 100%;
     min-width: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .foto-eva {
+    display: block;
+
     width: 100%;
+    max-height: 650px;
     height: auto;
 
     object-fit: contain;
+    object-position: center;
 
     border: none;
     outline: none;
@@ -274,40 +287,55 @@ h2 {
     background: transparent;
 }
 
+/* TEXTO À DIREITA */
+
 .apresentacao {
     width: 100%;
     min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    text-align: left;
 }
 
 .apresentacao h2 {
     font-family: "Shrikhand", Georgia, serif;
 
-    font-size: clamp(28px, 3.5vw, 45px);
+    font-size: clamp(38px, 4vw, 60px);
     font-weight: normal;
     line-height: 1.15;
 
-    margin-bottom: 12px;
+    margin-bottom: 22px;
 }
 
 .apresentacao p {
-    font-size: clamp(12px, 1.25vw, 16px);
-    font-weight: bold;
-    line-height: 1.5;
+    width: 100%;
+    max-width: 760px;
+
+    font-size: clamp(16px, 1.35vw, 21px);
+    font-weight: 600;
+    line-height: 1.65;
 
     overflow-wrap: break-word;
 }
 
+/* PROGRAMAS */
+
 .programas {
     display: flex;
+    justify-content: flex-start;
     align-items: center;
 
-    gap: 9px;
-    margin-top: 15px;
+    gap: 15px;
+    margin-top: 24px;
 }
 
 .programa-icone {
-    width: 37px;
-    height: 37px;
+    width: 42px;
+    height: 42px;
     object-fit: contain;
 }
 
@@ -494,7 +522,6 @@ h2 {
 
     display: flex;
     flex-direction: column;
-
     gap: 8px;
 }
 
@@ -510,8 +537,10 @@ h2 {
 
 .imagem-galeria > img:first-child {
     display: block;
+
     width: 100%;
     height: 100%;
+
     object-fit: cover;
 }
 
@@ -571,18 +600,37 @@ h2 {
         font-size: 18px;
     }
 
+    /* SOBRE MIM */
+
     .sobre {
-        grid-template-columns: 51% minmax(0, 1fr);
-        gap: 12px;
+        width: calc(100% - 32px);
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+
+        gap: 24px;
+        padding: 40px 0 45px;
+    }
+
+    .apresentacao h2 {
+        font-size: 38px;
+        margin-bottom: 12px;
     }
 
     .apresentacao p {
-        font-size: clamp(11px, 1.7vw, 14px);
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .programas {
+        gap: 10px;
+        margin-top: 14px;
     }
 
     .programa-icone {
-        width: 32px;
-        height: 32px;
+        width: 35px;
+        height: 35px;
     }
 
     .contactos {
@@ -629,8 +677,8 @@ h2 {
     .menu a {
         font-size: 15px;
         line-height: 1.35;
-
         padding: 9px 5px;
+
         white-space: normal;
     }
 
@@ -653,7 +701,6 @@ h2 {
     .boas-vindas h1 {
         font-size: clamp(29px, 7vw, 38px);
         letter-spacing: -0.5px;
-
         margin-bottom: 15px;
     }
 
@@ -665,35 +712,51 @@ h2 {
     /* SOBRE MIM */
 
     .sobre {
-        width: 90%;
+        width: calc(100% - 30px);
 
-        grid-template-columns:
-            52% minmax(0, 1fr);
+        display: flex;
+        flex-direction: column;
 
         align-items: center;
-        gap: 7px;
+        gap: 24px;
 
-        padding: 28px 0 20px;
+        padding: 30px 0 40px;
+    }
+
+    .fotografia {
+        width: 100%;
+    }
+
+    .foto-eva {
+        width: 100%;
+        max-height: none;
+        object-fit: contain;
+    }
+
+    .apresentacao {
+        width: 100%;
+        align-items: flex-start;
+        text-align: left;
     }
 
     .apresentacao h2 {
-        font-size: clamp(18px, 5vw, 27px);
-        margin-bottom: 5px;
+        font-size: 38px;
+        margin-bottom: 12px;
     }
 
     .apresentacao p {
-        font-size: clamp(8px, 2.35vw, 11px);
-        line-height: 1.3;
+        font-size: 16px;
+        line-height: 1.6;
     }
 
     .programas {
-        gap: 4px;
-        margin-top: 6px;
+        gap: 12px;
+        margin-top: 18px;
     }
 
     .programa-icone {
-        width: 23px;
-        height: 23px;
+        width: 38px;
+        height: 38px;
     }
 
     /* CONTACTOS */
@@ -705,7 +768,6 @@ h2 {
     .barra-contactos {
         padding: 14px 12px;
         margin-bottom: 12px;
-
         border-radius: 28px;
     }
 
@@ -756,7 +818,6 @@ h2 {
     .galeria {
         width: 82%;
         gap: 6px;
-
         margin: 10px auto 30px;
     }
 
@@ -805,21 +866,33 @@ h2 {
         font-size: 14px;
     }
 
+    /* SOBRE MIM */
+
     .sobre {
-        gap: 6px;
+        width: calc(100% - 24px);
+        gap: 20px;
     }
 
     .apresentacao h2 {
-        font-size: 18px;
+        font-size: 34px;
     }
 
     .apresentacao p {
-        font-size: 8px;
+        font-size: 15px;
     }
 
     .programa-icone {
-        width: 21px;
-        height: 21px;
+        width: 35px;
+        height: 35px;
+    }
+
+    .contacto {
+        font-size: 12px;
+    }
+
+    .icone-contacto {
+        width: 18px;
+        height: 18px;
     }
 
     .galeria {
