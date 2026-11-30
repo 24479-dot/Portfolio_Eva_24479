@@ -13,7 +13,7 @@
 }
 
 /* =========================================
-   2. CORES E DEGRADÉS
+   2. CORES
 ========================================= */
 
 :root {
@@ -54,7 +54,7 @@ html {
 
 body {
     width: 100%;
-    background-color: var(--branco);
+    background: var(--branco);
     color: var(--azul-escuro);
     font-family: Arial, sans-serif;
     overflow-x: hidden;
@@ -65,7 +65,7 @@ main {
 }
 
 section {
-    scroll-margin-top: 30px;
+    scroll-margin-top: 40px;
 }
 
 img {
@@ -75,7 +75,7 @@ img {
 
 h1,
 h2 {
-    font-family: "Shrikhand", cursive;
+    margin: 0;
 }
 
 .sr-only {
@@ -95,15 +95,17 @@ h2 {
 ========================================= */
 
 .cabecalho {
+    position: relative;
+    z-index: 20;
+
     width: 100%;
     padding: 22px 20px 0;
+
+    background: white;
 }
 
 .menu {
     width: 100%;
-    max-width: none;
-
-    margin: 0 auto;
 
     display: flex;
     justify-content: space-evenly;
@@ -116,13 +118,11 @@ h2 {
     border-radius: 50px;
 
     box-shadow:
-        0 8px 24px rgba(32, 58, 88, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        0 8px 24px rgba(32, 58, 88, 0.16);
 }
 
 .menu a {
-    color: var(--branco);
-    font-family: Arial, sans-serif;
+    color: white;
 
     font-size: 18px;
     font-weight: 700;
@@ -136,8 +136,8 @@ h2 {
     padding: 6px 10px;
 
     transition:
-        color 0.25s ease,
-        transform 0.25s ease;
+        transform 0.25s ease,
+        color 0.25s ease;
 }
 
 .menu a:hover,
@@ -147,44 +147,49 @@ h2 {
 }
 
 .menu a:focus-visible {
-    outline: 2px solid rgba(255, 255, 255, 0.7);
+    outline: 2px solid white;
     outline-offset: 4px;
     border-radius: 5px;
 }
 
 /* =========================================
-   5. LOGÓTIPO DO PORTEFÓLIO
-   TAMANHO REDUZIDO E CENTRADO
+   5. PÁGINA INICIAL SIMPLIFICADA
 ========================================= */
 
 .inicio {
     width: 100%;
-    margin: 0;
 
-    padding: 25px 0 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 52px 20px 75px;
+
+    background: #FFFFFF;
+    text-align: center;
 }
 
-/* ÁREA DO LOGÓTIPO */
+/* =========================================
+   6. LOGÓTIPO
+========================================= */
 
 .logo-topo {
     width: 100%;
-    max-width: none;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-    margin: 0 auto;
+    margin: 0 auto 25px;
     padding: 0 20px;
 }
-
-/* IMAGEM DO LOGÓTIPO */
 
 .logo-portefolio {
     display: block;
 
-    width: 78%;
-    max-width: 1100px;
+    width: 60%;
+    max-width: 900px;
     height: auto;
 
     object-fit: contain;
@@ -193,21 +198,47 @@ h2 {
     margin: 0 auto;
 }
 
-/*
-   ANTES:
-   O logótipo ocupava quase 100%
-   da largura do ecrã.
+/* =========================================
+   7. TEXTO DE BOAS-VINDAS
+========================================= */
 
-   AGORA:
-   Ocupa 78%, com um limite
-   máximo de 1100px.
+.boas-vindas {
+    width: 100%;
+    max-width: 1100px;
 
-   Assim fica centrado, menor
-   e com mais espaço nas laterais.
-*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+.boas-vindas h1 {
+    color: var(--azul-escuro);
+
+    font-family: Arial, sans-serif;
+    font-size: clamp(32px, 4vw, 58px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1px;
+
+    margin: 0 0 22px;
+}
+
+.boas-vindas p {
+    max-width: 900px;
+
+    color: #536f96;
+
+    font-size: clamp(17px, 1.8vw, 25px);
+    font-weight: 400;
+    line-height: 1.6;
+
+    margin: 0;
+}
 
 /* =========================================
-   6. SOBRE MIM
+   8. SOBRE MIM
 ========================================= */
 
 .sobre {
@@ -220,12 +251,10 @@ h2 {
     grid-template-columns: 52% minmax(0, 1fr);
 
     align-items: center;
-    gap: 12px;
+    gap: 18px;
 
-    padding: 10px 0 25px;
+    padding: 55px 0 45px;
 }
-
-/* FOTOGRAFIA */
 
 .fotografia {
     position: relative;
@@ -234,8 +263,6 @@ h2 {
 }
 
 .foto-eva {
-    display: block;
-
     width: 100%;
     height: auto;
 
@@ -244,11 +271,8 @@ h2 {
     border: none;
     outline: none;
     box-shadow: none;
-    border-radius: 0;
     background: transparent;
 }
-
-/* TEXTO */
 
 .apresentacao {
     width: 100%;
@@ -256,51 +280,48 @@ h2 {
 }
 
 .apresentacao h2 {
-    font-size: clamp(24px, 3.5vw, 45px);
-    line-height: 1.1;
+    font-family: "Shrikhand", Georgia, serif;
 
-    margin-bottom: 6px;
+    font-size: clamp(28px, 3.5vw, 45px);
+    font-weight: normal;
+    line-height: 1.15;
+
+    margin-bottom: 12px;
 }
 
 .apresentacao p {
     font-size: clamp(12px, 1.25vw, 16px);
     font-weight: bold;
-    line-height: 1.3;
+    line-height: 1.5;
+
     overflow-wrap: break-word;
 }
-
-/* PROGRAMAS */
 
 .programas {
     display: flex;
     align-items: center;
-    gap: 9px;
 
-    margin-top: 8px;
+    gap: 9px;
+    margin-top: 15px;
 }
 
 .programa-icone {
     width: 37px;
     height: 37px;
-
     object-fit: contain;
 }
 
 /* =========================================
-   7. CONTACTOS
+   9. CONTACTOS
 ========================================= */
 
 .contactos {
     width: 100%;
-    padding: 26px 20px 28px;
+    padding: 28px 20px 35px;
 }
-
-/* BARRA CONTACTOS */
 
 .barra-contactos {
     width: 100%;
-    max-width: none;
-
     margin: 0 auto 18px;
 
     display: flex;
@@ -313,38 +334,31 @@ h2 {
     border-radius: 50px;
 
     box-shadow:
-        0 8px 24px rgba(32, 58, 88, 0.15),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        0 8px 24px rgba(32, 58, 88, 0.15);
 }
 
 .barra-contactos h2 {
-    color: var(--branco);
+    color: white;
 
+    font-family: "Shrikhand", Georgia, serif;
     font-size: 28px;
     font-weight: normal;
     line-height: 1.2;
 
     text-align: center;
-    letter-spacing: 0.4px;
 }
-
-/* LISTA */
 
 .lista-contactos {
     width: 100%;
-    max-width: none;
-
     margin: 0 auto;
 
     display: flex;
     justify-content: center;
     align-items: stretch;
-
     flex-wrap: wrap;
+
     gap: 14px;
 }
-
-/* CONTACTOS INDIVIDUAIS */
 
 .contacto {
     display: flex;
@@ -358,44 +372,35 @@ h2 {
 
     color: var(--azul-escuro);
 
-    font-size: 14px;
-    font-weight: bold;
-
-    text-decoration: none;
-    text-align: center;
-
     background: rgba(173, 213, 240, 0.18);
     border: 2px solid rgba(32, 58, 88, 0.12);
     border-radius: 18px;
 
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+
     transition:
         transform 0.25s ease,
-        box-shadow 0.25s ease,
         background-color 0.25s ease;
 }
 
 .contacto:hover,
 .contacto:focus-visible {
     transform: translateY(-2px);
-
-    background: rgba(173, 213, 240, 0.28);
-
-    box-shadow:
-        0 8px 18px rgba(32, 58, 88, 0.12);
+    background: rgba(173, 213, 240, 0.30);
 }
-
-/* ÍCONES */
 
 .icone-contacto {
     width: 24px;
     height: 24px;
-
     object-fit: contain;
     flex-shrink: 0;
 }
 
 /* =========================================
-   8. EXPERIÊNCIA AR
+   10. EXPERIÊNCIA AR
 ========================================= */
 
 .experiencia-ar {
@@ -405,49 +410,41 @@ h2 {
     flex-direction: column;
     align-items: center;
 
-    padding: 30px 15px 20px;
-
+    padding: 45px 15px 35px;
     text-align: center;
 }
 
-/* ESTRELA TARGET */
-
 .zona-trigger {
     position: relative;
-
     width: min(58%, 480px);
     max-width: 90vw;
 }
 
 .imagem-trigger {
     display: block;
-
     width: 100%;
     height: auto;
-
     object-fit: contain;
 }
 
-/* TEXTOS */
-
 .experiencia-ar h2 {
-    font-size: clamp(27px, 3.5vw, 42px);
-    line-height: 1.1;
+    color: var(--azul-escuro);
 
-    margin-top: 0;
+    font-family: "Shrikhand", Georgia, serif;
+    font-size: clamp(27px, 3.5vw, 42px);
+    font-weight: normal;
+    line-height: 1.2;
 }
 
 .experiencia-ar p {
     max-width: 380px;
 
-    margin-top: 3px;
-
     font-size: 12px;
     font-weight: bold;
-    line-height: 1.3;
-}
+    line-height: 1.4;
 
-/* BOTÃO AR */
+    margin-top: 5px;
+}
 
 .botao-experiencia {
     display: inline-flex;
@@ -460,8 +457,8 @@ h2 {
     margin-top: 20px;
     padding: 14px 28px;
 
-    background-color: var(--azul-escuro);
-    color: var(--branco);
+    color: white;
+    background: var(--degrade-barra);
 
     border: 2px solid var(--azul-escuro);
     border-radius: 30px;
@@ -472,14 +469,11 @@ h2 {
     font-size: 14px;
     font-weight: bold;
 
-    transition:
-        background-color 0.25s ease,
-        transform 0.25s ease;
+    transition: transform 0.25s ease;
 }
 
 .botao-experiencia:hover,
 .botao-experiencia:focus-visible {
-    background-color: var(--azul-medio);
     transform: translateY(-2px);
 }
 
@@ -489,15 +483,7 @@ h2 {
 }
 
 /* =========================================
-   9. ESTRELAS DECORATIVAS
-========================================= */
-
-.decoracao {
-    display: none;
-}
-
-/* =========================================
-   10. GALERIA
+   11. GALERIA
 ========================================= */
 
 .galeria {
@@ -512,8 +498,6 @@ h2 {
     gap: 8px;
 }
 
-/* MOLDURAS */
-
 .imagem-galeria {
     position: relative;
 
@@ -521,28 +505,20 @@ h2 {
     min-width: 0;
 
     border: 4px solid var(--azul-escuro);
-    background-color: var(--branco);
+    background: white;
 }
-
-/* IMAGENS */
 
 .imagem-galeria > img:first-child {
     display: block;
-
     width: 100%;
     height: 100%;
-
     object-fit: cover;
 }
-
-/* IMAGENS HORIZONTAIS */
 
 .imagem-1,
 .imagem-4 {
     aspect-ratio: 1.6 / 1;
 }
-
-/* IMAGENS LADO A LADO */
 
 .linha-duas {
     width: 100%;
@@ -560,7 +536,7 @@ h2 {
 }
 
 /* =========================================
-   11. TABLETS
+   12. TABLETS
 ========================================= */
 
 @media (max-width: 900px) {
@@ -579,33 +555,25 @@ h2 {
         padding: 5px;
     }
 
-    /* LOGÓTIPO */
-
     .inicio {
-        padding: 22px 0 12px;
-    }
-
-    .logo-topo {
-        padding: 0 15px;
+        padding: 45px 18px 60px;
     }
 
     .logo-portefolio {
-        width: 85%;
-        max-width: none;
+        width: 78%;
     }
 
-    /* SOBRE MIM */
+    .boas-vindas h1 {
+        font-size: clamp(30px, 5vw, 46px);
+    }
+
+    .boas-vindas p {
+        font-size: 18px;
+    }
 
     .sobre {
-        grid-template-columns:
-            51% minmax(0, 1fr);
-
+        grid-template-columns: 51% minmax(0, 1fr);
         gap: 12px;
-        padding: 5px 0 18px;
-    }
-
-    .apresentacao h2 {
-        font-size: clamp(24px, 3.5vw, 36px);
     }
 
     .apresentacao p {
@@ -617,14 +585,8 @@ h2 {
         height: 32px;
     }
 
-    /* CONTACTOS */
-
     .contactos {
-        padding: 22px 16px 20px;
-    }
-
-    .barra-contactos {
-        padding: 16px 18px;
+        padding: 22px 16px 25px;
     }
 
     .barra-contactos h2 {
@@ -633,16 +595,7 @@ h2 {
 
     .contacto {
         min-width: 210px;
-        font-size: 13px;
     }
-
-    /* EXPERIÊNCIA AR */
-
-    .zona-trigger {
-        width: min(62%, 420px);
-    }
-
-    /* GALERIA */
 
     .galeria {
         width: 84%;
@@ -650,7 +603,7 @@ h2 {
 }
 
 /* =========================================
-   12. TELEMÓVEIS
+   13. TELEMÓVEIS
 ========================================= */
 
 @media (max-width: 600px) {
@@ -668,10 +621,6 @@ h2 {
             repeat(2, minmax(0, 1fr));
 
         gap: 6px 8px;
-
-        width: 100%;
-        max-width: none;
-
         padding: 14px 10px;
 
         border-radius: 28px;
@@ -682,26 +631,35 @@ h2 {
         line-height: 1.35;
 
         padding: 9px 5px;
-
         white-space: normal;
-        text-align: center;
     }
 
-    /* LOGÓTIPO */
+    /* PÁGINA INICIAL */
 
     .inicio {
-        padding: 20px 0 10px;
+        padding: 40px 15px 55px;
     }
 
     .logo-topo {
-        width: 100%;
-        padding: 0 10px;
+        padding: 0 3px;
+        margin-bottom: 22px;
     }
 
     .logo-portefolio {
         width: 94%;
         max-width: none;
-        height: auto;
+    }
+
+    .boas-vindas h1 {
+        font-size: clamp(29px, 7vw, 38px);
+        letter-spacing: -0.5px;
+
+        margin-bottom: 15px;
+    }
+
+    .boas-vindas p {
+        font-size: 16px;
+        line-height: 1.55;
     }
 
     /* SOBRE MIM */
@@ -715,22 +673,17 @@ h2 {
         align-items: center;
         gap: 7px;
 
-        padding: 3px 0 16px;
-    }
-
-    .foto-eva {
-        width: 100%;
-        height: auto;
+        padding: 28px 0 20px;
     }
 
     .apresentacao h2 {
         font-size: clamp(18px, 5vw, 27px);
-        margin-bottom: 3px;
+        margin-bottom: 5px;
     }
 
     .apresentacao p {
         font-size: clamp(8px, 2.35vw, 11px);
-        line-height: 1.25;
+        line-height: 1.3;
     }
 
     .programas {
@@ -746,12 +699,13 @@ h2 {
     /* CONTACTOS */
 
     .contactos {
-        padding: 18px 10px 16px;
+        padding: 18px 10px 20px;
     }
 
     .barra-contactos {
         padding: 14px 12px;
         margin-bottom: 12px;
+
         border-radius: 28px;
     }
 
@@ -762,7 +716,6 @@ h2 {
     .lista-contactos {
         flex-direction: column;
         align-items: stretch;
-
         gap: 10px;
     }
 
@@ -782,7 +735,7 @@ h2 {
     /* EXPERIÊNCIA AR */
 
     .experiencia-ar {
-        padding: 28px 10px 12px;
+        padding: 30px 10px 20px;
     }
 
     .zona-trigger {
@@ -795,7 +748,7 @@ h2 {
     }
 
     .experiencia-ar p {
-        font-size: 10px;
+        font-size: 11px;
     }
 
     /* GALERIA */
@@ -817,7 +770,7 @@ h2 {
 }
 
 /* =========================================
-   13. TELEMÓVEIS PEQUENOS
+   14. TELEMÓVEIS PEQUENOS
 ========================================= */
 
 @media (max-width: 380px) {
@@ -836,22 +789,23 @@ h2 {
         padding: 8px 3px;
     }
 
-    /* LOGÓTIPO */
-
-    .logo-topo {
-        padding: 0 8px;
+    .inicio {
+        padding-top: 35px;
     }
 
     .logo-portefolio {
         width: 96%;
     }
 
-    /* SOBRE MIM */
+    .boas-vindas h1 {
+        font-size: 27px;
+    }
+
+    .boas-vindas p {
+        font-size: 14px;
+    }
 
     .sobre {
-        grid-template-columns:
-            52% minmax(0, 1fr);
-
         gap: 6px;
     }
 
@@ -868,32 +822,13 @@ h2 {
         height: 21px;
     }
 
-    /* CONTACTOS */
-
-    .contacto {
-        font-size: 12px;
-    }
-
-    .icone-contacto {
-        width: 18px;
-        height: 18px;
-    }
-
-    /* EXPERIÊNCIA AR */
-
-    .zona-trigger {
-        width: 67%;
-    }
-
-    /* GALERIA */
-
     .galeria {
         width: 82%;
     }
 }
 
 /* =========================================
-   14. ACESSIBILIDADE
+   15. ACESSIBILIDADE
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
