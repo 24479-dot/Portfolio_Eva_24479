@@ -9,12 +9,13 @@
 
     <title>Portefólio | Eva Guedelha</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./style.css?v=37">
 </head>
 
 <body>
 
     <!-- CABEÇALHO -->
+
     <header class="cabecalho">
 
         <nav class="menu" aria-label="Menu principal">
@@ -27,38 +28,49 @@
     </header>
 
 
-    <!-- CONTEÚDO PRINCIPAL -->
     <main>
 
-        <!-- PÁGINA INICIAL -->
+        <!-- TÍTULO PRINCIPAL -->
+
         <section id="inicio" class="inicio">
 
             <h1 class="sr-only">
                 Portefólio de Eva Guedelha
             </h1>
 
+            <!--
+                TÍTULO EM SVG PARA MÁXIMA NITIDEZ.
+
+                Colocar portfolio.svg na pasta imagens.
+
+                Se ainda não existir, o navegador
+                utiliza temporariamente portfolio.png.
+            -->
+
             <img
-                src="imagens/portfolio.png"
-                alt="Portefólio"
+                src="./imagens/portfolio.svg"
+                alt="Portefólio de Eva Guedelha"
                 class="imagem-titulo"
+                onerror="this.onerror=null;this.src='./imagens/portfolio.png';"
             >
 
         </section>
 
 
         <!-- SOBRE MIM -->
+
         <section id="sobre" class="sobre">
 
             <div class="fotografia">
 
                 <img
-                    src="imagens/Eva foto.png"
-                    alt="Fotografia da Eva Guedelha"
+                    src="./imagens/Eva foto.png"
+                    alt="Fotografia de Eva Guedelha"
                     class="foto-eva"
                 >
 
                 <img
-                    src="imagens/estrela clara.png"
+                    src="./imagens/estrela clara.png"
                     alt=""
                     class="decoracao estrela-foto"
                 >
@@ -82,23 +94,24 @@
                     o Adobe Illustrator e Photoshop.
                 </p>
 
-                <!-- PROGRAMAS UTILIZADOS -->
+                <!-- PROGRAMAS -->
+
                 <div class="programas">
 
                     <img
-                        src="imagens/Krita.png"
+                        src="./imagens/Krita.png"
                         alt="Krita"
                         class="programa-icone"
                     >
 
                     <img
-                        src="imagens/illustrator.png"
+                        src="./imagens/illustrator.png"
                         alt="Adobe Illustrator"
                         class="programa-icone"
                     >
 
                     <img
-                        src="imagens/Photoshop.png"
+                        src="./imagens/Photoshop.png"
                         alt="Adobe Photoshop"
                         class="programa-icone"
                     >
@@ -111,6 +124,7 @@
 
 
         <!-- CONTACTOS -->
+
         <section id="contactos" class="contactos">
 
             <div class="barra-contactos">
@@ -120,6 +134,7 @@
             <div class="lista-contactos">
 
                 <!-- INSTAGRAM -->
+
                 <a
                     class="contacto"
                     href="https://www.instagram.com/e.sanha_/"
@@ -127,39 +142,38 @@
                     rel="noopener noreferrer"
                 >
                     <img
-                        src="imagens/insta.png"
+                        src="./imagens/insta.png"
                         alt=""
                         class="icone-contacto"
                     >
-
                     <span>e.sanha_</span>
                 </a>
 
                 <!-- TELEMÓVEL -->
+
                 <a
                     class="contacto"
                     href="tel:+351962900535"
                 >
                     <img
-                        src="imagens/telemovel.png"
+                        src="./imagens/telemovel.png"
                         alt=""
                         class="icone-contacto"
                     >
-
                     <span>962900535</span>
                 </a>
 
                 <!-- EMAIL -->
+
                 <a
                     class="contacto"
                     href="mailto:evaguedelha@gmail.com"
                 >
                     <img
-                        src="imagens/email.png"
+                        src="./imagens/email.png"
                         alt=""
                         class="icone-contacto"
                     >
-
                     <span>evaguedelha@gmail.com</span>
                 </a>
 
@@ -169,76 +183,45 @@
 
 
         <!-- EXPERIÊNCIA AR -->
+
         <section id="experiencia-ar" class="experiencia-ar">
 
-            <!-- ESTRELA PARA RECONHECIMENTO -->
             <div class="zona-trigger">
 
                 <img
-                    src="imagens/Eva Desenho.png"
+                    src="./imagens/Eva Desenho.png"
                     alt="Estrela com a personagem da Eva, utilizada como marcador de realidade aumentada"
                     class="imagem-trigger"
                 >
 
                 <img
-                    src="imagens/estrela clara.png"
+                    src="./imagens/estrela clara.png"
                     alt=""
                     class="decoracao estrela-ar-1"
                 >
 
                 <img
-                    src="imagens/estrela escura.png"
+                    src="./imagens/estrela escura.png"
                     alt=""
                     class="decoracao estrela-ar-2"
                 >
 
             </div>
 
-            <!-- TEXTO -->
             <h2>Scan me!</h2>
 
             <p>
-                Aponta a câmara para a estrela e descobre
-                o que acontece!
+                Aponta a câmara para a estrela e
+                descobre o que acontece!
             </p>
 
-            <!-- NOVO BOTÃO PARA ABRIR A EXPERIÊNCIA AR -->
+            <!-- ACESSO À EXPERIÊNCIA AR -->
+
             <a
-                href="https://24479-dot.github.io/Portfolio_Eva_24479/ar.html?v=35"
+                href="./ar.html?v=35"
+                class="botao-experiencia"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Abrir experiência de realidade aumentada"
-                style="
-                    display: inline-flex;
-                    align-items: center;
-                    justify-content: center;
-                    gap: 8px;
-                    margin-top: 20px;
-                    padding: 14px 28px;
-                    max-width: 90%;
-                    min-height: 48px;
-                    background-color: #203A58;
-                    color: #FFFFFF;
-                    border: 2px solid #203A58;
-                    border-radius: 30px;
-                    text-decoration: none;
-                    text-align: center;
-                    font-family: Arial, sans-serif;
-                    font-size: 14px;
-                    font-weight: bold;
-                    letter-spacing: 0.3px;
-                    transition:
-                        background-color 0.3s ease,
-                        transform 0.3s ease;
-                "
-                onmouseover="
-                    this.style.backgroundColor='#436D98';
-                    this.style.transform='translateY(-2px)';
-                "
-                onmouseout="
-                    this.style.backgroundColor='#203A58';
-                    this.style.transform='translateY(0)';
-                "
             >
                 Abrir experiência AR ✦
             </a>
@@ -247,6 +230,7 @@
 
 
         <!-- GALERIA DE ILUSTRAÇÕES -->
+
         <section
             id="galeria"
             class="galeria"
@@ -254,16 +238,17 @@
         >
 
             <!-- PRIMEIRA ILUSTRAÇÃO -->
+
             <div class="imagem-galeria imagem-1">
 
                 <img
-                    src="imagens/ilustracao 3.png"
-                    loading="lazy"
+                    src="./imagens/ilustracao 3.png"
                     alt="Ilustração digital de Eva Guedelha"
+                    loading="lazy"
                 >
 
                 <img
-                    src="imagens/estrela clara.png"
+                    src="./imagens/estrela clara.png"
                     class="decoracao estrela-galeria-1"
                     alt=""
                 >
@@ -272,14 +257,15 @@
 
 
             <!-- SEGUNDA LINHA -->
+
             <div class="linha-duas">
 
                 <div class="imagem-galeria imagem-2">
 
                     <img
-                        src="imagens/ilustracao 5.png"
-                        loading="lazy"
+                        src="./imagens/ilustracao 5.png"
                         alt="Ilustração digital de Eva Guedelha"
+                        loading="lazy"
                     >
 
                 </div>
@@ -287,13 +273,13 @@
                 <div class="imagem-galeria imagem-3">
 
                     <img
-                        src="imagens/ilustracao 4.png"
-                        loading="lazy"
+                        src="./imagens/ilustracao 4.png"
                         alt="Ilustração digital de Eva Guedelha"
+                        loading="lazy"
                     >
 
                     <img
-                        src="imagens/estrela clara.png"
+                        src="./imagens/estrela clara.png"
                         class="decoracao estrela-galeria-2"
                         alt=""
                     >
@@ -304,32 +290,34 @@
 
 
             <!-- TERCEIRA LINHA -->
+
             <div class="imagem-galeria imagem-4">
 
                 <img
-                    src="imagens/ilustracao 6.jpg"
-                    loading="lazy"
+                    src="./imagens/ilustracao 6.jpg"
                     alt="Ilustração digital de Eva Guedelha"
+                    loading="lazy"
                 >
 
                 <img
-                    src="imagens/estrela escura.png"
-                    class="decoracao estrela-galeria-3"
+                    src="./imagens/estrela escura.png"
                     alt=""
+                    class="decoracao estrela-galeria-3"
                 >
 
             </div>
 
 
             <!-- QUARTA LINHA -->
+
             <div class="linha-duas">
 
                 <div class="imagem-galeria imagem-5">
 
                     <img
-                        src="imagens/ilustracao 2.png"
-                        loading="lazy"
+                        src="./imagens/ilustracao 2.png"
                         alt="Ilustração digital de Eva Guedelha"
+                        loading="lazy"
                     >
 
                 </div>
@@ -337,9 +325,9 @@
                 <div class="imagem-galeria imagem-6">
 
                     <img
-                        src="imagens/ilustracao 1.png"
-                        loading="lazy"
+                        src="./imagens/ilustracao 1.png"
                         alt="Ilustração digital de Eva Guedelha"
+                        loading="lazy"
                     >
 
                 </div>
@@ -350,7 +338,7 @@
 
     </main>
 
-    <script src="script.js"></script>
+    <script src="./script.js"></script>
 
 </body>
 </html>
