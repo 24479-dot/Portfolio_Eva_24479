@@ -75,24 +75,27 @@ h2 {
 
 /* =========================================
    4. CABEÇALHO E MENU
+   NOVA BARRA MAIS LARGA E LEGÍVEL
 ========================================= */
 
 .cabecalho {
     width: 100%;
-    padding: 18px 5% 0;
+    padding: 22px 20px 0;
 }
 
 .menu {
     width: 100%;
-    max-width: 1000px;
+    max-width: none;
+
     margin: 0 auto;
 
     display: flex;
     justify-content: space-evenly;
     align-items: center;
-    gap: 12px;
 
-    padding: 13px 18px;
+    gap: 20px;
+
+    padding: 19px 24px;
 
     background-color: var(--azul-escuro);
     border-radius: 50px;
@@ -101,19 +104,37 @@ h2 {
 .menu a {
     color: var(--branco);
     font-family: Arial, sans-serif;
-    font-size: 13px;
-    font-weight: bold;
+
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.3px;
+
     text-decoration: none;
+    text-align: center;
     white-space: nowrap;
+
+    padding: 5px 10px;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
 }
 
 .menu a:hover,
 .menu a:focus-visible {
-    text-decoration: underline;
+    color: var(--azul-claro);
+    transform: translateY(-2px);
+}
+
+.menu a:focus-visible {
+    outline: 2px solid var(--azul-claro);
+    outline-offset: 4px;
+    border-radius: 5px;
 }
 
 /* =========================================
-   5. TÍTULO PORTFÓLIO
+   5. TÍTULO PORTEFÓLIO
 ========================================= */
 
 .inicio {
@@ -231,7 +252,6 @@ h2 {
     align-items: center;
 
     padding: 7px 16px;
-
     background-color: var(--azul-escuro);
     border-radius: 50px;
 }
@@ -264,7 +284,6 @@ h2 {
     gap: 5px;
 
     min-width: 0;
-
     color: var(--azul-escuro);
     font-size: 12px;
     font-weight: bold;
@@ -300,7 +319,7 @@ h2 {
     text-align: center;
 }
 
-/* ESTRELA / TRIGGER */
+/* ESTRELA / TARGET */
 
 .zona-trigger {
     position: relative;
@@ -355,7 +374,6 @@ h2 {
 .galeria {
     width: 82%;
     max-width: 900px;
-
     margin: 15px auto 45px;
 
     display: flex;
@@ -414,8 +432,20 @@ h2 {
 
 @media (max-width: 900px) {
 
+    /* MENU */
+
+    .cabecalho {
+        padding: 18px 16px 0;
+    }
+
+    .menu {
+        gap: 10px;
+        padding: 15px 12px;
+    }
+
     .menu a {
-        font-size: 12px;
+        font-size: 15px;
+        padding: 5px;
     }
 
     .inicio {
@@ -460,22 +490,33 @@ h2 {
 
 @media (max-width: 600px) {
 
-    /* MENU */
+    /* MENU RESPONSIVO */
 
     .cabecalho {
-        padding: 15px 5% 0;
+        padding: 12px 10px 0;
     }
 
     .menu {
-        flex-wrap: nowrap;
-        justify-content: space-evenly;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
 
-        gap: 5px;
-        padding: 10px 7px;
+        gap: 4px 8px;
+
+        width: 100%;
+        max-width: none;
+
+        padding: 12px 10px;
+        border-radius: 25px;
     }
 
     .menu a {
-        font-size: clamp(8px, 2.2vw, 11px);
+        font-size: 14px;
+        line-height: 1.35;
+
+        padding: 9px 5px;
+
+        white-space: normal;
+        text-align: center;
     }
 
     /* TÍTULO */
@@ -506,7 +547,6 @@ h2 {
         height: auto;
 
         object-fit: contain;
-
         border: none;
     }
 
@@ -602,17 +642,20 @@ h2 {
 
 @media (max-width: 380px) {
 
+    /* MENU */
+
     .cabecalho {
-        padding: 12px 5% 0;
+        padding: 10px 8px 0;
     }
 
     .menu {
-        gap: 3px;
-        padding: 9px 6px;
+        gap: 2px 6px;
+        padding: 10px 7px;
     }
 
     .menu a {
-        font-size: 8px;
+        font-size: 13px;
+        padding: 8px 3px;
     }
 
     .inicio {
@@ -663,5 +706,9 @@ h2 {
 
     html {
         scroll-behavior: auto;
+    }
+
+    .menu a {
+        transition: none;
     }
 }
