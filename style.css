@@ -13,35 +13,62 @@
 }
 
 /* =========================================
-   2. PALETA CROMÁTICA
+   2. CORES E DEGRADÉS
 ========================================= */
 
 :root {
     --azul-escuro: #203A58;
-    --azul-medio: #3e648d;
+    --azul-profundo: #102C49;
+    --azul-medio: #4775A0;
     --azul-claro: #AED5F0;
-    --azul-muito-claro: #d9ecfb;
+    --azul-suave: #E8F4FC;
     --branco: #FFFFFF;
 
-    --degrade-barra: linear-gradient(
+    /*
+       DEGRADÉ ÚNICO PARA TODAS AS BARRAS:
+       MENU, CONTACTOS E BOTÕES
+    */
+
+    --degrade-principal: linear-gradient(
         90deg,
-        #18375a 0%,
-        #2f557d 45%,
-        #6d97c2 100%
+        #203A58 0%,
+        #3F678E 50%,
+        #6F9BC8 100%
     );
 
-    --degrade-barra-suave: linear-gradient(
+    /*
+       DEGRADÉ PARA AS CÁPSULAS ESCURAS
+    */
+
+    --degrade-capsula: linear-gradient(
         90deg,
-        #1d3d61 0%,
-        #3c648d 48%,
-        #7ea9d3 100%
+        #173756 0%,
+        #254A70 55%,
+        #35628D 100%
+    );
+
+    /*
+       DEGRADÉ DO FUNDO:
+       BRANCO ATÉ AZUL-ESCURO
+    */
+
+    --degrade-fundo: linear-gradient(
+        to bottom,
+        #FFFFFF 0%,
+        #F7FBFF 12%,
+        #EAF5FE 27%,
+        #D4E9F9 42%,
+        #B3D6F0 58%,
+        #83B4D8 73%,
+        #497CA5 87%,
+        #203A58 100%
     );
 
     --sombra-suave:
-        0 8px 30px rgba(32, 58, 88, 0.12);
+        0 8px 26px rgba(32, 58, 88, 0.13);
 
     --sombra-media:
-        0 12px 35px rgba(32, 58, 88, 0.20);
+        0 12px 30px rgba(32, 58, 88, 0.20);
 }
 
 /* =========================================
@@ -56,7 +83,7 @@
 
 html {
     scroll-behavior: smooth;
-    background: #0e659f;
+    background: var(--azul-escuro);
 }
 
 body {
@@ -65,19 +92,11 @@ body {
 
     color: var(--azul-escuro);
     font-family: Arial, sans-serif;
-    overflow-x: hidden;
 
-    background: linear-gradient(
-        to bottom,
-        #ffffff 0%,
-        #f5faff 15%,
-        #d9efff 35%,
-        #8dd0ff 55%,
-        #3db5ff 80%,
-        #0e659f 100%
-    );
-
+    background: var(--degrade-fundo);
     background-repeat: no-repeat;
+
+    overflow-x: hidden;
 }
 
 main {
@@ -104,20 +123,8 @@ h2 {
     color: white;
 }
 
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-
 /* =========================================
-   4. MENU PRINCIPAL
+   4. CABEÇALHO
 ========================================= */
 
 .cabecalho {
@@ -130,56 +137,79 @@ h2 {
     background: transparent;
 }
 
+/* BARRA PRINCIPAL */
+
 .menu {
     width: 100%;
     max-width: 1600px;
     margin: 0 auto;
 
     display: flex;
-    justify-content: space-evenly;
+    justify-content: space-between;
     align-items: center;
 
-    gap: 20px;
-    padding: 18px 30px;
+    gap: 16px;
+    padding: 12px 16px;
 
-    background: var(--degrade-barra);
-    border-radius: 60px;
+    background: var(--degrade-principal);
+    border-radius: 999px;
 
     box-shadow: var(--sombra-suave);
 }
 
+/* CÁPSULAS DO MENU */
+
 .menu a {
-    position: relative;
+    flex: 1;
+    min-width: 0;
+    min-height: 58px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px 15px;
 
     color: white;
-    font-size: clamp(16px, 1.3vw, 21px);
-    font-weight: 700;
-    line-height: 1.35;
-    letter-spacing: 0.3px;
+    background: var(--degrade-capsula);
 
-    text-decoration: none;
+    font-family: "Shrikhand", Georgia, serif;
+    font-size: clamp(16px, 1.35vw, 21px);
+    font-weight: 400;
+    line-height: 1.25;
+
     text-align: center;
+    text-decoration: none;
     white-space: nowrap;
 
-    padding: 12px 22px;
-    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 4px 10px rgba(17, 38, 65, 0.16);
 
     transition:
         transform 0.25s ease,
-        background-color 0.25s ease,
-        color 0.25s ease;
+        filter 0.25s ease,
+        box-shadow 0.25s ease;
 }
+
+/* INTERAÇÃO */
 
 .menu a:hover,
 .menu a:focus-visible {
-    color: white;
-    background: rgba(255, 255, 255, 0.16);
     transform: translateY(-2px);
+    filter: brightness(1.16);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 8px 16px rgba(17, 38, 65, 0.22);
 }
 
 .menu a:focus-visible {
     outline: 2px solid white;
-    outline-offset: 4px;
+    outline-offset: 3px;
 }
 
 /* =========================================
@@ -194,7 +224,7 @@ h2 {
     align-items: center;
     justify-content: center;
 
-    padding: 65px 30px 90px;
+    padding: 48px 30px 60px;
 
     background: transparent;
     text-align: center;
@@ -202,6 +232,7 @@ h2 {
 
 /* =========================================
    6. LOGÓTIPO
+   MAIOR E MAIS DESTACADO
 ========================================= */
 
 .logo-topo {
@@ -211,15 +242,18 @@ h2 {
     justify-content: center;
     align-items: center;
 
-    margin: 0 auto 30px;
+    margin: 0 auto 15px;
     padding: 0 20px;
 }
 
 .logo-portefolio {
     display: block;
 
-    width: 50%;
-    max-width: 900px;
+    /* ANTES: 50% */
+    /* AGORA: 62% */
+
+    width: 62%;
+    max-width: 1000px;
     height: auto;
 
     object-fit: contain;
@@ -234,7 +268,7 @@ h2 {
 
 .boas-vindas {
     width: 85%;
-    max-width: 1100px;
+    max-width: 950px;
 
     display: flex;
     flex-direction: column;
@@ -245,25 +279,41 @@ h2 {
 
 .boas-vindas h1 {
     color: var(--azul-escuro);
+
     font-family: Arial, sans-serif;
 
-    font-size: clamp(32px, 4vw, 60px);
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -1.3px;
+    /* MAIS PEQUENO QUE O ANTERIOR */
 
-    margin: 0 0 22px;
+    font-size: clamp(30px, 3.2vw, 48px);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.8px;
+
+    margin-bottom: 15px;
 }
 
+/* LINHA DECORATIVA */
+
+.linha-boas-vindas {
+    width: 125px;
+    height: 4px;
+
+    margin-bottom: 19px;
+
+    background: var(--degrade-principal);
+    border-radius: 20px;
+}
+
+/* DESCRIÇÃO */
+
 .boas-vindas p {
-    max-width: 800px;
-    color: #536f96;
+    max-width: 760px;
 
-    font-size: clamp(18px, 1.8vw, 25px);
+    color: #536F96;
+
+    font-size: clamp(17px, 1.55vw, 22px);
     font-weight: 400;
-    line-height: 1.7;
-
-    margin: 0;
+    line-height: 1.65;
 }
 
 /* =========================================
@@ -273,6 +323,7 @@ h2 {
 .sobre {
     width: calc(100% - 60px);
     max-width: 1600px;
+
     margin: 0 auto;
 
     display: grid;
@@ -284,7 +335,7 @@ h2 {
     align-items: center;
     gap: clamp(35px, 5vw, 100px);
 
-    padding: 55px 0 30px;
+    padding: 45px 0 28px;
 }
 
 /* FOTOGRAFIA */
@@ -296,8 +347,8 @@ h2 {
     min-width: 0;
 
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
 }
 
 .foto-eva {
@@ -315,11 +366,9 @@ h2 {
     box-shadow: none;
 
     background: transparent;
-
-    transition: transform 0.4s ease;
 }
 
-/* TEXTO DE APRESENTAÇÃO */
+/* APRESENTAÇÃO */
 
 .apresentacao {
     width: 100%;
@@ -327,7 +376,6 @@ h2 {
 
     display: flex;
     flex-direction: column;
-
     align-items: flex-start;
     justify-content: center;
 
@@ -335,17 +383,17 @@ h2 {
 }
 
 .apresentacao h2 {
-    font-family: "Shrikhand", Georgia, serif;
+    color: var(--azul-escuro);
 
+    font-family: "Shrikhand", Georgia, serif;
     font-size: clamp(48px, 5.6vw, 82px);
-    font-weight: normal;
+    font-weight: 400;
     line-height: 1.15;
 
-    color: var(--azul-escuro);
     margin-bottom: 25px;
 }
 
-/* LINHA DECORATIVA */
+/* LINHA DO TÍTULO */
 
 .apresentacao h2::after {
     content: "";
@@ -355,14 +403,8 @@ h2 {
     height: 5px;
     margin-top: 15px;
 
+    background: var(--degrade-principal);
     border-radius: 10px;
-
-    background: linear-gradient(
-        90deg,
-        #203A58,
-        #6d97c2,
-        #AED5F0
-    );
 }
 
 /* TEXTO */
@@ -371,6 +413,8 @@ h2 {
     width: 100%;
     max-width: 760px;
 
+    color: var(--azul-escuro);
+
     font-size: clamp(18px, 1.9vw, 28px);
     font-weight: 600;
     line-height: 1.65;
@@ -378,12 +422,12 @@ h2 {
     overflow-wrap: break-word;
 }
 
-/* ÍCONES DOS PROGRAMAS */
+/* PROGRAMAS */
 
 .programas {
     display: flex;
-    justify-content: flex-start;
     align-items: center;
+    justify-content: flex-start;
     flex-wrap: wrap;
 
     gap: 22px;
@@ -411,6 +455,7 @@ h2 {
 
 /* =========================================
    9. CONTACTOS
+   MESMO DEGRADÉ DO MENU
 ========================================= */
 
 .contactos {
@@ -418,90 +463,106 @@ h2 {
     max-width: 1600px;
 
     margin: 0 auto;
-    padding: 5px 0 32px;
+    padding: 5px 0 28px;
 }
 
-/* BARRA CONTACTOS */
+/* BARRA EXTERIOR */
 
-.barra-contactos {
+.contactos-horizontal {
     width: 100%;
-
-    margin: 0 auto 16px;
+    min-height: 78px;
 
     display: flex;
-    justify-content: center;
     align-items: center;
 
-    padding: 13px 24px;
+    gap: 14px;
+    padding: 10px 12px;
 
-    background: var(--degrade-barra-suave);
-    border-radius: 60px;
+    background: var(--degrade-principal);
+    border-radius: 999px;
 
     box-shadow: var(--sombra-suave);
 }
 
-.barra-contactos h2 {
-    color: white;
+/* CÁPSULA DO TÍTULO */
 
-    font-family: "Shrikhand", Georgia, serif;
-    font-size: clamp(23px, 2.2vw, 30px);
+.titulo-contactos {
+    flex: 0 0 auto;
 
-    font-weight: normal;
-    line-height: 1.2;
-    text-align: center;
-}
-
-/* LISTA DE CONTACTOS */
-
-.lista-contactos {
-    width: 100%;
-    max-width: 1050px;
-
-    margin: 0 auto;
-
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    flex-wrap: wrap;
-
-    gap: 12px;
-}
-
-/* CARTÕES DOS CONTACTOS */
-
-.contacto {
     display: flex;
     align-items: center;
     justify-content: center;
 
-    flex: 1 1 220px;
+    min-width: 175px;
+    padding: 12px 20px;
+
+    background: var(--degrade-capsula);
+    border-radius: 999px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.10),
+        0 4px 10px rgba(17, 38, 65, 0.12);
+}
+
+.titulo-contactos h2 {
+    color: white;
+
+    font-family: "Shrikhand", Georgia, serif;
+    font-size: clamp(19px, 1.7vw, 26px);
+    font-weight: 400;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* LISTA */
+
+.lista-contactos {
+    flex: 1;
+    min-width: 0;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    align-items: center;
+    gap: 10px;
+}
+
+/* CARTÕES */
+
+.contacto {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
     gap: 9px;
     min-width: 0;
+    min-height: 48px;
 
-    padding: 13px 16px;
+    padding: 11px 12px;
 
     color: var(--azul-escuro);
-    background: rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.82);
 
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-
-    border: 1px solid rgba(255, 255, 255, 0.65);
-    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.86);
+    border-radius: 999px;
 
     box-shadow:
-        0 5px 18px rgba(32, 58, 88, 0.08);
+        0 4px 12px rgba(32, 58, 88, 0.07);
 
-    font-size: clamp(13px, 1vw, 15px);
+    font-size: clamp(12px, 1vw, 15px);
     font-weight: 700;
+
     text-align: center;
     text-decoration: none;
 
     transition:
-        transform 0.3s ease,
-        background-color 0.3s ease,
-        box-shadow 0.3s ease;
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .contacto span {
@@ -511,21 +572,21 @@ h2 {
 
 .contacto:hover,
 .contacto:focus-visible {
-    transform: translateY(-3px);
-    background: rgba(255, 255, 255, 0.65);
+    transform: translateY(-2px);
+    background: white;
 
     box-shadow:
-        0 10px 24px rgba(32, 58, 88, 0.15);
+        0 8px 18px rgba(32, 58, 88, 0.15);
 }
 
 .contacto:focus-visible {
-    outline: 2px solid var(--azul-escuro);
-    outline-offset: 4px;
+    outline: 2px solid white;
+    outline-offset: 3px;
 }
 
 .icone-contacto {
-    width: 23px;
-    height: 23px;
+    width: 22px;
+    height: 22px;
 
     object-fit: contain;
     flex-shrink: 0;
@@ -539,42 +600,40 @@ h2 {
     position: relative;
 
     width: calc(100% - 60px);
-    max-width: 1000px;
+    max-width: 1350px;
 
-    margin: 22px auto 45px;
+    margin: 15px auto 55px;
 
-    display: flex;
-    flex-direction: column;
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.95fr)
+        minmax(0, 1.05fr);
+
     align-items: center;
+    gap: clamp(35px, 5vw, 80px);
 
-    padding: 32px 24px 45px;
-    text-align: center;
+    padding: 35px 30px;
 
     background: radial-gradient(
         ellipse at center,
-        rgba(255, 255, 255, 0.38) 0%,
-        rgba(255, 255, 255, 0.12) 48%,
-        rgba(255, 255, 255, 0) 78%
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.10) 55%,
+        rgba(255, 255, 255, 0) 80%
     );
 }
 
-/* =========================================
-   ESTRELA AR
-   AUMENTADA CERCA DE 40%
-========================================= */
+/* ESTRELA À ESQUERDA */
 
 .zona-trigger {
-    position: relative;
+    width: 100%;
+    max-width: 430px;
 
-    /*
-       TAMANHO ANTERIOR: 408px
-       NOVO TAMANHO: 570px
-    */
+    margin: 0 auto;
 
-    width: min(80%, 570px);
-    max-width: 90vw;
-
-    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .imagem-trigger {
@@ -582,7 +641,6 @@ h2 {
 
     width: 100%;
     height: auto;
-
     object-fit: contain;
 
     filter: drop-shadow(
@@ -590,39 +648,55 @@ h2 {
     );
 }
 
-/* TÍTULO SCAN ME! */
+/* TEXTO À DIREITA */
 
-.experiencia-ar h2 {
+.conteudo-ar {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    text-align: left;
+}
+
+.conteudo-ar h2 {
     color: var(--azul-escuro);
 
     font-family: "Shrikhand", Georgia, serif;
-    font-size: clamp(30px, 3.5vw, 48px);
+    font-size: clamp(34px, 3.3vw, 52px);
 
-    font-weight: normal;
-    line-height: 1.2;
+    font-weight: 400;
+    line-height: 1.15;
 
-    margin-top: 4px;
-    margin-bottom: 7px;
+    margin-bottom: 14px;
 }
 
-/* TEXTO EXPLICATIVO */
+/* LINHA DO TÍTULO */
 
-.experiencia-ar p {
+.linha-ar {
+    width: 96px;
+    height: 5px;
+
+    margin-bottom: 18px;
+
+    border-radius: 10px;
+    background: var(--degrade-principal);
+}
+
+.conteudo-ar p {
     width: 100%;
-    max-width: 540px;
+    max-width: 600px;
 
     color: var(--azul-escuro);
 
-    font-size: clamp(14px, 1.2vw, 17px);
-    font-weight: 600;
-    line-height: 1.5;
-
-    margin-top: 5px;
+    font-size: clamp(17px, 1.5vw, 22px);
+    font-weight: 500;
+    line-height: 1.6;
 }
 
-/* =========================================
-   BOTÃO DA EXPERIÊNCIA AR
-========================================= */
+/* BOTÃO AR */
 
 .botao-experiencia {
     position: relative;
@@ -631,35 +705,30 @@ h2 {
     align-items: center;
     justify-content: center;
 
-    width: 270px;
+    gap: 12px;
+
+    width: auto;
     max-width: 100%;
     min-height: 55px;
 
-    margin-top: 18px;
-    padding: 12px 20px;
+    margin-top: 24px;
+    padding: 13px 26px;
 
     color: white;
+    background: var(--degrade-principal);
 
-    background: linear-gradient(
-        110deg,
-        #18375a 0%,
-        #2f557d 45%,
-        #6d97c2 100%
-    );
+    border: 2px solid rgba(255, 255, 255, 0.70);
+    border-radius: 999px;
 
-    border: 2px solid rgba(255, 255, 255, 0.65);
-    border-radius: 50px;
-
-    text-decoration: none;
-    text-align: center;
-
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 800;
     line-height: 1.3;
-    letter-spacing: 0.2px;
+
+    text-align: center;
+    text-decoration: none;
 
     box-shadow:
-        0 8px 20px rgba(32, 58, 88, 0.25);
+        0 8px 20px rgba(32, 58, 88, 0.24);
 
     overflow: hidden;
 
@@ -669,7 +738,7 @@ h2 {
         filter 0.3s ease;
 }
 
-/* BRILHO SUBTIL */
+/* EFEITO DE BRILHO */
 
 .botao-experiencia::before {
     content: "";
@@ -701,7 +770,7 @@ h2 {
 .botao-experiencia:hover,
 .botao-experiencia:focus-visible {
     transform: translateY(-3px);
-    filter: brightness(1.08);
+    filter: brightness(1.07);
 
     box-shadow:
         0 12px 28px rgba(32, 58, 88, 0.32);
@@ -712,12 +781,12 @@ h2 {
 }
 
 .botao-experiencia:focus-visible {
-    outline: 3px solid var(--azul-escuro);
-    outline-offset: 5px;
+    outline: 3px solid white;
+    outline-offset: 4px;
 }
 
 /* =========================================
-   11. GALERIA DE ILUSTRAÇÕES
+   11. GALERIA
 ========================================= */
 
 .galeria {
@@ -734,7 +803,7 @@ h2 {
     background: transparent;
 }
 
-/* TÍTULO DA GALERIA */
+/* TÍTULO GALERIA */
 
 .galeria::before {
     content: "GALERIA";
@@ -742,13 +811,16 @@ h2 {
     display: block;
     width: 100%;
 
-    color: var(--azul-escuro);
+    color: rgb(13, 39, 67);
 
     font-family: "Shrikhand", Georgia, serif;
     font-size: clamp(32px, 3.6vw, 48px);
 
     text-align: center;
     margin-bottom: 14px;
+
+    text-shadow:
+        0 2px 8px rgba(13, 39, 67, 0.25);
 }
 
 /* MOLDURAS */
@@ -762,13 +834,13 @@ h2 {
 
     margin: 0 auto;
 
-    border: 3px solid var(--azul-escuro);
+    border: 3px solid rgba(255, 255, 255, 0.85);
     border-radius: 10px;
 
     background: rgba(255, 255, 255, 0.90);
 
     box-shadow:
-        0 8px 20px rgba(15, 44, 75, 0.14);
+        0 8px 20px rgba(15, 44, 75, 0.22);
 
     overflow: hidden;
 
@@ -777,10 +849,7 @@ h2 {
         transform 0.35s ease;
 }
 
-/* =========================================
-   IMAGENS DA GALERIA
-   AGORA PREENCHEM A MOLDURA
-========================================= */
+/* IMAGENS */
 
 .imagem-galeria > img:first-child {
     position: absolute;
@@ -791,27 +860,19 @@ h2 {
     width: 100%;
     height: 100%;
 
-    /*
-       COVER FAZ A ILUSTRAÇÃO
-       PREENCHER TODA A MOLDURA,
-       SEM AS FAIXAS CLARAS LATERAIS.
-
-       A IMAGEM NÃO É DEFORMADA.
-    */
-
     object-fit: cover;
     object-position: center;
 
     transition: transform 0.5s ease;
 }
 
-/* EFEITO AO PASSAR COM O RATO */
+/* HOVER */
 
 @media (hover: hover) and (pointer: fine) {
 
     .imagem-galeria:hover {
         box-shadow:
-            0 12px 28px rgba(15, 44, 75, 0.23);
+            0 12px 28px rgba(15, 44, 75, 0.28);
     }
 
     .imagem-galeria:hover > img:first-child {
@@ -819,14 +880,14 @@ h2 {
     }
 }
 
-/* ILUSTRAÇÕES HORIZONTAIS */
+/* IMAGENS HORIZONTAIS */
 
 .imagem-1,
 .imagem-4 {
     aspect-ratio: 1.6 / 1;
 }
 
-/* ILUSTRAÇÕES LADO A LADO */
+/* DUAS COLUNAS */
 
 .linha-duas {
     width: 100%;
@@ -841,7 +902,7 @@ h2 {
     gap: 16px;
 }
 
-/* ILUSTRAÇÕES VERTICAIS */
+/* IMAGENS VERTICAIS */
 
 .linha-duas .imagem-galeria {
     width: 100%;
@@ -853,7 +914,7 @@ h2 {
    12. TABLETS
 ========================================= */
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
 
     /* MENU */
 
@@ -862,19 +923,20 @@ h2 {
     }
 
     .menu {
-        gap: 8px;
-        padding: 14px;
+        gap: 10px;
+        padding: 12px;
     }
 
     .menu a {
-        font-size: 15px;
-        padding: 10px 12px;
+        min-height: 54px;
+        font-size: 16px;
+        padding: 10px;
     }
 
     /* PÁGINA INICIAL */
 
     .inicio {
-        padding: 50px 20px 65px;
+        padding: 44px 20px 58px;
     }
 
     .logo-portefolio {
@@ -886,7 +948,7 @@ h2 {
     }
 
     .boas-vindas h1 {
-        font-size: clamp(30px, 5vw, 46px);
+        font-size: clamp(29px, 4vw, 40px);
     }
 
     .boas-vindas p {
@@ -936,21 +998,35 @@ h2 {
 
     .contactos {
         width: calc(100% - 40px);
-        padding: 5px 0 25px;
     }
 
-    .barra-contactos {
-        padding: 12px 20px;
+    .contactos-horizontal {
+        gap: 8px;
+        padding: 9px;
     }
 
-    .barra-contactos h2 {
-        font-size: 26px;
+    .titulo-contactos {
+        min-width: 145px;
+        padding: 12px 14px;
+    }
+
+    .titulo-contactos h2 {
+        font-size: 20px;
+    }
+
+    .lista-contactos {
+        gap: 7px;
     }
 
     .contacto {
-        flex-basis: 210px;
-        font-size: 14px;
-        padding: 12px 14px;
+        gap: 6px;
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+
+    .icone-contacto {
+        width: 19px;
+        height: 19px;
     }
 
     /* EXPERIÊNCIA AR */
@@ -958,35 +1034,29 @@ h2 {
     .experiencia-ar {
         width: calc(100% - 40px);
 
-        margin: 15px auto 35px;
-        padding: 30px 20px 38px;
-    }
+        grid-template-columns:
+            minmax(0, 0.95fr)
+            minmax(0, 1.05fr);
 
-    /*
-       ESTRELA:
-       ANTES 384px
-       AGORA 538px
-    */
+        gap: 25px;
+        padding: 30px 15px;
+    }
 
     .zona-trigger {
-        width: 85%;
-        max-width: 538px;
+        max-width: 350px;
     }
 
-    .experiencia-ar h2 {
-        font-size: 40px;
+    .conteudo-ar h2 {
+        font-size: 36px;
     }
 
-    .experiencia-ar p {
+    .conteudo-ar p {
         font-size: 16px;
     }
 
     .botao-experiencia {
-        width: 260px;
-        min-height: 54px;
-
-        font-size: 16px;
-        padding: 12px 20px;
+        font-size: 15px;
+        padding: 12px 18px;
     }
 
     /* GALERIA */
@@ -1001,7 +1071,6 @@ h2 {
 
     .galeria::before {
         font-size: 40px;
-        margin-bottom: 12px;
     }
 
     .linha-duas {
@@ -1013,9 +1082,9 @@ h2 {
    13. TELEMÓVEIS
 ========================================= */
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
 
-    /* MENU */
+    /* MENU EM DUAS COLUNAS */
 
     .cabecalho {
         padding: 12px 10px 0;
@@ -1027,29 +1096,35 @@ h2 {
         grid-template-columns:
             repeat(2, minmax(0, 1fr));
 
-        gap: 6px 8px;
-        padding: 12px 10px;
+        gap: 9px;
+        padding: 12px;
 
-        border-radius: 28px;
+        border-radius: 30px;
     }
 
     .menu a {
-        font-size: 15px;
-        line-height: 1.35;
+        width: 100%;
+        min-width: 0;
+        min-height: 48px;
 
-        padding: 12px 6px;
+        font-size: 15px;
+        line-height: 1.25;
+
+        padding: 10px 6px;
+
         white-space: normal;
+        border-radius: 30px;
     }
 
     /* PÁGINA INICIAL */
 
     .inicio {
-        padding: 45px 16px 55px;
+        padding: 38px 16px 48px;
     }
 
     .logo-topo {
         padding: 0 3px;
-        margin-bottom: 25px;
+        margin-bottom: 16px;
     }
 
     .logo-portefolio {
@@ -1062,14 +1137,19 @@ h2 {
     }
 
     .boas-vindas h1 {
-        font-size: clamp(29px, 7vw, 38px);
-
+        font-size: clamp(27px, 6vw, 35px);
         letter-spacing: -0.5px;
-        margin-bottom: 16px;
+
+        margin-bottom: 12px;
+    }
+
+    .linha-boas-vindas {
+        width: 95px;
+        margin-bottom: 15px;
     }
 
     .boas-vindas p {
-        font-size: 17px;
+        font-size: 16px;
         line-height: 1.6;
     }
 
@@ -1093,11 +1173,11 @@ h2 {
     .foto-eva {
         width: 100%;
         max-height: none;
-        object-fit: contain;
     }
 
     .apresentacao {
         width: 100%;
+
         align-items: flex-start;
         text-align: left;
 
@@ -1128,39 +1208,46 @@ h2 {
 
     .contactos {
         width: calc(100% - 24px);
-        padding: 5px 0 22px;
+        padding: 10px 0 22px;
     }
 
-    .barra-contactos {
-        padding: 12px;
-        margin-bottom: 12px;
-        border-radius: 30px;
+    .contactos-horizontal {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 10px;
+        padding: 10px;
+
+        border-radius: 28px;
     }
 
-    .barra-contactos h2 {
-        font-size: 23px;
+    .titulo-contactos {
+        min-width: 0;
+        align-self: center;
+        padding: 9px 22px;
+    }
+
+    .titulo-contactos h2 {
+        font-size: 22px;
     }
 
     .lista-contactos {
+        display: flex;
         flex-direction: column;
-        align-items: stretch;
-        gap: 9px;
+        gap: 8px;
     }
 
     .contacto {
-        flex: 0 1 auto;
-
         width: 100%;
-        min-width: 0;
+        min-height: 44px;
 
+        padding: 10px 12px;
         font-size: 13px;
-        padding: 11px 14px;
-        border-radius: 15px;
     }
 
     .icone-contacto {
-        width: 21px;
-        height: 21px;
+        width: 20px;
+        height: 20px;
     }
 
     /* EXPERIÊNCIA AR */
@@ -1168,46 +1255,50 @@ h2 {
     .experiencia-ar {
         width: calc(100% - 24px);
 
-        margin: 10px auto 30px;
-        padding: 22px 15px 32px;
+        display: flex;
+        flex-direction: column;
+
+        gap: 18px;
+
+        margin: 10px auto 35px;
+        padding: 25px 15px 32px;
     }
-
-    /*
-       ESTRELA NO TELEMÓVEL:
-       CRESCE ATÉ AO ESPAÇO DISPONÍVEL.
-
-       NÃO ULTRAPASSA A LARGURA
-       DA ÁREA AR.
-    */
 
     .zona-trigger {
-        width: 96%;
-        max-width: 437px;
-
-        margin-bottom: 10px;
+        width: 78%;
+        max-width: 300px;
     }
 
-    .experiencia-ar h2 {
+    .conteudo-ar {
+        width: 100%;
+        align-items: center;
+        text-align: center;
+    }
+
+    .conteudo-ar h2 {
         font-size: 34px;
-        margin-bottom: 8px;
     }
 
-    .experiencia-ar p {
-        max-width: 100%;
-        font-size: 15px;
+    .linha-ar {
+        width: 80px;
+        height: 4px;
+        margin-bottom: 14px;
+    }
+
+    .conteudo-ar p {
+        max-width: 440px;
+        font-size: 16px;
         line-height: 1.5;
     }
 
     .botao-experiencia {
-        width: auto;
         max-width: 100%;
         min-height: 50px;
 
-        font-size: 15px;
-        margin-top: 16px;
-        padding: 11px 23px;
+        margin-top: 20px;
+        padding: 11px 20px;
 
-        border-radius: 50px;
+        font-size: 15px;
     }
 
     /* GALERIA */
@@ -1218,7 +1309,6 @@ h2 {
 
         padding: 18px 0 35px;
         gap: 11px;
-
         margin: 0 auto;
     }
 
@@ -1248,17 +1338,18 @@ h2 {
     }
 
     .menu {
-        gap: 4px 6px;
-        padding: 10px 8px;
+        gap: 7px;
+        padding: 9px;
     }
 
     .menu a {
+        min-height: 46px;
         font-size: 13px;
-        padding: 10px 3px;
+        padding: 9px 5px;
     }
 
     .inicio {
-        padding-top: 35px;
+        padding-top: 32px;
     }
 
     .logo-portefolio {
@@ -1272,8 +1363,6 @@ h2 {
     .boas-vindas p {
         font-size: 15px;
     }
-
-    /* SOBRE MIM */
 
     .sobre {
         width: calc(100% - 24px);
@@ -1293,38 +1382,26 @@ h2 {
         height: 42px;
     }
 
-    /* CONTACTOS */
+    .titulo-contactos h2 {
+        font-size: 20px;
+    }
 
     .contacto {
         font-size: 12px;
     }
 
-    .icone-contacto {
-        width: 20px;
-        height: 20px;
+    .conteudo-ar h2 {
+        font-size: 30px;
     }
 
-    /* EXPERIÊNCIA AR */
-
-    .zona-trigger {
-        width: 98%;
-    }
-
-    .experiencia-ar h2 {
-        font-size: 32px;
-    }
-
-    .experiencia-ar p {
+    .conteudo-ar p {
         font-size: 14px;
     }
 
     .botao-experiencia {
         font-size: 14px;
-        min-height: 48px;
-        padding: 10px 18px;
+        padding: 10px 16px;
     }
-
-    /* GALERIA */
 
     .galeria {
         width: 94%;
