@@ -1,3 +1,4 @@
+
 /* =========================================
    1. TIPOGRAFIA
 ========================================= */
@@ -10,7 +11,6 @@
     font-style: normal;
     font-display: swap;
 }
-
 
 /* =========================================
    2. PALETA CROMÁTICA
@@ -44,7 +44,6 @@
         0 12px 35px rgba(32, 58, 88, 0.20);
 }
 
-
 /* =========================================
    3. CONFIGURAÇÕES GERAIS
 ========================================= */
@@ -67,6 +66,8 @@ body {
     color: var(--azul-escuro);
     font-family: Arial, sans-serif;
     overflow-x: hidden;
+
+    /* DEGRADÉ ORIGINAL DO SITE */
 
     background: linear-gradient(
         to bottom,
@@ -117,7 +118,6 @@ h2 {
     border: 0;
 }
 
-
 /* =========================================
    4. MENU PRINCIPAL
 ========================================= */
@@ -135,7 +135,6 @@ h2 {
 .menu {
     width: 100%;
     max-width: 1600px;
-
     margin: 0 auto;
 
     display: flex;
@@ -155,7 +154,6 @@ h2 {
     position: relative;
 
     color: white;
-
     font-size: clamp(16px, 1.3vw, 21px);
     font-weight: 700;
     line-height: 1.35;
@@ -186,7 +184,6 @@ h2 {
     outline-offset: 4px;
 }
 
-
 /* =========================================
    5. PÁGINA INICIAL
 ========================================= */
@@ -204,7 +201,6 @@ h2 {
     background: transparent;
     text-align: center;
 }
-
 
 /* =========================================
    6. LOGÓTIPO
@@ -234,7 +230,6 @@ h2 {
     margin: 0 auto;
 }
 
-
 /* =========================================
    7. TEXTO DE BOAS-VINDAS
 ========================================= */
@@ -255,7 +250,6 @@ h2 {
 
     font-family: Arial, sans-serif;
     font-size: clamp(32px, 4vw, 60px);
-
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -1.3px;
@@ -274,7 +268,6 @@ h2 {
 
     margin: 0;
 }
-
 
 /* =========================================
    8. SOBRE MIM
@@ -296,9 +289,9 @@ h2 {
 
     gap: clamp(35px, 5vw, 100px);
 
-    padding: 70px 0 90px;
+    /* MENOS ESPAÇO DEPOIS DA APRESENTAÇÃO */
+    padding: 55px 0 30px;
 }
-
 
 /* FOTOGRAFIA */
 
@@ -332,7 +325,6 @@ h2 {
     transition: transform 0.4s ease;
 }
 
-
 /* TEXTO DE APRESENTAÇÃO */
 
 .apresentacao {
@@ -360,12 +352,10 @@ h2 {
     margin-bottom: 25px;
 }
 
-
-/* PEQUENO PORMENOR DECORATIVO */
+/* LINHA DECORATIVA */
 
 .apresentacao h2::after {
     content: "";
-
     display: block;
 
     width: 85px;
@@ -383,7 +373,6 @@ h2 {
     );
 }
 
-
 /* TEXTO */
 
 .apresentacao p {
@@ -396,7 +385,6 @@ h2 {
 
     overflow-wrap: break-word;
 }
-
 
 /* ÍCONES DOS PROGRAMAS */
 
@@ -429,9 +417,9 @@ h2 {
     );
 }
 
-
 /* =========================================
    9. CONTACTOS
+   MAIS PEQUENOS E MAIS PRÓXIMOS DA APRESENTAÇÃO
 ========================================= */
 
 .contactos {
@@ -440,19 +428,23 @@ h2 {
 
     margin: 0 auto;
 
-    padding: 35px 0 55px;
+    /* ANTES: 35px em cima e 55px em baixo */
+    padding: 5px 0 32px;
 }
+
+/* BARRA CONTACTOS */
 
 .barra-contactos {
     width: 100%;
 
-    margin: 0 auto 25px;
+    margin: 0 auto 16px;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-    padding: 22px 30px;
+    /* BARRA MAIS BAIXA */
+    padding: 13px 24px;
 
     background: var(--degrade-barra-suave);
     border-radius: 60px;
@@ -464,17 +456,20 @@ h2 {
     color: white;
 
     font-family: "Shrikhand", Georgia, serif;
-    font-size: clamp(26px, 3vw, 40px);
+
+    /* TÍTULO MAIS PEQUENO */
+    font-size: clamp(23px, 2.2vw, 30px);
 
     font-weight: normal;
     line-height: 1.2;
-
     text-align: center;
 }
 
+/* LISTA DE CONTACTOS */
+
 .lista-contactos {
     width: 100%;
-    max-width: 1250px;
+    max-width: 1050px;
 
     margin: 0 auto;
 
@@ -483,9 +478,8 @@ h2 {
     align-items: stretch;
     flex-wrap: wrap;
 
-    gap: 18px;
+    gap: 12px;
 }
-
 
 /* CARTÕES DOS CONTACTOS */
 
@@ -494,12 +488,14 @@ h2 {
     align-items: center;
     justify-content: center;
 
-    flex: 1 1 260px;
+    flex: 1 1 220px;
 
-    gap: 12px;
+    gap: 9px;
 
     min-width: 0;
-    padding: 22px 24px;
+
+    /* CARTÕES MAIS COMPACTOS */
+    padding: 13px 16px;
 
     color: var(--azul-escuro);
 
@@ -509,12 +505,12 @@ h2 {
     -webkit-backdrop-filter: blur(8px);
 
     border: 1px solid rgba(255, 255, 255, 0.65);
-    border-radius: 22px;
+    border-radius: 16px;
 
     box-shadow:
         0 5px 18px rgba(32, 58, 88, 0.08);
 
-    font-size: clamp(15px, 1.2vw, 18px);
+    font-size: clamp(13px, 1vw, 15px);
     font-weight: 700;
 
     text-align: center;
@@ -533,7 +529,7 @@ h2 {
 
 .contacto:hover,
 .contacto:focus-visible {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
 
     background: rgba(255, 255, 255, 0.65);
 
@@ -546,33 +542,34 @@ h2 {
     outline-offset: 4px;
 }
 
+/* ÍCONES MAIS PEQUENOS */
+
 .icone-contacto {
-    width: 30px;
-    height: 30px;
+    width: 23px;
+    height: 23px;
 
     object-fit: contain;
     flex-shrink: 0;
 }
 
-
 /* =========================================
    10. EXPERIÊNCIA AR
-   SECÇÃO PRINCIPAL DE DESTAQUE
+   ELEMENTOS MAIS EQUILIBRADOS
 ========================================= */
 
 .experiencia-ar {
     position: relative;
 
     width: calc(100% - 60px);
-    max-width: 1400px;
+    max-width: 1000px;
 
-    margin: 40px auto 65px;
+    margin: 22px auto 45px;
 
     display: flex;
     flex-direction: column;
     align-items: center;
 
-    padding: 65px 30px 75px;
+    padding: 32px 24px 45px;
 
     text-align: center;
 
@@ -584,16 +581,16 @@ h2 {
     );
 }
 
-
 /* ESTRELA ORIGINAL */
 
 .zona-trigger {
     position: relative;
 
-    width: min(58%, 480px);
+    /* ESTRELA MENOR */
+    width: min(52%, 340px);
     max-width: 90vw;
 
-    margin-bottom: 18px;
+    margin-bottom: 10px;
 }
 
 .imagem-trigger {
@@ -609,41 +606,41 @@ h2 {
     );
 }
 
-
 /* TÍTULO SCAN ME! */
 
 .experiencia-ar h2 {
     color: var(--azul-escuro);
 
     font-family: "Shrikhand", Georgia, serif;
-    font-size: clamp(48px, 6vw, 85px);
+
+    /* ANTES CHEGAVA A 85px */
+    font-size: clamp(30px, 3.5vw, 48px);
 
     font-weight: normal;
     line-height: 1.2;
 
-    margin-top: 5px;
-    margin-bottom: 15px;
+    margin-top: 4px;
+    margin-bottom: 7px;
 }
-
 
 /* TEXTO EXPLICATIVO */
 
 .experiencia-ar p {
     width: 100%;
-    max-width: 800px;
+    max-width: 540px;
 
     color: var(--azul-escuro);
 
-    font-size: clamp(18px, 1.8vw, 25px);
+    font-size: clamp(14px, 1.2vw, 17px);
     font-weight: 600;
-    line-height: 1.6;
+    line-height: 1.5;
 
-    margin-top: 8px;
+    margin-top: 5px;
 }
-
 
 /* =========================================
    BOTÃO DA EXPERIÊNCIA AR
+   MAIS PEQUENO
 ========================================= */
 
 .botao-experiencia {
@@ -653,12 +650,15 @@ h2 {
     align-items: center;
     justify-content: center;
 
-    width: 440px;
+    /* ANTES: 440px de largura */
+    width: 270px;
     max-width: 100%;
-    min-height: 88px;
 
-    margin-top: 32px;
-    padding: 22px 38px;
+    /* ANTES: 88px de altura mínima */
+    min-height: 55px;
+
+    margin-top: 18px;
+    padding: 12px 20px;
 
     color: white;
 
@@ -670,20 +670,18 @@ h2 {
     );
 
     border: 2px solid rgba(255, 255, 255, 0.65);
-    border-radius: 60px;
+    border-radius: 50px;
 
     text-decoration: none;
     text-align: center;
 
-    font-size: clamp(21px, 2vw, 27px);
+    font-size: 16px;
     font-weight: 800;
     line-height: 1.3;
-
     letter-spacing: 0.2px;
 
     box-shadow:
-        0 10px 28px rgba(32, 58, 88, 0.30),
-        0 0 25px rgba(255, 255, 255, 0.25);
+        0 8px 20px rgba(32, 58, 88, 0.25);
 
     overflow: hidden;
 
@@ -693,8 +691,7 @@ h2 {
         filter 0.3s ease;
 }
 
-
-/* BRILHO SUBTIL DO BOTÃO */
+/* BRILHO SUBTIL */
 
 .botao-experiencia::before {
     content: "";
@@ -715,7 +712,6 @@ h2 {
     );
 
     transform: skewX(-20deg);
-
     pointer-events: none;
 
     transition: left 0.6s ease;
@@ -725,18 +721,14 @@ h2 {
     left: 140%;
 }
 
-
-/* INTERAÇÃO COM O BOTÃO */
-
 .botao-experiencia:hover,
 .botao-experiencia:focus-visible {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
 
     filter: brightness(1.08);
 
     box-shadow:
-        0 15px 35px rgba(32, 58, 88, 0.38),
-        0 0 30px rgba(255, 255, 255, 0.40);
+        0 12px 28px rgba(32, 58, 88, 0.32);
 }
 
 .botao-experiencia:active {
@@ -745,29 +737,32 @@ h2 {
 
 .botao-experiencia:focus-visible {
     outline: 3px solid var(--azul-escuro);
-    outline-offset: 6px;
+    outline-offset: 5px;
 }
-
 
 /* =========================================
    11. GALERIA DE ILUSTRAÇÕES
+   CENTRADA E MAIS PEQUENA
 ========================================= */
 
 .galeria {
-    width: 100%;
-    max-width: none;
+    /* ANTES OCUPAVA TODA A LARGURA */
+    width: min(82%, 940px);
 
-    margin: 0;
-    padding: 40px 30px 80px;
+    max-width: 940px;
+
+    margin: 0 auto;
+
+    /* MAIS ESPAÇO NAS LATERAIS */
+    padding: 25px 0 65px;
 
     display: flex;
     flex-direction: column;
 
-    gap: 22px;
+    gap: 16px;
 
     background: transparent;
 }
-
 
 /* TÍTULO DA GALERIA */
 
@@ -775,26 +770,24 @@ h2 {
     content: "GALERIA";
 
     display: block;
-
     width: 100%;
 
     color: var(--azul-escuro);
 
     font-family: "Shrikhand", Georgia, serif;
-    font-size: clamp(38px, 4.5vw, 68px);
+    font-size: clamp(32px, 3.6vw, 48px);
 
     text-align: center;
 
-    margin-bottom: 20px;
+    margin-bottom: 14px;
 }
-
 
 /* MOLDURAS */
 
 .imagem-galeria {
     position: relative;
 
-    width: min(100%, 1500px);
+    width: 100%;
     min-width: 0;
     min-height: 0;
 
@@ -803,10 +796,11 @@ h2 {
     border: 3px solid var(--azul-escuro);
     border-radius: 10px;
 
-    background: var(--azul-escuro);
+    /* FUNDO NEUTRO PARA AS ILUSTRAÇÕES */
+    background: rgba(255, 255, 255, 0.90);
 
     box-shadow:
-        0 10px 25px rgba(15, 44, 75, 0.18);
+        0 8px 20px rgba(15, 44, 75, 0.14);
 
     overflow: hidden;
 
@@ -815,8 +809,7 @@ h2 {
         transform 0.35s ease;
 }
 
-
-/* IMAGENS */
+/* IMAGENS SEM RECORTE */
 
 .imagem-galeria > img:first-child {
     position: absolute;
@@ -827,27 +820,30 @@ h2 {
     width: 100%;
     height: 100%;
 
-    object-fit: cover;
+    /*
+       CONTAIN:
+       MOSTRA A ILUSTRAÇÃO COMPLETA
+       SEM CORTAR PARTES DO DESENHO
+    */
+    object-fit: contain;
     object-position: center;
 
     transition: transform 0.5s ease;
 }
 
-
-/* INTERAÇÃO COM AS ILUSTRAÇÕES */
+/* EFEITO AO PASSAR COM O RATO */
 
 @media (hover: hover) and (pointer: fine) {
 
     .imagem-galeria:hover {
         box-shadow:
-            0 15px 35px rgba(15, 44, 75, 0.28);
+            0 12px 28px rgba(15, 44, 75, 0.23);
     }
 
     .imagem-galeria:hover > img:first-child {
-        transform: scale(1.025);
+        transform: scale(1.015);
     }
 }
-
 
 /* ILUSTRAÇÕES HORIZONTAIS */
 
@@ -856,12 +852,10 @@ h2 {
     aspect-ratio: 1.6 / 1;
 }
 
-
 /* ILUSTRAÇÕES LADO A LADO */
 
 .linha-duas {
-    width: min(100%, 1500px);
-
+    width: 100%;
     margin: 0 auto;
 
     display: grid;
@@ -870,20 +864,16 @@ h2 {
         minmax(0, 1fr)
         minmax(0, 1fr);
 
-    gap: 22px;
+    gap: 16px;
 }
-
 
 /* ILUSTRAÇÕES VERTICAIS */
 
 .linha-duas .imagem-galeria {
     width: 100%;
-
     aspect-ratio: 0.85 / 1;
-
     margin: 0;
 }
-
 
 /* =========================================
    12. TABLETS
@@ -907,7 +897,6 @@ h2 {
         padding: 10px 12px;
     }
 
-
     /* PÁGINA INICIAL */
 
     .inicio {
@@ -930,7 +919,6 @@ h2 {
         font-size: 18px;
     }
 
-
     /* SOBRE MIM */
 
     .sobre {
@@ -941,7 +929,8 @@ h2 {
             minmax(0, 1fr);
 
         gap: 30px;
-        padding: 45px 0 55px;
+
+        padding: 40px 0 22px;
     }
 
     .apresentacao h2 {
@@ -970,81 +959,74 @@ h2 {
         height: 50px;
     }
 
-
     /* CONTACTOS */
 
     .contactos {
         width: calc(100% - 40px);
-
-        padding: 25px 0 35px;
+        padding: 5px 0 25px;
     }
 
     .barra-contactos {
-        padding: 18px 24px;
+        padding: 12px 20px;
     }
 
     .barra-contactos h2 {
-        font-size: 30px;
+        font-size: 26px;
     }
 
     .contacto {
         flex-basis: 210px;
-
-        font-size: 15px;
-
-        padding: 18px;
+        font-size: 14px;
+        padding: 12px 14px;
     }
-
 
     /* EXPERIÊNCIA AR */
 
     .experiencia-ar {
         width: calc(100% - 40px);
 
-        margin: 25px auto 45px;
-        padding: 45px 20px 55px;
+        margin: 15px auto 35px;
+        padding: 30px 20px 38px;
     }
 
     .zona-trigger {
-        width: min(65%, 480px);
+        width: min(58%, 320px);
     }
 
     .experiencia-ar h2 {
-        font-size: 62px;
+        font-size: 40px;
     }
 
     .experiencia-ar p {
-        font-size: 21px;
+        font-size: 16px;
     }
 
     .botao-experiencia {
-        width: 400px;
-        min-height: 78px;
-
-        font-size: 24px;
-
-        padding: 18px 30px;
+        width: 260px;
+        min-height: 54px;
+        font-size: 16px;
+        padding: 12px 20px;
     }
-
 
     /* GALERIA */
 
     .galeria {
-        padding: 35px 20px 50px;
+        width: 86%;
+        max-width: 780px;
 
-        gap: 16px;
+        padding: 22px 0 50px;
+        gap: 14px;
     }
 
     .galeria::before {
-        font-size: 48px;
+        font-size: 40px;
         margin-bottom: 12px;
     }
 
     .linha-duas {
-        gap: 16px;
+        gap: 14px;
     }
 }
-
 
 /* =========================================
    13. TELEMÓVEIS
@@ -1075,10 +1057,8 @@ h2 {
         line-height: 1.35;
 
         padding: 12px 6px;
-
         white-space: normal;
     }
-
 
     /* PÁGINA INICIAL */
 
@@ -1112,7 +1092,6 @@ h2 {
         line-height: 1.6;
     }
 
-
     /* SOBRE MIM */
 
     .sobre {
@@ -1120,12 +1099,11 @@ h2 {
 
         display: flex;
         flex-direction: column;
-
         align-items: center;
 
-        gap: 28px;
+        gap: 22px;
 
-        padding: 35px 0 50px;
+        padding: 30px 0 18px;
     }
 
     .fotografia {
@@ -1134,9 +1112,7 @@ h2 {
 
     .foto-eva {
         width: 100%;
-
         max-height: none;
-
         object-fit: contain;
     }
 
@@ -1150,52 +1126,49 @@ h2 {
     }
 
     .apresentacao h2 {
-        font-size: 50px;
-
-        margin-bottom: 18px;
+        font-size: 46px;
+        margin-bottom: 16px;
     }
 
     .apresentacao p {
-        font-size: 20px;
+        font-size: 18px;
         line-height: 1.6;
     }
 
     .programas {
-        gap: 16px;
-        margin-top: 22px;
+        gap: 14px;
+        margin-top: 18px;
     }
 
     .programa-icone {
-        width: 50px;
-        height: 50px;
+        width: 45px;
+        height: 45px;
     }
-
 
     /* CONTACTOS */
 
     .contactos {
         width: calc(100% - 24px);
 
-        padding: 20px 0 30px;
+        padding: 5px 0 22px;
     }
 
     .barra-contactos {
-        padding: 17px 12px;
-
-        margin-bottom: 18px;
+        padding: 12px 12px;
+        margin-bottom: 12px;
 
         border-radius: 30px;
     }
 
     .barra-contactos h2 {
-        font-size: 26px;
+        font-size: 23px;
     }
 
     .lista-contactos {
         flex-direction: column;
         align-items: stretch;
 
-        gap: 12px;
+        gap: 9px;
     }
 
     .contacto {
@@ -1204,78 +1177,72 @@ h2 {
         width: 100%;
         min-width: 0;
 
-        font-size: 15px;
+        font-size: 13px;
+        padding: 11px 14px;
 
-        padding: 17px 15px;
-
-        border-radius: 18px;
+        border-radius: 15px;
     }
 
     .icone-contacto {
-        width: 25px;
-        height: 25px;
+        width: 21px;
+        height: 21px;
     }
-
 
     /* EXPERIÊNCIA AR */
 
     .experiencia-ar {
         width: calc(100% - 24px);
 
-        margin: 15px auto 40px;
-
-        padding: 35px 15px 45px;
+        margin: 10px auto 30px;
+        padding: 22px 15px 32px;
     }
 
     .zona-trigger {
-        width: 85%;
-        max-width: 350px;
+        width: 64%;
+        max-width: 260px;
 
-        margin-bottom: 15px;
+        margin-bottom: 10px;
     }
 
     .experiencia-ar h2 {
-        font-size: clamp(40px, 11vw, 54px);
-
-        margin-bottom: 12px;
+        font-size: 34px;
+        margin-bottom: 8px;
     }
 
     .experiencia-ar p {
         max-width: 100%;
-
-        font-size: 18px;
+        font-size: 15px;
         line-height: 1.5;
     }
 
     .botao-experiencia {
-        width: 100%;
-        max-width: 400px;
+        width: auto;
+        max-width: 100%;
 
-        min-height: 75px;
+        min-height: 50px;
 
-        font-size: 21px;
-
-        margin-top: 25px;
-        padding: 18px 22px;
+        font-size: 15px;
+        margin-top: 16px;
+        padding: 11px 23px;
 
         border-radius: 50px;
     }
 
-
     /* GALERIA */
 
     .galeria {
-        padding: 25px 12px 40px;
+        width: 92%;
+        max-width: none;
 
-        gap: 12px;
+        padding: 18px 0 35px;
+        gap: 11px;
 
-        margin: 0;
+        margin: 0 auto;
     }
 
     .galeria::before {
-        font-size: 38px;
-
-        margin-bottom: 10px;
+        font-size: 34px;
+        margin-bottom: 9px;
     }
 
     .imagem-galeria {
@@ -1284,10 +1251,9 @@ h2 {
     }
 
     .linha-duas {
-        gap: 12px;
+        gap: 10px;
     }
 }
-
 
 /* =========================================
    14. TELEMÓVEIS PEQUENOS
@@ -1325,73 +1291,72 @@ h2 {
         font-size: 15px;
     }
 
-
     /* SOBRE MIM */
 
     .sobre {
         width: calc(100% - 24px);
-        gap: 22px;
+        gap: 18px;
     }
 
     .apresentacao h2 {
-        font-size: 44px;
+        font-size: 42px;
     }
 
     .apresentacao p {
-        font-size: 18px;
+        font-size: 17px;
     }
 
     .programa-icone {
-        width: 46px;
-        height: 46px;
+        width: 42px;
+        height: 42px;
     }
-
 
     /* CONTACTOS */
 
     .contacto {
-        font-size: 14px;
+        font-size: 12px;
     }
 
     .icone-contacto {
-        width: 22px;
-        height: 22px;
+        width: 20px;
+        height: 20px;
     }
-
 
     /* EXPERIÊNCIA AR */
 
+    .zona-trigger {
+        width: 66%;
+    }
+
     .experiencia-ar h2 {
-        font-size: 40px;
+        font-size: 32px;
     }
 
     .experiencia-ar p {
-        font-size: 17px;
+        font-size: 14px;
     }
 
     .botao-experiencia {
-        font-size: 19px;
-        min-height: 68px;
-        padding: 15px 18px;
+        font-size: 14px;
+        min-height: 48px;
+        padding: 10px 18px;
     }
-
 
     /* GALERIA */
 
     .galeria {
-        padding: 20px 8px 30px;
+        width: 94%;
         gap: 8px;
     }
 
     .galeria::before {
-        font-size: 34px;
+        font-size: 31px;
     }
 
     .linha-duas {
         gap: 8px;
     }
 }
-
 
 /* =========================================
    15. ACESSIBILIDADE
