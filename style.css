@@ -67,8 +67,6 @@ body {
     font-family: Arial, sans-serif;
     overflow-x: hidden;
 
-    /* DEGRADÉ ORIGINAL DO SITE */
-
     background: linear-gradient(
         to bottom,
         #ffffff 0%,
@@ -154,6 +152,7 @@ h2 {
     position: relative;
 
     color: white;
+
     font-size: clamp(16px, 1.3vw, 21px);
     font-weight: 700;
     line-height: 1.35;
@@ -250,6 +249,7 @@ h2 {
 
     font-family: Arial, sans-serif;
     font-size: clamp(32px, 4vw, 60px);
+
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -1.3px;
@@ -289,7 +289,6 @@ h2 {
 
     gap: clamp(35px, 5vw, 100px);
 
-    /* MENOS ESPAÇO DEPOIS DA APRESENTAÇÃO */
     padding: 55px 0 30px;
 }
 
@@ -419,7 +418,6 @@ h2 {
 
 /* =========================================
    9. CONTACTOS
-   MAIS PEQUENOS E MAIS PRÓXIMOS DA APRESENTAÇÃO
 ========================================= */
 
 .contactos {
@@ -428,7 +426,6 @@ h2 {
 
     margin: 0 auto;
 
-    /* ANTES: 35px em cima e 55px em baixo */
     padding: 5px 0 32px;
 }
 
@@ -443,7 +440,6 @@ h2 {
     justify-content: center;
     align-items: center;
 
-    /* BARRA MAIS BAIXA */
     padding: 13px 24px;
 
     background: var(--degrade-barra-suave);
@@ -456,8 +452,6 @@ h2 {
     color: white;
 
     font-family: "Shrikhand", Georgia, serif;
-
-    /* TÍTULO MAIS PEQUENO */
     font-size: clamp(23px, 2.2vw, 30px);
 
     font-weight: normal;
@@ -491,10 +485,8 @@ h2 {
     flex: 1 1 220px;
 
     gap: 9px;
-
     min-width: 0;
 
-    /* CARTÕES MAIS COMPACTOS */
     padding: 13px 16px;
 
     color: var(--azul-escuro);
@@ -542,7 +534,7 @@ h2 {
     outline-offset: 4px;
 }
 
-/* ÍCONES MAIS PEQUENOS */
+/* ÍCONES */
 
 .icone-contacto {
     width: 23px;
@@ -554,7 +546,6 @@ h2 {
 
 /* =========================================
    10. EXPERIÊNCIA AR
-   ELEMENTOS MAIS EQUILIBRADOS
 ========================================= */
 
 .experiencia-ar {
@@ -581,13 +572,18 @@ h2 {
     );
 }
 
-/* ESTRELA ORIGINAL */
+/* =========================================
+   ESTRELA DO TARGET
+   AUMENTADA CERCA DE 20%
+========================================= */
 
 .zona-trigger {
     position: relative;
 
-    /* ESTRELA MENOR */
-    width: min(52%, 340px);
+    /* ANTES: 340px */
+    /* AGORA: 408px */
+
+    width: min(62%, 408px);
     max-width: 90vw;
 
     margin-bottom: 10px;
@@ -612,8 +608,6 @@ h2 {
     color: var(--azul-escuro);
 
     font-family: "Shrikhand", Georgia, serif;
-
-    /* ANTES CHEGAVA A 85px */
     font-size: clamp(30px, 3.5vw, 48px);
 
     font-weight: normal;
@@ -640,7 +634,6 @@ h2 {
 
 /* =========================================
    BOTÃO DA EXPERIÊNCIA AR
-   MAIS PEQUENO
 ========================================= */
 
 .botao-experiencia {
@@ -650,11 +643,8 @@ h2 {
     align-items: center;
     justify-content: center;
 
-    /* ANTES: 440px de largura */
     width: 270px;
     max-width: 100%;
-
-    /* ANTES: 88px de altura mínima */
     min-height: 55px;
 
     margin-top: 18px;
@@ -724,7 +714,6 @@ h2 {
 .botao-experiencia:hover,
 .botao-experiencia:focus-visible {
     transform: translateY(-3px);
-
     filter: brightness(1.08);
 
     box-shadow:
@@ -742,18 +731,13 @@ h2 {
 
 /* =========================================
    11. GALERIA DE ILUSTRAÇÕES
-   CENTRADA E MAIS PEQUENA
 ========================================= */
 
 .galeria {
-    /* ANTES OCUPAVA TODA A LARGURA */
     width: min(82%, 940px);
-
     max-width: 940px;
 
     margin: 0 auto;
-
-    /* MAIS ESPAÇO NAS LATERAIS */
     padding: 25px 0 65px;
 
     display: flex;
@@ -796,7 +780,6 @@ h2 {
     border: 3px solid var(--azul-escuro);
     border-radius: 10px;
 
-    /* FUNDO NEUTRO PARA AS ILUSTRAÇÕES */
     background: rgba(255, 255, 255, 0.90);
 
     box-shadow:
@@ -820,11 +803,6 @@ h2 {
     width: 100%;
     height: 100%;
 
-    /*
-       CONTAIN:
-       MOSTRA A ILUSTRAÇÃO COMPLETA
-       SEM CORTAR PARTES DO DESENHO
-    */
     object-fit: contain;
     object-position: center;
 
@@ -989,8 +967,10 @@ h2 {
         padding: 30px 20px 38px;
     }
 
+    /* ESTRELA 20% MAIOR NO TABLET */
+
     .zona-trigger {
-        width: min(58%, 320px);
+        width: min(70%, 384px);
     }
 
     .experiencia-ar h2 {
@@ -1004,6 +984,7 @@ h2 {
     .botao-experiencia {
         width: 260px;
         min-height: 54px;
+
         font-size: 16px;
         padding: 12px 20px;
     }
@@ -1118,7 +1099,6 @@ h2 {
 
     .apresentacao {
         width: 100%;
-
         align-items: flex-start;
         text-align: left;
 
@@ -1149,14 +1129,12 @@ h2 {
 
     .contactos {
         width: calc(100% - 24px);
-
         padding: 5px 0 22px;
     }
 
     .barra-contactos {
-        padding: 12px 12px;
+        padding: 12px;
         margin-bottom: 12px;
-
         border-radius: 30px;
     }
 
@@ -1167,7 +1145,6 @@ h2 {
     .lista-contactos {
         flex-direction: column;
         align-items: stretch;
-
         gap: 9px;
     }
 
@@ -1197,9 +1174,11 @@ h2 {
         padding: 22px 15px 32px;
     }
 
+    /* ESTRELA 20% MAIOR NO TELEMÓVEL */
+
     .zona-trigger {
-        width: 64%;
-        max-width: 260px;
+        width: 77%;
+        max-width: 312px;
 
         margin-bottom: 10px;
     }
@@ -1211,6 +1190,7 @@ h2 {
 
     .experiencia-ar p {
         max-width: 100%;
+
         font-size: 15px;
         line-height: 1.5;
     }
@@ -1222,6 +1202,7 @@ h2 {
         min-height: 50px;
 
         font-size: 15px;
+
         margin-top: 16px;
         padding: 11px 23px;
 
@@ -1325,7 +1306,7 @@ h2 {
     /* EXPERIÊNCIA AR */
 
     .zona-trigger {
-        width: 66%;
+        width: 79%;
     }
 
     .experiencia-ar h2 {
