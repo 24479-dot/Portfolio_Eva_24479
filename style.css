@@ -13,7 +13,7 @@
 }
 
 /* =========================================
-   2. CORES E DEGRADÉS
+   2. CORES
 ========================================= */
 
 :root {
@@ -21,13 +21,7 @@
     --azul-profundo: #102C49;
     --azul-medio: #4775A0;
     --azul-claro: #AED5F0;
-    --azul-suave: #E8F4FC;
     --branco: #FFFFFF;
-
-    /*
-       DEGRADÉ ÚNICO PARA TODAS AS BARRAS:
-       MENU, CONTACTOS E BOTÕES
-    */
 
     --degrade-principal: linear-gradient(
         90deg,
@@ -36,21 +30,12 @@
         #6F9BC8 100%
     );
 
-    /*
-       DEGRADÉ PARA AS CÁPSULAS ESCURAS
-    */
-
     --degrade-capsula: linear-gradient(
         90deg,
         #173756 0%,
         #254A70 55%,
         #35628D 100%
     );
-
-    /*
-       DEGRADÉ DO FUNDO:
-       BRANCO ATÉ AZUL-ESCURO
-    */
 
     --degrade-fundo: linear-gradient(
         to bottom,
@@ -66,13 +51,10 @@
 
     --sombra-suave:
         0 8px 26px rgba(32, 58, 88, 0.13);
-
-    --sombra-media:
-        0 12px 30px rgba(32, 58, 88, 0.20);
 }
 
 /* =========================================
-   3. CONFIGURAÇÕES GERAIS
+   3. GERAL
 ========================================= */
 
 * {
@@ -89,19 +71,17 @@ html {
 body {
     width: 100%;
     min-height: 100vh;
-
-    color: var(--azul-escuro);
-    font-family: Arial, sans-serif;
+    overflow-x: hidden;
 
     background: var(--degrade-fundo);
     background-repeat: no-repeat;
 
-    overflow-x: hidden;
+    color: var(--azul-escuro);
+    font-family: Arial, sans-serif;
 }
 
 main {
     width: 100%;
-    display: flow-root;
 }
 
 section {
@@ -113,18 +93,12 @@ img {
     max-width: 100%;
 }
 
-h1,
-h2 {
-    margin: 0;
-}
-
-::selection {
-    background: var(--azul-escuro);
-    color: white;
+a {
+    -webkit-tap-highlight-color: transparent;
 }
 
 /* =========================================
-   4. CABEÇALHO
+   4. MENU
 ========================================= */
 
 .cabecalho {
@@ -133,11 +107,7 @@ h2 {
 
     width: 100%;
     padding: 25px 30px 0;
-
-    background: transparent;
 }
-
-/* BARRA PRINCIPAL */
 
 .menu {
     width: 100%;
@@ -145,19 +115,16 @@ h2 {
     margin: 0 auto;
 
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
 
     gap: 16px;
     padding: 12px 16px;
 
     background: var(--degrade-principal);
     border-radius: 999px;
-
     box-shadow: var(--sombra-suave);
 }
-
-/* CÁPSULAS DO MENU */
 
 .menu a {
     flex: 1;
@@ -165,51 +132,36 @@ h2 {
     min-height: 58px;
 
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 
     padding: 12px 15px;
 
-    color: white;
     background: var(--degrade-capsula);
 
-    font-family: "Shrikhand", Georgia, serif;
-    font-size: clamp(16px, 1.35vw, 21px);
-    font-weight: 400;
-    line-height: 1.25;
-
-    text-align: center;
-    text-decoration: none;
-    white-space: nowrap;
-
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255,255,255,0.12);
     border-radius: 999px;
 
+    color: white;
+    font-family: "Shrikhand", Georgia, serif;
+    font-size: clamp(16px, 1.35vw, 21px);
+    font-weight: normal;
+    text-align: center;
+    text-decoration: none;
+
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.12),
-        0 4px 10px rgba(17, 38, 65, 0.16);
+        inset 0 1px rgba(255,255,255,0.12),
+        0 4px 10px rgba(17,38,65,0.16);
 
     transition:
         transform 0.25s ease,
-        filter 0.25s ease,
-        box-shadow 0.25s ease;
+        filter 0.25s ease;
 }
-
-/* INTERAÇÃO */
 
 .menu a:hover,
 .menu a:focus-visible {
     transform: translateY(-2px);
-    filter: brightness(1.16);
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        0 8px 16px rgba(17, 38, 65, 0.22);
-}
-
-.menu a:focus-visible {
-    outline: 2px solid white;
-    outline-offset: 3px;
+    filter: brightness(1.15);
 }
 
 /* =========================================
@@ -222,49 +174,31 @@ h2 {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
 
     padding: 48px 30px 60px;
-
-    background: transparent;
     text-align: center;
 }
-
-/* =========================================
-   6. LOGÓTIPO
-   MAIOR E MAIS DESTACADO
-========================================= */
 
 .logo-topo {
     width: 100%;
 
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 
     margin: 0 auto 15px;
-    padding: 0 20px;
 }
 
 .logo-portefolio {
-    display: block;
-
-    /* ANTES: 50% */
-    /* AGORA: 62% */
-
     width: 62%;
     max-width: 1000px;
     height: auto;
 
     object-fit: contain;
-    object-position: center;
-
     margin: 0 auto;
 }
 
-/* =========================================
-   7. TEXTO DE BOAS-VINDAS
-========================================= */
+/* BOAS-VINDAS */
 
 .boas-vindas {
     width: 85%;
@@ -273,26 +207,15 @@ h2 {
     display: flex;
     flex-direction: column;
     align-items: center;
-
-    text-align: center;
 }
 
 .boas-vindas h1 {
-    color: var(--azul-escuro);
-
-    font-family: Arial, sans-serif;
-
-    /* MAIS PEQUENO QUE O ANTERIOR */
-
     font-size: clamp(30px, 3.2vw, 48px);
     font-weight: 800;
     line-height: 1.18;
-    letter-spacing: -0.8px;
 
     margin-bottom: 15px;
 }
-
-/* LINHA DECORATIVA */
 
 .linha-boas-vindas {
     width: 125px;
@@ -304,20 +227,16 @@ h2 {
     border-radius: 20px;
 }
 
-/* DESCRIÇÃO */
-
 .boas-vindas p {
     max-width: 760px;
 
     color: #536F96;
-
     font-size: clamp(17px, 1.55vw, 22px);
-    font-weight: 400;
     line-height: 1.65;
 }
 
 /* =========================================
-   8. SOBRE MIM
+   6. SOBRE MIM
 ========================================= */
 
 .sobre {
@@ -325,20 +244,16 @@ h2 {
     max-width: 1600px;
 
     margin: 0 auto;
+    padding: 45px 0 28px;
 
     display: grid;
-
     grid-template-columns:
         minmax(0, 0.95fr)
         minmax(0, 1.05fr);
 
     align-items: center;
     gap: clamp(35px, 5vw, 100px);
-
-    padding: 45px 0 28px;
 }
-
-/* FOTOGRAFIA */
 
 .fotografia {
     position: relative;
@@ -347,28 +262,19 @@ h2 {
     min-width: 0;
 
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 }
 
 .foto-eva {
     display: block;
 
     width: 100%;
-    max-height: 720px;
     height: auto;
+    max-height: 720px;
 
     object-fit: contain;
-    object-position: center;
-
-    border: none;
-    outline: none;
-    box-shadow: none;
-
-    background: transparent;
 }
-
-/* APRESENTAÇÃO */
 
 .apresentacao {
     width: 100%;
@@ -377,23 +283,16 @@ h2 {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: center;
-
-    text-align: left;
 }
 
 .apresentacao h2 {
-    color: var(--azul-escuro);
-
     font-family: "Shrikhand", Georgia, serif;
     font-size: clamp(48px, 5.6vw, 82px);
-    font-weight: 400;
+    font-weight: normal;
     line-height: 1.15;
 
     margin-bottom: 25px;
 }
-
-/* LINHA DO TÍTULO */
 
 .apresentacao h2::after {
     content: "";
@@ -401,19 +300,16 @@ h2 {
 
     width: 85px;
     height: 5px;
+
     margin-top: 15px;
 
     background: var(--degrade-principal);
     border-radius: 10px;
 }
 
-/* TEXTO */
-
 .apresentacao p {
     width: 100%;
     max-width: 760px;
-
-    color: var(--azul-escuro);
 
     font-size: clamp(18px, 1.9vw, 28px);
     font-weight: 600;
@@ -427,7 +323,6 @@ h2 {
 .programas {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
     flex-wrap: wrap;
 
     gap: 22px;
@@ -440,22 +335,15 @@ h2 {
 
     object-fit: contain;
 
-    transition:
-        transform 0.3s ease,
-        filter 0.3s ease;
+    transition: transform 0.3s ease;
 }
 
 .programa-icone:hover {
     transform: translateY(-5px) scale(1.08);
-
-    filter: drop-shadow(
-        0 6px 8px rgba(32, 58, 88, 0.18)
-    );
 }
 
 /* =========================================
-   9. CONTACTOS
-   MESMO DEGRADÉ DO MENU
+   7. CONTACTOS
 ========================================= */
 
 .contactos {
@@ -465,8 +353,6 @@ h2 {
     margin: 0 auto;
     padding: 5px 0 28px;
 }
-
-/* BARRA EXTERIOR */
 
 .contactos-horizontal {
     width: 100%;
@@ -484,7 +370,7 @@ h2 {
     box-shadow: var(--sombra-suave);
 }
 
-/* CÁPSULA DO TÍTULO */
+/* TÍTULO */
 
 .titulo-contactos {
     flex: 0 0 auto;
@@ -498,12 +384,6 @@ h2 {
 
     background: var(--degrade-capsula);
     border-radius: 999px;
-
-    border: 1px solid rgba(255, 255, 255, 0.12);
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.10),
-        0 4px 10px rgba(17, 38, 65, 0.12);
 }
 
 .titulo-contactos h2 {
@@ -511,8 +391,7 @@ h2 {
 
     font-family: "Shrikhand", Georgia, serif;
     font-size: clamp(19px, 1.7vw, 26px);
-    font-weight: 400;
-    line-height: 1.2;
+    font-weight: normal;
     white-space: nowrap;
 }
 
@@ -523,35 +402,28 @@ h2 {
     min-width: 0;
 
     display: grid;
-
     grid-template-columns:
         repeat(3, minmax(0, 1fr));
 
-    align-items: center;
     gap: 10px;
 }
 
-/* CARTÕES */
-
 .contacto {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 
-    gap: 9px;
     min-width: 0;
     min-height: 48px;
 
+    gap: 9px;
     padding: 11px 12px;
 
     color: var(--azul-escuro);
-    background: rgba(255, 255, 255, 0.82);
+    background: rgba(255,255,255,0.82);
 
-    border: 1px solid rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(255,255,255,0.86);
     border-radius: 999px;
-
-    box-shadow:
-        0 4px 12px rgba(32, 58, 88, 0.07);
 
     font-size: clamp(12px, 1vw, 15px);
     font-weight: 700;
@@ -561,27 +433,17 @@ h2 {
 
     transition:
         transform 0.25s ease,
-        background-color 0.25s ease,
-        box-shadow 0.25s ease;
+        background-color 0.25s ease;
+}
+
+.contacto:hover {
+    transform: translateY(-2px);
+    background: white;
 }
 
 .contacto span {
     min-width: 0;
     overflow-wrap: anywhere;
-}
-
-.contacto:hover,
-.contacto:focus-visible {
-    transform: translateY(-2px);
-    background: white;
-
-    box-shadow:
-        0 8px 18px rgba(32, 58, 88, 0.15);
-}
-
-.contacto:focus-visible {
-    outline: 2px solid white;
-    outline-offset: 3px;
 }
 
 .icone-contacto {
@@ -593,7 +455,7 @@ h2 {
 }
 
 /* =========================================
-   10. EXPERIÊNCIA AR
+   8. EXPERIÊNCIA AR
 ========================================= */
 
 .experiencia-ar {
@@ -603,9 +465,9 @@ h2 {
     max-width: 1350px;
 
     margin: 15px auto 55px;
+    padding: 35px 30px;
 
     display: grid;
-
     grid-template-columns:
         minmax(0, 0.95fr)
         minmax(0, 1.05fr);
@@ -613,17 +475,15 @@ h2 {
     align-items: center;
     gap: clamp(35px, 5vw, 80px);
 
-    padding: 35px 30px;
-
     background: radial-gradient(
         ellipse at center,
-        rgba(255, 255, 255, 0.34) 0%,
-        rgba(255, 255, 255, 0.10) 55%,
-        rgba(255, 255, 255, 0) 80%
+        rgba(255,255,255,0.34) 0%,
+        rgba(255,255,255,0.10) 55%,
+        rgba(255,255,255,0) 80%
     );
 }
 
-/* ESTRELA À ESQUERDA */
+/* ESTRELA */
 
 .zona-trigger {
     width: 100%;
@@ -638,17 +498,17 @@ h2 {
 
 .imagem-trigger {
     display: block;
-
     width: 100%;
     height: auto;
+
     object-fit: contain;
 
     filter: drop-shadow(
-        0 10px 18px rgba(32, 58, 88, 0.12)
+        0 10px 18px rgba(32,58,88,0.12)
     );
 }
 
-/* TEXTO À DIREITA */
+/* TEXTO AR */
 
 .conteudo-ar {
     min-width: 0;
@@ -656,24 +516,18 @@ h2 {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: center;
 
     text-align: left;
 }
 
 .conteudo-ar h2 {
-    color: var(--azul-escuro);
-
     font-family: "Shrikhand", Georgia, serif;
     font-size: clamp(34px, 3.3vw, 52px);
-
-    font-weight: 400;
+    font-weight: normal;
     line-height: 1.15;
 
     margin-bottom: 14px;
 }
-
-/* LINHA DO TÍTULO */
 
 .linha-ar {
     width: 96px;
@@ -681,18 +535,16 @@ h2 {
 
     margin-bottom: 18px;
 
-    border-radius: 10px;
     background: var(--degrade-principal);
+    border-radius: 10px;
 }
 
 .conteudo-ar p {
     width: 100%;
     max-width: 600px;
 
-    color: var(--azul-escuro);
-
     font-size: clamp(17px, 1.5vw, 22px);
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1.6;
 }
 
@@ -707,9 +559,8 @@ h2 {
 
     gap: 12px;
 
-    width: auto;
-    max-width: 100%;
     min-height: 55px;
+    max-width: 100%;
 
     margin-top: 24px;
     padding: 13px 26px;
@@ -717,7 +568,7 @@ h2 {
     color: white;
     background: var(--degrade-principal);
 
-    border: 2px solid rgba(255, 255, 255, 0.70);
+    border: 2px solid rgba(255,255,255,0.70);
     border-radius: 999px;
 
     font-size: 17px;
@@ -728,17 +579,14 @@ h2 {
     text-decoration: none;
 
     box-shadow:
-        0 8px 20px rgba(32, 58, 88, 0.24);
+        0 8px 20px rgba(32,58,88,0.24);
 
     overflow: hidden;
 
     transition:
         transform 0.3s ease,
-        box-shadow 0.3s ease,
         filter 0.3s ease;
 }
-
-/* EFEITO DE BRILHO */
 
 .botao-experiencia::before {
     content: "";
@@ -753,7 +601,7 @@ h2 {
     background: linear-gradient(
         110deg,
         transparent,
-        rgba(255, 255, 255, 0.20),
+        rgba(255,255,255,0.20),
         transparent
     );
 
@@ -767,26 +615,13 @@ h2 {
     left: 140%;
 }
 
-.botao-experiencia:hover,
-.botao-experiencia:focus-visible {
+.botao-experiencia:hover {
     transform: translateY(-3px);
     filter: brightness(1.07);
-
-    box-shadow:
-        0 12px 28px rgba(32, 58, 88, 0.32);
-}
-
-.botao-experiencia:active {
-    transform: scale(0.98);
-}
-
-.botao-experiencia:focus-visible {
-    outline: 3px solid white;
-    outline-offset: 4px;
 }
 
 /* =========================================
-   11. GALERIA
+   9. GALERIA
 ========================================= */
 
 .galeria {
@@ -798,29 +633,26 @@ h2 {
 
     display: flex;
     flex-direction: column;
-
     gap: 16px;
-    background: transparent;
 }
-
-/* TÍTULO GALERIA */
 
 .galeria::before {
     content: "GALERIA";
 
     display: block;
-    width: 100%;
 
-    color: rgb(13, 39, 67);
+    width: 100%;
+    margin-bottom: 14px;
+
+    color: white;
 
     font-family: "Shrikhand", Georgia, serif;
     font-size: clamp(32px, 3.6vw, 48px);
 
     text-align: center;
-    margin-bottom: 14px;
 
     text-shadow:
-        0 2px 8px rgba(13, 39, 67, 0.25);
+        0 2px 8px rgba(13,39,67,0.25);
 }
 
 /* MOLDURAS */
@@ -830,32 +662,21 @@ h2 {
 
     width: 100%;
     min-width: 0;
-    min-height: 0;
 
-    margin: 0 auto;
-
-    border: 3px solid rgba(255, 255, 255, 0.85);
+    border: 3px solid rgba(255,255,255,0.85);
     border-radius: 10px;
 
-    background: rgba(255, 255, 255, 0.90);
+    background: rgba(255,255,255,0.90);
 
     box-shadow:
-        0 8px 20px rgba(15, 44, 75, 0.22);
+        0 8px 20px rgba(15,44,75,0.22);
 
     overflow: hidden;
-
-    transition:
-        box-shadow 0.35s ease,
-        transform 0.35s ease;
 }
-
-/* IMAGENS */
 
 .imagem-galeria > img:first-child {
     position: absolute;
     inset: 0;
-
-    display: block;
 
     width: 100%;
     height: 100%;
@@ -866,57 +687,37 @@ h2 {
     transition: transform 0.5s ease;
 }
 
-/* HOVER */
-
-@media (hover: hover) and (pointer: fine) {
-
-    .imagem-galeria:hover {
-        box-shadow:
-            0 12px 28px rgba(15, 44, 75, 0.28);
-    }
-
-    .imagem-galeria:hover > img:first-child {
-        transform: scale(1.015);
-    }
-}
-
-/* IMAGENS HORIZONTAIS */
-
 .imagem-1,
 .imagem-4 {
     aspect-ratio: 1.6 / 1;
 }
 
-/* DUAS COLUNAS */
-
 .linha-duas {
     width: 100%;
-    margin: 0 auto;
 
     display: grid;
-
     grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1fr);
+        minmax(0,1fr)
+        minmax(0,1fr);
 
     gap: 16px;
 }
 
-/* IMAGENS VERTICAIS */
-
 .linha-duas .imagem-galeria {
-    width: 100%;
     aspect-ratio: 0.85 / 1;
-    margin: 0;
+}
+
+@media (hover: hover) {
+    .imagem-galeria:hover > img:first-child {
+        transform: scale(1.015);
+    }
 }
 
 /* =========================================
-   12. TABLETS
+   10. TABLETS
 ========================================= */
 
 @media (max-width: 1000px) {
-
-    /* MENU */
 
     .cabecalho {
         padding: 18px 16px 0;
@@ -929,11 +730,9 @@ h2 {
 
     .menu a {
         min-height: 54px;
-        font-size: 16px;
         padding: 10px;
+        font-size: 16px;
     }
-
-    /* PÁGINA INICIAL */
 
     .inicio {
         padding: 44px 20px 58px;
@@ -947,22 +746,12 @@ h2 {
         width: 90%;
     }
 
-    .boas-vindas h1 {
-        font-size: clamp(29px, 4vw, 40px);
-    }
-
-    .boas-vindas p {
-        font-size: 18px;
-    }
-
-    /* SOBRE MIM */
-
     .sobre {
         width: calc(100% - 40px);
 
         grid-template-columns:
-            minmax(0, 1fr)
-            minmax(0, 1fr);
+            minmax(0,1fr)
+            minmax(0,1fr);
 
         gap: 30px;
         padding: 40px 0 22px;
@@ -970,18 +759,10 @@ h2 {
 
     .apresentacao h2 {
         font-size: 52px;
-        margin-bottom: 18px;
-    }
-
-    .apresentacao h2::after {
-        width: 65px;
-        height: 4px;
-        margin-top: 10px;
     }
 
     .apresentacao p {
         font-size: 19px;
-        line-height: 1.6;
     }
 
     .programas {
@@ -993,8 +774,6 @@ h2 {
         width: 50px;
         height: 50px;
     }
-
-    /* CONTACTOS */
 
     .contactos {
         width: calc(100% - 40px);
@@ -1029,15 +808,8 @@ h2 {
         height: 19px;
     }
 
-    /* EXPERIÊNCIA AR */
-
     .experiencia-ar {
         width: calc(100% - 40px);
-
-        grid-template-columns:
-            minmax(0, 0.95fr)
-            minmax(0, 1.05fr);
-
         gap: 25px;
         padding: 30px 15px;
     }
@@ -1059,18 +831,10 @@ h2 {
         padding: 12px 18px;
     }
 
-    /* GALERIA */
-
     .galeria {
         width: 86%;
         max-width: 780px;
-
-        padding: 22px 0 50px;
         gap: 14px;
-    }
-
-    .galeria::before {
-        font-size: 40px;
     }
 
     .linha-duas {
@@ -1079,12 +843,10 @@ h2 {
 }
 
 /* =========================================
-   13. TELEMÓVEIS
+   11. TELEMÓVEIS
 ========================================= */
 
 @media (max-width: 700px) {
-
-    /* MENU EM DUAS COLUNAS */
 
     .cabecalho {
         padding: 12px 10px 0;
@@ -1092,9 +854,8 @@ h2 {
 
     .menu {
         display: grid;
-
         grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+            repeat(2,minmax(0,1fr));
 
         gap: 9px;
         padding: 12px;
@@ -1104,32 +865,26 @@ h2 {
 
     .menu a {
         width: 100%;
-        min-width: 0;
         min-height: 48px;
 
         font-size: 15px;
-        line-height: 1.25;
-
         padding: 10px 6px;
 
         white-space: normal;
-        border-radius: 30px;
     }
 
-    /* PÁGINA INICIAL */
+    /* INÍCIO */
 
     .inicio {
         padding: 38px 16px 48px;
     }
 
-    .logo-topo {
-        padding: 0 3px;
-        margin-bottom: 16px;
-    }
-
     .logo-portefolio {
         width: 94%;
-        max-width: none;
+    }
+
+    .logo-topo {
+        margin-bottom: 16px;
     }
 
     .boas-vindas {
@@ -1137,20 +892,16 @@ h2 {
     }
 
     .boas-vindas h1 {
-        font-size: clamp(27px, 6vw, 35px);
-        letter-spacing: -0.5px;
-
-        margin-bottom: 12px;
-    }
-
-    .linha-boas-vindas {
-        width: 95px;
-        margin-bottom: 15px;
+        font-size: 30px;
     }
 
     .boas-vindas p {
         font-size: 16px;
         line-height: 1.6;
+    }
+
+    .linha-boas-vindas {
+        width: 95px;
     }
 
     /* SOBRE MIM */
@@ -1160,14 +911,9 @@ h2 {
 
         display: flex;
         flex-direction: column;
-        align-items: center;
 
         gap: 22px;
         padding: 30px 0 18px;
-    }
-
-    .fotografia {
-        width: 100%;
     }
 
     .foto-eva {
@@ -1177,10 +923,6 @@ h2 {
 
     .apresentacao {
         width: 100%;
-
-        align-items: flex-start;
-        text-align: left;
-
         padding: 0 5px;
     }
 
@@ -1245,11 +987,6 @@ h2 {
         font-size: 13px;
     }
 
-    .icone-contacto {
-        width: 20px;
-        height: 20px;
-    }
-
     /* EXPERIÊNCIA AR */
 
     .experiencia-ar {
@@ -1282,22 +1019,18 @@ h2 {
     .linha-ar {
         width: 80px;
         height: 4px;
-        margin-bottom: 14px;
     }
 
     .conteudo-ar p {
         max-width: 440px;
         font-size: 16px;
-        line-height: 1.5;
     }
 
     .botao-experiencia {
-        max-width: 100%;
         min-height: 50px;
-
         margin-top: 20px;
-        padding: 11px 20px;
 
+        padding: 11px 20px;
         font-size: 15px;
     }
 
@@ -1309,12 +1042,10 @@ h2 {
 
         padding: 18px 0 35px;
         gap: 11px;
-        margin: 0 auto;
     }
 
     .galeria::before {
         font-size: 34px;
-        margin-bottom: 9px;
     }
 
     .imagem-galeria {
@@ -1328,32 +1059,14 @@ h2 {
 }
 
 /* =========================================
-   14. TELEMÓVEIS PEQUENOS
+   12. TELEMÓVEIS PEQUENOS
 ========================================= */
 
 @media (max-width: 380px) {
 
-    .cabecalho {
-        padding: 10px 8px 0;
-    }
-
-    .menu {
-        gap: 7px;
-        padding: 9px;
-    }
-
     .menu a {
-        min-height: 46px;
         font-size: 13px;
         padding: 9px 5px;
-    }
-
-    .inicio {
-        padding-top: 32px;
-    }
-
-    .logo-portefolio {
-        width: 96%;
     }
 
     .boas-vindas h1 {
@@ -1362,11 +1075,6 @@ h2 {
 
     .boas-vindas p {
         font-size: 15px;
-    }
-
-    .sobre {
-        width: calc(100% - 24px);
-        gap: 18px;
     }
 
     .apresentacao h2 {
@@ -1380,10 +1088,6 @@ h2 {
     .programa-icone {
         width: 42px;
         height: 42px;
-    }
-
-    .titulo-contactos h2 {
-        font-size: 20px;
     }
 
     .contacto {
@@ -1407,18 +1111,10 @@ h2 {
         width: 94%;
         gap: 8px;
     }
-
-    .galeria::before {
-        font-size: 31px;
-    }
-
-    .linha-duas {
-        gap: 8px;
-    }
 }
 
 /* =========================================
-   15. ACESSIBILIDADE
+   13. ACESSIBILIDADE
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1430,19 +1126,7 @@ h2 {
     *,
     *::before,
     *::after {
-        animation: none !important;
         transition: none !important;
-    }
-
-    .menu a:hover,
-    .menu a:focus-visible,
-    .contacto:hover,
-    .contacto:focus-visible,
-    .programa-icone:hover,
-    .botao-experiencia:hover,
-    .botao-experiencia:focus-visible,
-    .botao-experiencia:active,
-    .imagem-galeria:hover > img:first-child {
-        transform: none;
+        animation: none !important;
     }
 }
