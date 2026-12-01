@@ -1,4 +1,4 @@
- /* =========================================
+/* =========================================
    1. TIPOGRAFIA
 ========================================= */
 
@@ -41,6 +41,7 @@
 
 /* =========================================
    3. CONFIGURAÇÕES GERAIS
+   DEGRADÊ CONTÍNUO DA PÁGINA
 ========================================= */
 
 * {
@@ -51,18 +52,33 @@
 
 html {
     scroll-behavior: smooth;
+    background: #0e659f;
 }
 
 body {
     width: 100%;
-    background: var(--branco);
+    min-height: 100vh;
+
     color: var(--azul-escuro);
     font-family: Arial, sans-serif;
     overflow-x: hidden;
+
+    background: linear-gradient(
+        to bottom,
+        #ffffff 0%,
+        #f5faff 15%,
+        #d9efff 35%,
+        #8dd0ff 55%,
+        #3db5ff 80%,
+        #0e659f 100%
+    );
+
+    background-repeat: no-repeat;
 }
 
 main {
     width: 100%;
+    display: flow-root;
 }
 
 section {
@@ -102,7 +118,8 @@ h2 {
 
     width: 100%;
     padding: 22px 20px 0;
-    background: white;
+
+    background: transparent;
 }
 
 .menu {
@@ -167,7 +184,7 @@ h2 {
 
     padding: 52px 20px 75px;
 
-    background: #FFFFFF;
+    background: transparent;
     text-align: center;
 }
 
@@ -308,6 +325,9 @@ h2 {
     text-align: left;
 }
 
+
+/* TÍTULO HELLO! */
+
 .apresentacao h2 {
     font-family: "Shrikhand", Georgia, serif;
 
@@ -317,6 +337,9 @@ h2 {
 
     margin-bottom: 22px;
 }
+
+
+/* TEXTO DE APRESENTAÇÃO */
 
 .apresentacao p {
     width: 100%;
@@ -523,19 +546,21 @@ h2 {
 
 /* =========================================
    11. GALERIA
-   NOVA LARGURA TOTAL
+   FUNDO TRANSPARENTE
 ========================================= */
 
 .galeria {
-    width: calc(100% - 40px);
+    width: 100%;
     max-width: none;
 
-    margin: 15px auto 45px;
+    margin: 20px 0 50px;
+    padding: 40px 20px 30px;
 
     display: flex;
     flex-direction: column;
-
     gap: 12px;
+
+    background: transparent;
 }
 
 
@@ -544,8 +569,10 @@ h2 {
 .imagem-galeria {
     position: relative;
 
-    width: 100%;
+    width: min(100%, 1180px);
     min-width: 0;
+
+    margin: 0 auto;
 
     border: 4px solid var(--azul-escuro);
     background: white;
@@ -575,10 +602,12 @@ h2 {
 }
 
 
-/* DUAS ILUSTRAÇÕES LADO A LADO */
+/* ILUSTRAÇÕES LADO A LADO */
 
 .linha-duas {
-    width: 100%;
+    width: min(100%, 1180px);
+
+    margin: 0 auto;
 
     display: grid;
 
@@ -593,7 +622,9 @@ h2 {
 /* ILUSTRAÇÕES VERTICAIS */
 
 .linha-duas .imagem-galeria {
+    width: 100%;
     aspect-ratio: 0.85 / 1;
+    margin: 0;
 }
 
 
@@ -686,9 +717,7 @@ h2 {
     /* GALERIA */
 
     .galeria {
-        width: calc(100% - 32px);
-        max-width: none;
-
+        padding: 34px 16px 26px;
         gap: 10px;
     }
 
@@ -869,12 +898,10 @@ h2 {
     /* GALERIA */
 
     .galeria {
-        width: calc(100% - 20px);
-        max-width: none;
-
+        padding: 24px 10px 22px;
         gap: 8px;
 
-        margin: 10px auto 30px;
+        margin: 10px 0 30px;
     }
 
     .imagem-galeria {
@@ -944,6 +971,9 @@ h2 {
         height: 46px;
     }
 
+
+    /* CONTACTOS */
+
     .contacto {
         font-size: 12px;
     }
@@ -957,9 +987,7 @@ h2 {
     /* GALERIA */
 
     .galeria {
-        width: calc(100% - 16px);
-        max-width: none;
-
+        padding: 20px 8px 18px;
         gap: 6px;
     }
 
