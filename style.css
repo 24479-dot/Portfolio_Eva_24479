@@ -1,5 +1,4 @@
-
-/* =========================================
+ /* =========================================
    1. TIPOGRAFIA
 ========================================= */
 
@@ -11,6 +10,7 @@
     font-style: normal;
     font-display: swap;
 }
+
 
 /* =========================================
    2. CORES
@@ -37,6 +37,7 @@
         #7ea9d3 100%
     );
 }
+
 
 /* =========================================
    3. CONFIGURAÇÕES GERAIS
@@ -89,6 +90,7 @@ h2 {
     white-space: nowrap;
     border: 0;
 }
+
 
 /* =========================================
    4. MENU PRINCIPAL
@@ -150,6 +152,7 @@ h2 {
     border-radius: 5px;
 }
 
+
 /* =========================================
    5. PÁGINA INICIAL
 ========================================= */
@@ -167,6 +170,7 @@ h2 {
     background: #FFFFFF;
     text-align: center;
 }
+
 
 /* =========================================
    6. LOGÓTIPO
@@ -195,6 +199,7 @@ h2 {
 
     margin: 0 auto;
 }
+
 
 /* =========================================
    7. TEXTO DE BOAS-VINDAS
@@ -234,9 +239,9 @@ h2 {
     margin: 0;
 }
 
+
 /* =========================================
    8. SOBRE MIM
-   LARGURA TOTAL E ALINHAMENTO HORIZONTAL
 ========================================= */
 
 .sobre {
@@ -257,6 +262,7 @@ h2 {
 
     padding: 55px 0 65px;
 }
+
 
 /* FOTOGRAFIA À ESQUERDA */
 
@@ -287,6 +293,7 @@ h2 {
     background: transparent;
 }
 
+
 /* TEXTO À DIREITA */
 
 .apresentacao {
@@ -304,7 +311,7 @@ h2 {
 .apresentacao h2 {
     font-family: "Shrikhand", Georgia, serif;
 
-    font-size: clamp(38px, 4vw, 60px);
+    font-size: clamp(48px, 5.6vw, 82px);
     font-weight: normal;
     line-height: 1.15;
 
@@ -315,12 +322,13 @@ h2 {
     width: 100%;
     max-width: 760px;
 
-    font-size: clamp(16px, 1.35vw, 21px);
+    font-size: clamp(18px, 1.9vw, 28px);
     font-weight: 600;
     line-height: 1.65;
 
     overflow-wrap: break-word;
 }
+
 
 /* PROGRAMAS */
 
@@ -334,10 +342,11 @@ h2 {
 }
 
 .programa-icone {
-    width: 42px;
-    height: 42px;
+    width: 64px;
+    height: 64px;
     object-fit: contain;
 }
+
 
 /* =========================================
    9. CONTACTOS
@@ -427,6 +436,7 @@ h2 {
     flex-shrink: 0;
 }
 
+
 /* =========================================
    10. EXPERIÊNCIA AR
 ========================================= */
@@ -510,20 +520,26 @@ h2 {
     outline-offset: 4px;
 }
 
+
 /* =========================================
    11. GALERIA
+   NOVA LARGURA TOTAL
 ========================================= */
 
 .galeria {
-    width: 82%;
-    max-width: 900px;
+    width: calc(100% - 40px);
+    max-width: none;
 
     margin: 15px auto 45px;
 
     display: flex;
     flex-direction: column;
-    gap: 8px;
+
+    gap: 12px;
 }
+
+
+/* MOLDURAS DAS ILUSTRAÇÕES */
 
 .imagem-galeria {
     position: relative;
@@ -533,7 +549,12 @@ h2 {
 
     border: 4px solid var(--azul-escuro);
     background: white;
+
+    overflow: hidden;
 }
+
+
+/* IMAGENS DA GALERIA */
 
 .imagem-galeria > img:first-child {
     display: block;
@@ -542,27 +563,39 @@ h2 {
     height: 100%;
 
     object-fit: cover;
+    object-position: center;
 }
+
+
+/* ILUSTRAÇÕES HORIZONTAIS */
 
 .imagem-1,
 .imagem-4 {
     aspect-ratio: 1.6 / 1;
 }
 
+
+/* DUAS ILUSTRAÇÕES LADO A LADO */
+
 .linha-duas {
     width: 100%;
 
     display: grid;
+
     grid-template-columns:
         minmax(0, 1fr)
         minmax(0, 1fr);
 
-    gap: 8px;
+    gap: 12px;
 }
+
+
+/* ILUSTRAÇÕES VERTICAIS */
 
 .linha-duas .imagem-galeria {
     aspect-ratio: 0.85 / 1;
 }
+
 
 /* =========================================
    12. TABLETS
@@ -600,6 +633,7 @@ h2 {
         font-size: 18px;
     }
 
+
     /* SOBRE MIM */
 
     .sobre {
@@ -614,12 +648,12 @@ h2 {
     }
 
     .apresentacao h2 {
-        font-size: 38px;
+        font-size: 52px;
         margin-bottom: 12px;
     }
 
     .apresentacao p {
-        font-size: 15px;
+        font-size: 19px;
         line-height: 1.5;
     }
 
@@ -629,9 +663,12 @@ h2 {
     }
 
     .programa-icone {
-        width: 35px;
-        height: 35px;
+        width: 50px;
+        height: 50px;
     }
+
+
+    /* CONTACTOS */
 
     .contactos {
         padding: 22px 16px 25px;
@@ -645,10 +682,21 @@ h2 {
         min-width: 210px;
     }
 
+
+    /* GALERIA */
+
     .galeria {
-        width: 84%;
+        width: calc(100% - 32px);
+        max-width: none;
+
+        gap: 10px;
+    }
+
+    .linha-duas {
+        gap: 10px;
     }
 }
+
 
 /* =========================================
    13. TELEMÓVEIS
@@ -682,6 +730,7 @@ h2 {
         white-space: normal;
     }
 
+
     /* PÁGINA INICIAL */
 
     .inicio {
@@ -708,6 +757,7 @@ h2 {
         font-size: 16px;
         line-height: 1.55;
     }
+
 
     /* SOBRE MIM */
 
@@ -740,12 +790,12 @@ h2 {
     }
 
     .apresentacao h2 {
-        font-size: 38px;
+        font-size: 50px;
         margin-bottom: 12px;
     }
 
     .apresentacao p {
-        font-size: 16px;
+        font-size: 20px;
         line-height: 1.6;
     }
 
@@ -755,9 +805,10 @@ h2 {
     }
 
     .programa-icone {
-        width: 38px;
-        height: 38px;
+        width: 50px;
+        height: 50px;
     }
+
 
     /* CONTACTOS */
 
@@ -794,6 +845,7 @@ h2 {
         height: 20px;
     }
 
+
     /* EXPERIÊNCIA AR */
 
     .experiencia-ar {
@@ -813,11 +865,15 @@ h2 {
         font-size: 11px;
     }
 
+
     /* GALERIA */
 
     .galeria {
-        width: 82%;
-        gap: 6px;
+        width: calc(100% - 20px);
+        max-width: none;
+
+        gap: 8px;
+
         margin: 10px auto 30px;
     }
 
@@ -826,9 +882,10 @@ h2 {
     }
 
     .linha-duas {
-        gap: 6px;
+        gap: 8px;
     }
 }
+
 
 /* =========================================
    14. TELEMÓVEIS PEQUENOS
@@ -866,6 +923,7 @@ h2 {
         font-size: 14px;
     }
 
+
     /* SOBRE MIM */
 
     .sobre {
@@ -874,16 +932,16 @@ h2 {
     }
 
     .apresentacao h2 {
-        font-size: 34px;
+        font-size: 44px;
     }
 
     .apresentacao p {
-        font-size: 15px;
+        font-size: 18px;
     }
 
     .programa-icone {
-        width: 35px;
-        height: 35px;
+        width: 46px;
+        height: 46px;
     }
 
     .contacto {
@@ -895,10 +953,21 @@ h2 {
         height: 18px;
     }
 
+
+    /* GALERIA */
+
     .galeria {
-        width: 82%;
+        width: calc(100% - 16px);
+        max-width: none;
+
+        gap: 6px;
+    }
+
+    .linha-duas {
+        gap: 6px;
     }
 }
+
 
 /* =========================================
    15. ACESSIBILIDADE
