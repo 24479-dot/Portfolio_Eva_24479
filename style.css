@@ -152,7 +152,6 @@ h2 {
     position: relative;
 
     color: white;
-
     font-size: clamp(16px, 1.3vw, 21px);
     font-weight: 700;
     line-height: 1.35;
@@ -246,10 +245,9 @@ h2 {
 
 .boas-vindas h1 {
     color: var(--azul-escuro);
-
     font-family: Arial, sans-serif;
-    font-size: clamp(32px, 4vw, 60px);
 
+    font-size: clamp(32px, 4vw, 60px);
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -1.3px;
@@ -259,7 +257,6 @@ h2 {
 
 .boas-vindas p {
     max-width: 800px;
-
     color: #536f96;
 
     font-size: clamp(18px, 1.8vw, 25px);
@@ -276,7 +273,6 @@ h2 {
 .sobre {
     width: calc(100% - 60px);
     max-width: 1600px;
-
     margin: 0 auto;
 
     display: grid;
@@ -286,7 +282,6 @@ h2 {
         minmax(0, 1.05fr);
 
     align-items: center;
-
     gap: clamp(35px, 5vw, 100px);
 
     padding: 55px 0 30px;
@@ -347,7 +342,6 @@ h2 {
     line-height: 1.15;
 
     color: var(--azul-escuro);
-
     margin-bottom: 25px;
 }
 
@@ -359,7 +353,6 @@ h2 {
 
     width: 85px;
     height: 5px;
-
     margin-top: 15px;
 
     border-radius: 10px;
@@ -425,7 +418,6 @@ h2 {
     max-width: 1600px;
 
     margin: 0 auto;
-
     padding: 5px 0 32px;
 }
 
@@ -490,7 +482,6 @@ h2 {
     padding: 13px 16px;
 
     color: var(--azul-escuro);
-
     background: rgba(255, 255, 255, 0.35);
 
     backdrop-filter: blur(8px);
@@ -504,7 +495,6 @@ h2 {
 
     font-size: clamp(13px, 1vw, 15px);
     font-weight: 700;
-
     text-align: center;
     text-decoration: none;
 
@@ -522,7 +512,6 @@ h2 {
 .contacto:hover,
 .contacto:focus-visible {
     transform: translateY(-3px);
-
     background: rgba(255, 255, 255, 0.65);
 
     box-shadow:
@@ -533,8 +522,6 @@ h2 {
     outline: 2px solid var(--azul-escuro);
     outline-offset: 4px;
 }
-
-/* ÍCONES */
 
 .icone-contacto {
     width: 23px;
@@ -561,7 +548,6 @@ h2 {
     align-items: center;
 
     padding: 32px 24px 45px;
-
     text-align: center;
 
     background: radial-gradient(
@@ -573,17 +559,19 @@ h2 {
 }
 
 /* =========================================
-   ESTRELA DO TARGET
-   AUMENTADA CERCA DE 20%
+   ESTRELA AR
+   AUMENTADA CERCA DE 40%
 ========================================= */
 
 .zona-trigger {
     position: relative;
 
-    /* ANTES: 340px */
-    /* AGORA: 408px */
+    /*
+       TAMANHO ANTERIOR: 408px
+       NOVO TAMANHO: 570px
+    */
 
-    width: min(62%, 408px);
+    width: min(80%, 570px);
     max-width: 90vw;
 
     margin-bottom: 10px;
@@ -687,7 +675,6 @@ h2 {
     content: "";
 
     position: absolute;
-
     top: 0;
     left: -100%;
 
@@ -744,7 +731,6 @@ h2 {
     flex-direction: column;
 
     gap: 16px;
-
     background: transparent;
 }
 
@@ -762,7 +748,6 @@ h2 {
     font-size: clamp(32px, 3.6vw, 48px);
 
     text-align: center;
-
     margin-bottom: 14px;
 }
 
@@ -792,7 +777,10 @@ h2 {
         transform 0.35s ease;
 }
 
-/* IMAGENS SEM RECORTE */
+/* =========================================
+   IMAGENS DA GALERIA
+   AGORA PREENCHEM A MOLDURA
+========================================= */
 
 .imagem-galeria > img:first-child {
     position: absolute;
@@ -803,7 +791,15 @@ h2 {
     width: 100%;
     height: 100%;
 
-    object-fit: contain;
+    /*
+       COVER FAZ A ILUSTRAÇÃO
+       PREENCHER TODA A MOLDURA,
+       SEM AS FAIXAS CLARAS LATERAIS.
+
+       A IMAGEM NÃO É DEFORMADA.
+    */
+
+    object-fit: cover;
     object-position: center;
 
     transition: transform 0.5s ease;
@@ -907,7 +903,6 @@ h2 {
             minmax(0, 1fr);
 
         gap: 30px;
-
         padding: 40px 0 22px;
     }
 
@@ -967,10 +962,15 @@ h2 {
         padding: 30px 20px 38px;
     }
 
-    /* ESTRELA 20% MAIOR NO TABLET */
+    /*
+       ESTRELA:
+       ANTES 384px
+       AGORA 538px
+    */
 
     .zona-trigger {
-        width: min(70%, 384px);
+        width: 85%;
+        max-width: 538px;
     }
 
     .experiencia-ar h2 {
@@ -1083,7 +1083,6 @@ h2 {
         align-items: center;
 
         gap: 22px;
-
         padding: 30px 0 18px;
     }
 
@@ -1156,7 +1155,6 @@ h2 {
 
         font-size: 13px;
         padding: 11px 14px;
-
         border-radius: 15px;
     }
 
@@ -1174,11 +1172,17 @@ h2 {
         padding: 22px 15px 32px;
     }
 
-    /* ESTRELA 20% MAIOR NO TELEMÓVEL */
+    /*
+       ESTRELA NO TELEMÓVEL:
+       CRESCE ATÉ AO ESPAÇO DISPONÍVEL.
+
+       NÃO ULTRAPASSA A LARGURA
+       DA ÁREA AR.
+    */
 
     .zona-trigger {
-        width: 77%;
-        max-width: 312px;
+        width: 96%;
+        max-width: 437px;
 
         margin-bottom: 10px;
     }
@@ -1190,7 +1194,6 @@ h2 {
 
     .experiencia-ar p {
         max-width: 100%;
-
         font-size: 15px;
         line-height: 1.5;
     }
@@ -1198,11 +1201,9 @@ h2 {
     .botao-experiencia {
         width: auto;
         max-width: 100%;
-
         min-height: 50px;
 
         font-size: 15px;
-
         margin-top: 16px;
         padding: 11px 23px;
 
@@ -1306,7 +1307,7 @@ h2 {
     /* EXPERIÊNCIA AR */
 
     .zona-trigger {
-        width: 79%;
+        width: 98%;
     }
 
     .experiencia-ar h2 {
