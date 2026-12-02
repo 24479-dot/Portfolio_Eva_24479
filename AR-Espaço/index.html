@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta name="theme-color" content="#203A58">
+
+    <title>Experiência AR Espaço | Eva Guedelha</title>
+
+    <link rel="stylesheet" href="./style.css?v=60">
+
+    <script src="./script.js?v=60" defer></script>
+</head>
+
+<body>
+
+    <!-- =====================================
+         1. ENTRADA
+    ===================================== -->
+
+    <section
+        id="ecra-inicio"
+        class="ecra ativo"
+    >
+
+        <span class="estrela estrela-1" aria-hidden="true">✦</span>
+        <span class="estrela estrela-2" aria-hidden="true">✧</span>
+        <span class="estrela estrela-3" aria-hidden="true">✦</span>
+        <span class="estrela estrela-4" aria-hidden="true">✧</span>
+
+        <div class="conteudo-ecra">
+
+            <p class="assinatura">
+                ✦ EVA GUEDELHA ✦
+            </p>
+
+            <h1 class="titulo-principal">
+                Experiência AR Espaço
+            </h1>
+
+            <p class="descricao">
+                Descobre uma animação espacial
+                que ganha vida através da
+                realidade aumentada.
+            </p>
+
+            <button
+                id="botao-iniciar"
+                class="botao-principal"
+                type="button"
+            >
+                ✦ Iniciar experiência
+            </button>
+
+            <p class="aviso">
+                Para uma melhor experiência,
+                utiliza a imagem impressa
+                e permite o acesso à câmara
+                do teu telemóvel.
+            </p>
+
+            <a
+                class="voltar"
+                href="../Portefolio/index.html#experiencias-ar"
+            >
+                Voltar ao portefólio
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         2. CARREGAMENTO
+    ===================================== -->
+
+    <section
+        id="ecra-carregamento"
+        class="ecra"
+    >
+
+        <div class="conteudo-ecra">
+
+            <div
+                id="circulo-progresso"
+                class="circulo-progresso"
+            >
+
+                <div class="circulo-interior">
+
+                    <span id="percentagem">
+                        0%
+                    </span>
+
+                </div>
+
+            </div>
+
+            <h2 class="titulo-secundario">
+                A preparar a experiência AR
+            </h2>
+
+            <div
+                id="barra-progresso"
+                class="barra-progresso"
+                role="progressbar"
+                aria-label="Carregamento da experiência"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+            >
+
+                <div id="barra-valor"></div>
+
+            </div>
+
+            <p id="texto-carregamento">
+                A preparar o reconhecimento...
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         3. ERRO
+    ===================================== -->
+
+    <section
+        id="ecra-erro"
+        class="ecra"
+    >
+
+        <div class="conteudo-ecra">
+
+            <div
+                class="icone-erro"
+                aria-hidden="true"
+            >
+                !
+            </div>
+
+            <h2 class="titulo-secundario">
+                Ocorreu um erro
+            </h2>
+
+            <p
+                id="texto-erro"
+                class="texto-erro"
+            >
+                Não foi possível carregar
+                a experiência AR.
+            </p>
+
+            <button
+                id="botao-repetir"
+                class="botao-principal"
+                type="button"
+            >
+                Tentar novamente
+            </button>
+
+            <a
+                class="voltar"
+                href="../Portefolio/index.html#experiencias-ar"
+            >
+                Voltar ao portefólio
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         4. EXPERIÊNCIA AR
+    ===================================== -->
+
+    <section
+        id="ecra-ar"
+        class="ecra-ar"
+    >
+
+        <!--
+            A cena MindAR é criada
+            pelo script.js.
+
+            A animação e a moldura
+            continuam a ser as originais.
+        -->
+
+        <div id="area-ar"></div>
+
+
+        <!-- CONTROLOS DA CÂMARA -->
+
+        <div class="barra-scanner">
+
+            <a
+                class="botao-scanner"
+                href="../Portefolio/index.html#experiencias-ar"
+            >
+                ← Voltar
+            </a>
+
+            <span class="etiqueta-scanner">
+                ✦ AR ESPAÇO
+            </span>
+
+        </div>
+
+
+        <!-- MENSAGEM INFERIOR -->
+
+        <p
+            id="mensagem-scanner"
+            class="mensagem-scanner"
+            aria-live="polite"
+        >
+            Aponta a câmara para o planeta impresso ✦
+        </p>
+
+    </section>
+
+</body>
+</html>
