@@ -1,34 +1,37 @@
 
-/* =========================================
-   1. FONTE E CORES
-========================================= */
-
 @font-face {
     font-family: "Shrikhand";
-    src: url("../Portefolio/fontes/Shrikhand-Regular.ttf")
-         format("truetype");
-    font-style: normal;
-    font-weight: 400;
+    src: url("../Portefolio/fontes/Shrikhand-Regular.ttf") format("truetype");
     font-display: swap;
 }
 
 :root {
-    --azul-escuro: #203A58;
-    --azul-medio: #4775A0;
-    --azul-claro: #9AC7E8;
-    --branco: #FFFFFF;
+    --marinho: #091C2D;
+    --petroleo: #17445D;
+    --azul-espaco: #42627B;
+    --roxo: #765183;
+    --verde-planeta: #AFCB83;
+    --amarelo-estrela: #F4E36F;
 
-    --degrade: linear-gradient(
-        135deg,
-        #203A58 0%,
-        #3F678E 50%,
-        #9AC7E8 100%
-    );
+    --fundo-espacial:
+        radial-gradient(
+            ellipse at 85% 20%,
+            rgba(118,81,131,0.55) 0%,
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 12% 80%,
+            rgba(175,203,131,0.15) 0%,
+            transparent 38%
+        ),
+        linear-gradient(
+            135deg,
+            #091C2D 0%,
+            #17445D 38%,
+            #42627B 75%,
+            #765183 100%
+        );
 }
-
-/* =========================================
-   2. CONFIGURAÇÕES GERAIS
-========================================= */
 
 * {
     margin: 0;
@@ -44,68 +47,77 @@ body {
 }
 
 body {
-    background: var(--azul-escuro);
-    color: white;
     font-family: Georgia, serif;
-}
-
-button,
-a {
-    -webkit-tap-highlight-color: transparent;
+    color: white;
+    background: var(--marinho);
 }
 
 [hidden] {
     display: none !important;
 }
 
-/* =========================================
-   3. ECRÃS
-========================================= */
+/* ECRÃS */
 
 .ecra {
     position: fixed;
     inset: 0;
-
     z-index: 20;
 
     width: 100%;
-    height: 100%;
     height: 100dvh;
 
     display: none;
     align-items: center;
     justify-content: center;
 
-    padding:
-        max(25px, env(safe-area-inset-top))
-        22px
-        max(25px, env(safe-area-inset-bottom));
-
-    background: var(--degrade);
-    color: white;
-
+    padding: 24px;
     overflow-y: auto;
+
+    color: white;
+    background: var(--fundo-espacial);
 }
 
 .ecra.ativo {
     display: flex;
-
-    animation:
-        aparecer 0.55s ease both;
+    animation: aparecer 0.5s ease both;
 }
 
 @keyframes aparecer {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
+
+/* PEQUENAS ESTRELAS NO FUNDO */
+
+.ecra::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(244,227,111,0.65) 1px,
+            transparent 1.8px
+        ),
+        radial-gradient(
+            circle,
+            rgba(255,255,255,0.4) 1px,
+            transparent 1.8px
+        );
+
+    background-size: 151px 163px, 199px 173px;
+    background-position: 18px 37px, 90px 70px;
+    opacity: 0.32;
+}
+
+/* CONTEÚDO */
 
 .conteudo-ecra {
     position: relative;
+    z-index: 3;
 
     width: 100%;
     max-width: 650px;
@@ -113,43 +125,35 @@ a {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
 
     gap: 22px;
-    padding: 35px 12px;
+    padding: 32px 12px;
 
     text-align: center;
 }
 
-/* =========================================
-   4. ESTRELAS DECORATIVAS
-========================================= */
+/* ESTRELAS DECORATIVAS */
 
 .estrela {
     position: absolute;
+    z-index: 2;
 
-    z-index: 1;
-
-    color: #D9EEFC;
-
-    line-height: 1;
+    color: var(--amarelo-estrela);
     pointer-events: none;
 
-    animation:
-        flutuar 5s ease-in-out infinite;
+    text-shadow: 0 0 14px rgba(244,227,111,0.3);
+    animation: flutuar 5s ease-in-out infinite;
 }
 
 .estrela-1 {
     top: 12%;
     left: 10%;
-
     font-size: 30px;
 }
 
 .estrela-2 {
     top: 24%;
     right: 12%;
-
     font-size: 26px;
     animation-delay: -1s;
 }
@@ -157,7 +161,6 @@ a {
 .estrela-3 {
     bottom: 20%;
     left: 14%;
-
     font-size: 24px;
     animation-delay: -2s;
 }
@@ -165,67 +168,96 @@ a {
 .estrela-4 {
     bottom: 13%;
     right: 10%;
-
     font-size: 29px;
     animation-delay: -3s;
 }
 
+.estrela-5 {
+    top: 42%;
+    left: 5%;
+    font-size: 16px;
+}
+
+.estrela-6 {
+    top: 57%;
+    right: 6%;
+    font-size: 18px;
+}
+
 @keyframes flutuar {
-    0%,
-    100% {
+    0%, 100% {
         transform: translateY(0);
         opacity: 0.65;
     }
 
     50% {
-        transform: translateY(-10px);
+        transform: translateY(-9px);
         opacity: 1;
     }
 }
 
-/* =========================================
-   5. TÍTULOS
-========================================= */
+/* PLANETA ABSTRATO DE FUNDO */
+
+.planeta-decorativo {
+    position: absolute;
+    z-index: 1;
+
+    right: -85px;
+    bottom: -180px;
+
+    width: 420px;
+    height: 420px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            rgba(175,203,131,0.22) 0%,
+            rgba(118,81,131,0.24) 42%,
+            transparent 72%
+        );
+
+    border: 1px solid rgba(175,203,131,0.12);
+    pointer-events: none;
+}
+
+/* TIPOGRAFIA */
 
 .assinatura {
-    color: #D9EEFC;
-
+    color: #DCE7ED;
     font-family: Arial, sans-serif;
     font-size: 11px;
     font-weight: 800;
-
     letter-spacing: 3px;
-
-    margin-bottom: 5px;
 }
 
 .titulo-principal {
     max-width: 580px;
 
-    color: white;
-
     font-family: "Shrikhand", Georgia, serif;
     font-size: clamp(36px, 6vw, 58px);
     font-weight: normal;
+    line-height: 1.25;
 
-    line-height: 1.22;
+    color: white;
     text-wrap: balance;
 }
 
 .descricao {
     max-width: 470px;
-
-    color: #F1F8FE;
-
-    font-family: Georgia, serif;
     font-size: clamp(18px, 3vw, 23px);
-
     line-height: 1.6;
+    color: #EFF5F8;
 }
 
-/* =========================================
-   6. BOTÃO PRINCIPAL
-========================================= */
+.titulo-secundario {
+    max-width: 500px;
+    font-size: clamp(25px, 5vw, 34px);
+    line-height: 1.3;
+}
+
+/* BOTÃO */
 
 .botao-principal {
     width: min(100%, 400px);
@@ -235,34 +267,25 @@ a {
     align-items: center;
     justify-content: center;
 
-    gap: 12px;
-
-    margin-top: 20px;
+    margin-top: 16px;
     padding: 14px 26px;
 
-    background: rgba(255,255,255,0.12);
     color: white;
+    background: rgba(118,81,131,0.20);
 
     border: 2px solid rgba(255,255,255,0.8);
     border-radius: 22px;
 
     font-family: Georgia, serif;
-    font-size: clamp(17px, 3.5vw, 21px);
+    font-size: clamp(17px,3.5vw,21px);
     font-weight: bold;
 
-    text-align: center;
     cursor: pointer;
-
-    box-shadow:
-        0 8px 25px rgba(13,39,67,0.14);
-
-    transition:
-        transform 0.25s ease,
-        background-color 0.25s ease;
+    transition: background 0.25s, transform 0.25s;
 }
 
 .botao-principal:hover {
-    background: rgba(255,255,255,0.24);
+    background: rgba(175,203,131,0.2);
     transform: translateY(-2px);
 }
 
@@ -274,62 +297,48 @@ a {
 .botao-principal:focus-visible,
 .botao-scanner:focus-visible,
 .voltar:focus-visible {
-    outline: 3px solid white;
+    outline: 3px solid var(--amarelo-estrela);
     outline-offset: 4px;
 }
 
-/* =========================================
-   7. AVISO E VOLTAR
-========================================= */
+/* AVISO E VOLTAR */
 
 .aviso {
     max-width: 420px;
-
-    margin-top: 4px;
-
-    color: #D9EEFC;
-
     font-family: Arial, sans-serif;
     font-size: 14px;
     line-height: 1.6;
+    color: #DFE9EE;
 }
 
 .voltar {
     color: white;
-
-    font-family: Georgia, serif;
     font-size: 15px;
-
-    margin-top: 8px;
-
     text-decoration: underline;
     text-underline-offset: 5px;
 }
 
 .voltar:hover {
-    color: #D9EEFC;
+    color: var(--amarelo-estrela);
 }
 
-/* =========================================
-   8. CARREGAMENTO
-========================================= */
+/* PROGRESSO */
 
 .circulo-progresso {
     --valor: 0%;
 
     width: 180px;
     height: 180px;
+    padding: 5px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    padding: 5px;
-
     border-radius: 50%;
 
     background: conic-gradient(
-        #E8F4FC var(--valor),
+        var(--verde-planeta) var(--valor),
         rgba(255,255,255,0.18) 0
     );
 }
@@ -343,55 +352,38 @@ a {
     justify-content: center;
 
     border-radius: 50%;
-    background: #365E84;
+    background: #214156;
 }
 
 #percentagem {
-    font-family: Georgia, serif;
     font-size: 43px;
     font-weight: bold;
 }
 
-.titulo-secundario {
-    max-width: 500px;
-
-    font-family: Georgia, serif;
-    font-size: clamp(25px, 5vw, 34px);
-
-    line-height: 1.3;
-}
-
 .barra-progresso {
-    width: min(100%, 440px);
+    width: min(100%,440px);
     height: 9px;
 
     overflow: hidden;
-
     border-radius: 999px;
-    background: rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.2);
 }
 
 #barra-valor {
     width: 0%;
     height: 100%;
 
-    background: #E8F4FC;
-    border-radius: inherit;
-
-    transition: width 0.2s ease;
+    background: var(--verde-planeta);
+    transition: width 0.2s;
 }
 
 #texto-carregamento {
-    color: #E9F5FE;
-
+    color: #E2EEF2;
     font-family: Arial, sans-serif;
     font-size: 15px;
-    line-height: 1.5;
 }
 
-/* =========================================
-   9. ERRO
-========================================= */
+/* ERRO */
 
 .icone-erro {
     width: 130px;
@@ -405,34 +397,25 @@ a {
     border-radius: 50%;
 
     font-size: 70px;
-    font-weight: bold;
 }
 
 .texto-erro {
     max-width: 460px;
-
-    color: #F1F8FE;
-
     font-size: 18px;
     line-height: 1.6;
 }
 
-/* =========================================
-   10. CÂMARA AR
-========================================= */
+/* CÂMARA MINDAR */
 
 .ecra-ar {
     position: fixed;
     inset: 0;
-
     z-index: 1;
 
     width: 100%;
-    height: 100%;
     height: 100dvh;
 
-    background: #000;
-
+    background: black;
     overflow: hidden;
 }
 
@@ -446,7 +429,6 @@ a {
 
 #area-ar a-scene {
     position: absolute !important;
-
     width: 100% !important;
     height: 100% !important;
 }
@@ -455,9 +437,10 @@ a {
     display: block;
 }
 
+/* CONTROLOS DA CÂMARA */
+
 .barra-scanner {
     position: absolute;
-
     z-index: 10;
 
     top: max(18px, env(safe-area-inset-top));
@@ -465,55 +448,40 @@ a {
     right: 15px;
 
     display: flex;
-    align-items: center;
     justify-content: space-between;
-
     gap: 12px;
 }
 
 .botao-scanner,
 .etiqueta-scanner {
+    min-height: 45px;
+    padding: 10px 17px;
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    min-height: 45px;
-
-    padding: 10px 17px;
-
     color: white;
-    background: rgba(32,58,88,0.88);
+    background: rgba(9,28,45,0.9);
 
-    border: 1px solid rgba(255,255,255,0.60);
+    border: 1px solid rgba(255,255,255,0.6);
     border-radius: 35px;
 
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-    font-weight: bold;
-
+    font: bold 13px Arial, sans-serif;
     text-decoration: none;
-
-    backdrop-filter: blur(8px);
 }
 
 .etiqueta-scanner {
     pointer-events: none;
 }
 
-/* =========================================
-   11. MENSAGEM DO SCANNER
-========================================= */
+/* INSTRUÇÃO INFERIOR */
 
 .mensagem-scanner {
     position: absolute;
-
     z-index: 10;
 
-    bottom: max(
-        28px,
-        env(safe-area-inset-bottom)
-    );
-
+    bottom: max(28px, env(safe-area-inset-bottom));
     left: 50%;
     transform: translateX(-50%);
 
@@ -523,29 +491,32 @@ a {
     padding: 13px 20px;
 
     color: white;
-    background: rgba(32,58,88,0.88);
+    background: rgba(9,28,45,0.9);
 
     border: 1px solid rgba(255,255,255,0.55);
     border-radius: 35px;
 
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    line-height: 1.4;
-
+    font: 14px/1.4 Arial, sans-serif;
     text-align: center;
-
-    backdrop-filter: blur(8px);
 }
 
-/* =========================================
-   12. TELEMÓVEIS PEQUENOS
-========================================= */
+@media (max-width: 700px) {
+    .planeta-decorativo {
+        width: 290px;
+        height: 290px;
+        right: -100px;
+        bottom: -120px;
+    }
+
+    .estrela-5,
+    .estrela-6 {
+        display: none;
+    }
+}
 
 @media (max-width: 500px) {
-
     .conteudo-ecra {
         gap: 18px;
-        padding: 25px 6px;
     }
 
     .titulo-principal {
@@ -573,20 +544,9 @@ a {
     .aviso {
         font-size: 13px;
     }
-
-    .botao-scanner,
-    .etiqueta-scanner {
-        font-size: 12px;
-        padding: 9px 13px;
-    }
 }
 
-/* =========================================
-   13. ACESSIBILIDADE
-========================================= */
-
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
