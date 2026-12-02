@@ -1,33 +1,41 @@
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
 
     "use strict";
 
     /* =====================================
-       1. CONFIGURAÇÕES ORIGINAIS
+       1. CONFIGURAÇÕES
     ===================================== */
 
-    const totalFrames = 125;
-    const fps = 25;
+    const TOTAL_FRAMES = 125;
+    const FPS = 25;
 
-    const largura = 1.5;
+    const DURACAO_ANTES = 2000;
+    const DURACAO_ANIMACAO =
+        (TOTAL_FRAMES / FPS) * 1000;
+    const DURACAO_DEPOIS = 2000;
 
-    const corMoldura = "#153E54";
-    const espessuraMoldura = 0.025;
+    const LARGURA_AR = 1.5;
+    const COR_MOLDURA = "#153E54";
+    const ESPESSURA_MOLDURA = 0.025;
 
-    const pasta = "animacao-espaco/Composição 1/";
+    const PASTA_IMAGENS =
+        "./animacao-espaco/Composição 1/";
+
+    const FICHEIRO_MUSICA =
+        "./animacao-espaco/musica/musica.mp3";
 
     /* =====================================
-       2. ELEMENTOS DOS ECRÃS
+       2. ECRÃS
     ===================================== */
 
-    const ecraInicio =
+    const inicio =
         document.getElementById("ecra-inicio");
 
-    const ecraCarregamento =
+    const carregamento =
         document.getElementById("ecra-carregamento");
 
-    const ecraErro =
+    const erro =
         document.getElementById("ecra-erro");
 
     const botaoIniciar =
@@ -39,10 +47,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const percentagem =
         document.getElementById("percentagem");
 
-    const circuloProgresso =
+    const circulo =
         document.getElementById("circulo-progresso");
 
-    const barraValor =
+    const barra =
         document.getElementById("barra-valor");
 
     const barraProgresso =
@@ -61,57 +69,136 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("mensagem-scanner");
 
     /* =====================================
-       3. VARIÁVEIS DA EXPERIÊNCIA
+       3. MÚSICA
+    ===================================== */
+
+    const musica = new Audio(FICHEIRO_MUSICA);
+
+    musica.preload = "auto";
+
+    // A música pode repetir se o ficheiro
+    // tiver menos de 9 segundos.
+    // Será sempre parada no final da sequência.
+    musica.loop = true;
+
+    musica.volume = 0.85;
+
+    let audioAutorizado = false;
+
+    async function autorizarSom() {
+
+        try {
+
+            musica.muted = true;
+
+            const reproducao = musica.play();
+
+            if (reproducao) {
+                await reproducao;
+            }
+
+            musica.pause();
+            musica.currentTime = 0;
+            musica.muted = false;
+
+            audioAutorizado = true;
+
+        } catch (e) {
+
+            musica.pause();
+            musica.muted = false;
+
+            console.warn(
+                "O navegador poderá exigir ativar o som.",
+                e
+            );
+
+        }
+
+    }
+
+    async function tocarMusica() {
+
+        musica.pause();
+        musica.currentTime = 0;
+        musica.muted = false;
+
+        try {
+
+            await musica.play();
+
+        } catch (e) {
+
+            console.warn(
+                "O navegador bloqueou a música.",
+                e
+            );
+
+            mensagem.textContent =
+                "A experiência começou, mas o som " +
+                "foi bloqueado pelo navegador.";
+
+        }
+
+    }
+
+    function pararMusica() {
+
+        musica.pause();
+
+        try {
+            musica.currentTime = 0;
+        } catch (e) {
+            // O áudio poderá ainda não estar pronto.
+        }
+
+    }
+
+    /* =====================================
+       4. VARIÁVEIS DA ANIMAÇÃO
     ===================================== */
 
     let cena = null;
     let target = null;
     let composicao = null;
-    let animacao = null;
-    let moldura = null;
 
     let imagens = [];
 
     let carregado = false;
     let targetVisivel = false;
-
-    let aReproduzir = false;
-    let fotogramaAnterior = -1;
-
-    let inicioAnimacao = 0;
-    let identificadorAnimacao = null;
-
-    let temporizadorEncontrado = null;
-    let temporizadorPerdido = null;
-
     let experienciaIniciada = false;
 
+    let estado = "parado";
+
+    let temporizadores = [];
+
+    let raf = null;
+    let inicioFrames = 0;
+
+    let canvas = null;
+    let contexto = null;
+    let textura = null;
+
     /* =====================================
-       4. TROCAR ECRÃS
+       5. ECRÃS E PROGRESSO
     ===================================== */
 
     function mostrarEcra(elemento) {
 
-        [
-            ecraInicio,
-            ecraCarregamento,
-            ecraErro
-        ].forEach(function (ecra) {
+        [inicio, carregamento, erro].forEach(
+            ecra => {
 
-            ecra.classList.toggle(
-                "ativo",
-                ecra === elemento
-            );
+                ecra.classList.toggle(
+                    "ativo",
+                    ecra === elemento
+                );
 
-        });
+            }
+        );
 
     }
 
-    /* =====================================
-       5. ATUALIZAR CARREGAMENTO
-    ===================================== */
-
-    function atualizarProgresso(valor, texto) {
+    function progresso(valor, texto) {
 
         const numero = Math.max(
             0,
@@ -121,17 +208,17 @@ document.addEventListener("DOMContentLoaded", function () {
         percentagem.textContent =
             numero + "%";
 
-        circuloProgresso.style.setProperty(
+        circulo.style.setProperty(
             "--valor",
             numero + "%"
         );
 
-        barraValor.style.width =
+        barra.style.width =
             numero + "%";
 
         barraProgresso.setAttribute(
             "aria-valuenow",
-            String(numero)
+            numero
         );
 
         textoCarregamento.textContent =
@@ -140,57 +227,69 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* =====================================
-       6. MOSTRAR ERRO
+       6. TEMPORIZADORES
     ===================================== */
 
-    function mostrarErro(erro) {
+    function agendar(funcao, atraso) {
 
-        console.error(
-            "Erro na AR Espaço:",
-            erro
-        );
+        const id = setTimeout(funcao, atraso);
 
-        pararAnimacao();
+        temporizadores.push(id);
 
-        const mensagemErro =
-            erro instanceof Error
-                ? erro.message
-                : String(erro);
+        return id;
 
-        textoErro.textContent =
-            "Não foi possível iniciar a experiência. " +
-            "Verifica a ligação à Internet, " +
-            "os ficheiros da animação e " +
-            "as permissões da câmara.";
+    }
 
-        if (
-            mensagemErro.includes("Fotograma")
-        ) {
+    function limparTemporizadores() {
 
-            textoErro.textContent =
-                "Não foi possível carregar " +
-                "todos os fotogramas da animação. " +
-                "Confirma os nomes e a pasta das imagens.";
+        temporizadores.forEach(clearTimeout);
 
-        }
-
-        mostrarEcra(ecraErro);
-
-        botaoIniciar.disabled = false;
-        experienciaIniciada = false;
+        temporizadores = [];
 
     }
 
     /* =====================================
-       7. CARREGAR BIBLIOTECAS
+       7. PARAR A EXPERIÊNCIA
+    ===================================== */
+
+    function pararExperiencia() {
+
+        limparTemporizadores();
+
+        if (raf !== null) {
+
+            cancelAnimationFrame(raf);
+            raf = null;
+
+        }
+
+        pararMusica();
+
+        estado = "parado";
+
+        if (composicao) {
+
+            composicao.setAttribute(
+                "visible",
+                false
+            );
+
+            composicao.setAttribute(
+                "scale",
+                "0.05 0.05 0.05"
+            );
+
+        }
+
+    }
+
+    /* =====================================
+       8. BIBLIOTECAS
     ===================================== */
 
     function carregarScript(url) {
 
-        return new Promise(function (
-            resolve,
-            reject
-        ) {
+        return new Promise((resolve, reject) => {
 
             const script =
                 document.createElement("script");
@@ -199,16 +298,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             script.onload = resolve;
 
-            script.onerror = function () {
-
-                reject(
-                    new Error(
-                        "Não foi possível carregar " +
-                        "a biblioteca: " + url
-                    )
-                );
-
-            };
+            script.onerror = () => reject(
+                new Error(
+                    "Erro ao carregar biblioteca: " +
+                    url
+                )
+            );
 
             document.head.appendChild(script);
 
@@ -216,9 +311,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-    async function prepararBibliotecas() {
+    async function carregarBibliotecas() {
 
-        atualizarProgresso(
+        progresso(
             3,
             "A preparar a realidade aumentada..."
         );
@@ -231,9 +326,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
-        atualizarProgresso(
+        progresso(
             8,
-            "A preparar o reconhecimento MindAR..."
+            "A preparar o MindAR..."
         );
 
         if (!AFRAME.components["mindar-image"]) {
@@ -247,7 +342,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!AFRAME.components["mindar-image"]) {
 
             throw new Error(
-                "A biblioteca MindAR não está disponível."
+                "A biblioteca MindAR não carregou."
             );
 
         }
@@ -255,7 +350,80 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* =====================================
-       8. CRIAR CENA AR
+       9. CARREGAR AS IMAGENS
+    ===================================== */
+
+    function carregarImagem(url) {
+
+        return new Promise((resolve, reject) => {
+
+            const img = new Image();
+
+            img.onload = () => resolve(img);
+
+            img.onerror = () => reject(
+                new Error(
+                    "Imagem não encontrada: " + url
+                )
+            );
+
+            img.src = url;
+
+        });
+
+    }
+
+    async function carregarFotogramas() {
+
+        imagens = new Array(TOTAL_FRAMES);
+
+        let proximo = 0;
+        let concluidos = 0;
+
+        async function trabalhador() {
+
+            while (proximo < TOTAL_FRAMES) {
+
+                const indice = proximo++;
+
+                const numero =
+                    String(indice).padStart(5, "0");
+
+                const caminho =
+                    PASTA_IMAGENS +
+                    "Composição 1_" +
+                    numero +
+                    ".png";
+
+                imagens[indice] =
+                    await carregarImagem(caminho);
+
+                concluidos++;
+
+                progresso(
+                    12 +
+                    (concluidos / TOTAL_FRAMES) * 70,
+                    "A carregar animação: " +
+                    concluidos +
+                    "/" +
+                    TOTAL_FRAMES
+                );
+
+            }
+
+        }
+
+        await Promise.all(
+            Array.from(
+                { length: 5 },
+                () => trabalhador()
+            )
+        );
+
+    }
+
+    /* =====================================
+       10. CENA MINDAR
     ===================================== */
 
     function criarCena() {
@@ -263,9 +431,7 @@ document.addEventListener("DOMContentLoaded", function () {
         areaAR.innerHTML = `
 
             <a-scene
-
                 id="cena-ar"
-
                 embedded
 
                 mindar-image="
@@ -288,29 +454,19 @@ document.addEventListener("DOMContentLoaded", function () {
                 device-orientation-permission-ui="
                     enabled: false">
 
-                <!-- CÂMARA -->
-
                 <a-camera
                     position="0 0 0"
                     look-controls="enabled: false">
                 </a-camera>
 
-                <!-- MARCADOR -->
-
                 <a-entity
                     id="target-espaco"
                     mindar-image-target="targetIndex: 0">
 
-                    <!-- COMPOSIÇÃO ORIGINAL -->
-
                     <a-entity
-
                         id="composicao"
-
                         position="0 0 0.05"
-
                         scale="0.05 0.05 0.05"
-
                         visible="false"
 
                         animation__entrada="
@@ -319,61 +475,26 @@ document.addEventListener("DOMContentLoaded", function () {
                             to: 1 1 1;
                             dur: 3000;
                             easing: easeInOutQuad;
-                            loop: false;
-                            startEvents: aparecer;
-                            pauseEvents: desaparecer;">
-
-                        <!-- ANIMAÇÃO -->
+                            startEvents: aparecer">
 
                         <a-plane
-
-                            id="animacao"
-
+                            id="plano-animacao"
                             position="0 0 0"
-
-                            width="1.5"
-                            height="0.735"
-
                             material="
                                 shader: flat;
                                 transparent: true;
                                 side: double;
-                                depthWrite: false;
-                                opacity: 0;"
-
-                            animation__opacidade="
-                                property: material.opacity;
-                                from: 0;
-                                to: 1;
-                                dur: 3000;
-                                easing: easeInOutQuad;
-                                startEvents: aparecer;
-                                pauseEvents: desaparecer;">
+                                depthWrite: false">
                         </a-plane>
 
-                        <!-- MOLDURA AZUL -->
-
                         <a-plane
-
                             id="moldura"
-
-                            position="0 0 -0.002"
-
+                            position="0 0 -0.003"
                             material="
                                 shader: flat;
                                 transparent: true;
                                 side: double;
-                                depthWrite: false;
-                                opacity: 0;"
-
-                            animation__opacidade="
-                                property: material.opacity;
-                                from: 0;
-                                to: 1;
-                                dur: 3000;
-                                easing: easeInOutQuad;
-                                startEvents: aparecer;
-                                pauseEvents: desaparecer;">
+                                depthWrite: false">
                         </a-plane>
 
                     </a-entity>
@@ -393,14 +514,6 @@ document.addEventListener("DOMContentLoaded", function () {
         composicao =
             document.getElementById("composicao");
 
-        animacao =
-            document.getElementById("animacao");
-
-        moldura =
-            document.getElementById("moldura");
-
-        /* EVENTOS MINDAR */
-
         target.addEventListener(
             "targetFound",
             reconhecerTarget
@@ -411,34 +524,23 @@ document.addEventListener("DOMContentLoaded", function () {
             perderTarget
         );
 
-        cena.addEventListener(
-            "arError",
-            function () {
+        cena.addEventListener("arError", () => {
 
-                mostrarErro(
-                    new Error(
-                        "Erro ao iniciar a câmara."
-                    )
-                );
+            mostrarErro(
+                new Error("Falha na câmara MindAR.")
+            );
 
-            }
-        );
+        });
 
     }
 
-    /* =====================================
-       9. ESPERAR CENA A-FRAME
-    ===================================== */
-
     function esperarCena() {
 
-        return new Promise(function (resolve) {
+        return new Promise(resolve => {
 
             if (cena.hasLoaded) {
-
                 resolve();
                 return;
-
             }
 
             cena.addEventListener(
@@ -452,319 +554,208 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* =====================================
-       10. CARREGAR FOTOGRAMAS
+       11. PREPARAR TEXTURA DA ANIMAÇÃO
     ===================================== */
 
-    function carregarImagem(url) {
+    function prepararTextura() {
 
-        return new Promise(function (
-            resolve,
-            reject
-        ) {
+        const primeira = imagens[0];
 
-            const imagem = new Image();
+        canvas = document.createElement("canvas");
 
-            imagem.onload = function () {
-                resolve(imagem);
-            };
+        canvas.width = primeira.naturalWidth;
+        canvas.height = primeira.naturalHeight;
 
-            imagem.onerror = function () {
+        contexto = canvas.getContext("2d");
 
-                reject(
-                    new Error(
-                        "Fotograma não encontrado: " +
-                        url
-                    )
-                );
-
-            };
-
-            imagem.src = url;
-
-        });
-
-    }
-
-    async function carregarFrames() {
-
-        imagens = new Array(totalFrames);
-
-        let proximo = 0;
-        let concluidos = 0;
-
-        /*
-           Carregar em pequenos grupos
-           para não iniciar 125 pedidos
-           simultaneamente.
-        */
-
-        async function trabalhador() {
-
-            while (proximo < totalFrames) {
-
-                const indice = proximo++;
-
-                const numero =
-                    String(indice).padStart(5, "0");
-
-                const caminho =
-                    pasta +
-                    "Composição 1_" +
-                    numero +
-                    ".png";
-
-                imagens[indice] =
-                    await carregarImagem(caminho);
-
-                concluidos++;
-
-                atualizarProgresso(
-                    12 +
-                    (concluidos / totalFrames) * 70,
-
-                    "A carregar animação: " +
-                    concluidos +
-                    " / " +
-                    totalFrames
-                );
-
-            }
-
-        }
-
-        await Promise.all(
-
-            Array.from(
-                { length: 5 },
-                function () {
-                    return trabalhador();
-                }
-            )
-
-        );
-
-        console.log(
-            "125 fotogramas carregados."
-        );
-
-    }
-
-    /* =====================================
-       11. CRIAR MOLDURA ORIGINAL
-    ===================================== */
-
-    async function criarMoldura(altura) {
-
-        const canvas =
-            document.createElement("canvas");
-
-        const pixelsPorUnidade = 800;
-
-        canvas.width = Math.round(
-            (largura + espessuraMoldura * 2) *
-            pixelsPorUnidade
-        );
-
-        canvas.height = Math.round(
-            (altura + espessuraMoldura * 2) *
-            pixelsPorUnidade
-        );
-
-        const ctx = canvas.getContext("2d");
-
-        const borda =
-            espessuraMoldura * pixelsPorUnidade;
-
-        const raio = 16;
-
-        ctx.fillStyle = corMoldura;
-
-        ctx.beginPath();
-
-        ctx.roundRect(
+        contexto.drawImage(
+            primeira,
             0,
             0,
             canvas.width,
-            canvas.height,
-            raio
+            canvas.height
         );
 
-        ctx.fill();
+        textura = new THREE.CanvasTexture(canvas);
 
-        /* CENTRO TRANSPARENTE */
-
-        ctx.clearRect(
-            borda,
-            borda,
-            canvas.width - borda * 2,
-            canvas.height - borda * 2
-        );
-
-        const imagemMoldura = new Image();
-
-        await new Promise(function (
-            resolve,
-            reject
-        ) {
-
-            imagemMoldura.onload = resolve;
-            imagemMoldura.onerror = reject;
-
-            imagemMoldura.src =
-                canvas.toDataURL("image/png");
-
-        });
-
-        moldura.setAttribute(
-            "material",
-            "src",
-            imagemMoldura
-        );
-
-        moldura.setAttribute(
-            "width",
-            largura + espessuraMoldura * 2
-        );
-
-        moldura.setAttribute(
-            "height",
-            altura + espessuraMoldura * 2
-        );
-
-    }
-
-    /* =====================================
-       12. PREPARAR ANIMAÇÃO
-    ===================================== */
-
-    async function prepararAnimacao() {
+        textura.colorSpace = THREE.SRGBColorSpace;
 
         const altura =
-            largura *
-            imagens[0].naturalHeight /
-            imagens[0].naturalWidth;
+            LARGURA_AR *
+            canvas.height /
+            canvas.width;
 
-        animacao.setAttribute(
+        const plano =
+            document.getElementById(
+                "plano-animacao"
+            );
+
+        plano.setAttribute(
             "width",
-            largura
+            LARGURA_AR
         );
 
-        animacao.setAttribute(
+        plano.setAttribute(
             "height",
             altura
         );
 
-        await criarMoldura(altura);
+        // Atribuir a textura ao material
+        // quando o objeto 3D estiver disponível.
 
-        animacao.setAttribute(
-            "material",
-            "src",
-            imagens[0]
+        const material = new THREE.MeshBasicMaterial({
+            map: textura,
+            transparent: true,
+            side: THREE.DoubleSide,
+            depthWrite: false
+        });
+
+        const aplicarTextura = () => {
+
+            const mesh =
+                plano.getObject3D("mesh");
+
+            if (mesh) {
+
+                mesh.material = material;
+
+            }
+
+        };
+
+        aplicarTextura();
+
+        plano.addEventListener(
+            "object3dset",
+            aplicarTextura
         );
 
-        carregado = true;
+        /* MOLDURA AZUL */
+
+        const moldura =
+            document.getElementById("moldura");
+
+        moldura.setAttribute(
+            "width",
+            LARGURA_AR + ESPESSURA_MOLDURA * 2
+        );
+
+        moldura.setAttribute(
+            "height",
+            altura + ESPESSURA_MOLDURA * 2
+        );
+
+        moldura.setAttribute(
+            "material",
+            "color",
+            COR_MOLDURA
+        );
+
+        // Colocar a moldura por trás,
+        // mantendo visível a imagem à frente.
 
     }
 
     /* =====================================
-       13. MOSTRAR FOTOGRAMA
+       12. DESENHAR FOTOGRAMA
     ===================================== */
 
-    function mostrarFrame(indice) {
+    function mostrarFotograma(indice) {
 
-        animacao.setAttribute(
-            "material",
-            "src",
-            imagens[indice]
+        if (!contexto || !textura) {
+            return;
+        }
+
+        contexto.clearRect(
+            0,
+            0,
+            canvas.width,
+            canvas.height
         );
+
+        contexto.drawImage(
+            imagens[indice],
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        textura.needsUpdate = true;
 
     }
 
     /* =====================================
-       14. REPRODUZIR A 25 FPS
+       13. ANIMAÇÃO DE 5 SEGUNDOS
     ===================================== */
 
-    function atualizarFotogramas() {
+    function atualizarAnimacao() {
 
-        if (!aReproduzir) {
+        if (estado !== "animacao") {
             return;
         }
 
         const decorrido =
-            performance.now() - inicioAnimacao;
+            performance.now() - inicioFrames;
 
-        const indice = Math.floor(
-            (decorrido / 1000) * fps
-        ) % totalFrames;
+        if (decorrido >= DURACAO_ANIMACAO) {
 
-        if (indice !== fotogramaAnterior) {
+            mostrarFotograma(TOTAL_FRAMES - 1);
 
-            fotogramaAnterior = indice;
+            estado = "final";
 
-            mostrarFrame(indice);
+            raf = null;
+
+            // Esconder a imagem no final
+            // mas deixar a música a tocar
+            // durante mais 2 segundos.
+
+            composicao.setAttribute(
+                "visible",
+                false
+            );
+
+            mensagem.textContent =
+                "A terminar a viagem espacial ✦";
+
+            return;
 
         }
 
-        identificadorAnimacao =
-            requestAnimationFrame(
-                atualizarFotogramas
-            );
+        const indice = Math.min(
+            TOTAL_FRAMES - 1,
+            Math.floor(
+                decorrido / 1000 * FPS
+            )
+        );
+
+        mostrarFotograma(indice);
+
+        raf = requestAnimationFrame(
+            atualizarAnimacao
+        );
 
     }
 
-    /* =====================================
-       15. INICIAR ANIMAÇÃO
-    ===================================== */
-
     function iniciarAnimacao() {
 
-        if (!carregado || aReproduzir) {
+        if (estado !== "antes") {
             return;
         }
 
-        aReproduzir = true;
-
-        fotogramaAnterior = -1;
+        estado = "animacao";
 
         composicao.setAttribute(
             "scale",
             "0.05 0.05 0.05"
         );
 
-        animacao.setAttribute(
-            "material",
-            "opacity",
-            0
-        );
-
-        moldura.setAttribute(
-            "material",
-            "opacity",
-            0
-        );
-
-        mostrarFrame(0);
-
         composicao.setAttribute(
             "visible",
             true
         );
 
-        /* CRESCIMENTO E OPACIDADE */
-
         composicao.emit(
-            "aparecer",
-            {},
-            false
-        );
-
-        animacao.emit(
-            "aparecer",
-            {},
-            false
-        );
-
-        moldura.emit(
             "aparecer",
             {},
             false
@@ -773,118 +764,99 @@ document.addEventListener("DOMContentLoaded", function () {
         mensagem.textContent =
             "A explorar o espaço ✦";
 
-        inicioAnimacao =
-            performance.now();
+        inicioFrames = performance.now();
 
-        atualizarFotogramas();
+        atualizarAnimacao();
 
     }
 
     /* =====================================
-       16. PARAR ANIMAÇÃO
+       14. SEQUÊNCIA MUSICAL
     ===================================== */
 
-    function pararAnimacao() {
+    function iniciarSequencia() {
 
-        aReproduzir = false;
-
-        if (identificadorAnimacao !== null) {
-
-            cancelAnimationFrame(
-                identificadorAnimacao
-            );
-
-            identificadorAnimacao = null;
-
-        }
-
-        fotogramaAnterior = -1;
-
-        if (!composicao) {
+        if (!carregado || estado !== "parado") {
             return;
         }
 
-        composicao.emit(
-            "desaparecer",
-            {},
-            false
-        );
+        estado = "antes";
 
-        animacao.emit(
-            "desaparecer",
-            {},
-            false
-        );
+        musica.pause();
+        musica.currentTime = 0;
 
-        moldura.emit(
-            "desaparecer",
-            {},
-            false
-        );
+        tocarMusica();
 
-        composicao.setAttribute(
-            "visible",
-            false
-        );
+        mensagem.textContent =
+            "A preparar a viagem espacial ✦";
 
-        composicao.setAttribute(
-            "scale",
-            "0.05 0.05 0.05"
-        );
+        // 0 a 2 segundos: apenas música.
 
-        animacao.setAttribute(
-            "material",
-            "opacity",
-            0
-        );
+        agendar(() => {
 
-        moldura.setAttribute(
-            "material",
-            "opacity",
-            0
-        );
+            if (estado === "antes") {
+                iniciarAnimacao();
+            }
+
+        }, DURACAO_ANTES);
+
+        // 9 segundos: parar a música
+        // e terminar a experiência.
+
+        const duracaoTotal =
+            DURACAO_ANTES +
+            DURACAO_ANIMACAO +
+            DURACAO_DEPOIS;
+
+        agendar(() => {
+
+            if (
+                estado !== "parado" &&
+                estado !== "concluido"
+            ) {
+
+                if (raf !== null) {
+                    cancelAnimationFrame(raf);
+                    raf = null;
+                }
+
+                pararMusica();
+
+                composicao.setAttribute(
+                    "visible",
+                    false
+                );
+
+                estado = "concluido";
+
+                mensagem.textContent =
+                    "Experiência concluída ✦";
+
+            }
+
+        }, duracaoTotal);
 
     }
 
     /* =====================================
-       17. RECONHECIMENTO ESTABILIZADO
+       15. RECONHECIMENTO DO MARCADOR
     ===================================== */
 
     function reconhecerTarget() {
 
         targetVisivel = true;
 
-        clearTimeout(
-            temporizadorPerdido
-        );
+        // Reiniciar quando o marcador
+        // voltar a ser reconhecido após
+        // uma experiência concluída.
 
-        clearTimeout(
-            temporizadorEncontrado
-        );
-
-        if (!carregado || aReproduzir) {
-            return;
+        if (estado === "concluido") {
+            estado = "parado";
         }
 
-        /*
-           Esperar brevemente para confirmar
-           que o planeta foi reconhecido.
-        */
-
-        temporizadorEncontrado =
-            setTimeout(function () {
-
-                if (
-                    targetVisivel &&
-                    carregado &&
-                    !aReproduzir
-                ) {
-
-                    iniciarAnimacao();
-
-                }
-
-            }, 250);
+        if (estado === "parado") {
+            iniciarSequencia();
+        }
 
     }
 
@@ -892,37 +864,37 @@ document.addEventListener("DOMContentLoaded", function () {
 
         targetVisivel = false;
 
-        clearTimeout(
-            temporizadorEncontrado
-        );
-
-        clearTimeout(
-            temporizadorPerdido
-        );
-
-        /*
-           Evita parar a animação devido
-           a uma perda muito breve do target.
-        */
-
-        temporizadorPerdido =
-            setTimeout(function () {
-
-                if (targetVisivel) {
-                    return;
-                }
-
-                pararAnimacao();
-
-                mensagem.textContent =
-                    "Aponta novamente para o planeta ✦";
-
-            }, 650);
+        // Uma perda curta de tracking
+        // não cancela os 9 segundos.
+        // A animação deixa de estar
+        // ancorada até o marcador voltar.
 
     }
 
     /* =====================================
-       18. INICIAR EXPERIÊNCIA
+       16. ERROS
+    ===================================== */
+
+    function mostrarErro(e) {
+
+        console.error("AR Espaço:", e);
+
+        pararExperiencia();
+
+        textoErro.textContent =
+            "Não foi possível iniciar a experiência. " +
+            "Confirma os ficheiros, a ligação à Internet " +
+            "e a permissão da câmara.";
+
+        mostrarEcra(erro);
+
+        botaoIniciar.disabled = false;
+        experienciaIniciada = false;
+
+    }
+
+    /* =====================================
+       17. INICIAR MINDAR
     ===================================== */
 
     async function iniciarExperiencia() {
@@ -935,47 +907,44 @@ document.addEventListener("DOMContentLoaded", function () {
 
         botaoIniciar.disabled = true;
 
-        mostrarEcra(ecraCarregamento);
+        // A tentativa de autorização de áudio
+        // acontece depois do clique do utilizador.
 
-        atualizarProgresso(
+        const autorizacaoSom = autorizarSom();
+
+        mostrarEcra(carregamento);
+
+        progresso(
             0,
             "A preparar a experiência..."
         );
 
         try {
 
-            /* BIBLIOTECAS */
+            await carregarBibliotecas();
 
-            await prepararBibliotecas();
+            await carregarFotogramas();
 
-            /* FOTOGRAMAS */
-
-            await carregarFrames();
-
-            atualizarProgresso(
+            progresso(
                 85,
-                "A preparar o espaço..."
+                "A preparar a animação..."
             );
-
-            /* CENA MINDAR */
 
             criarCena();
 
             await esperarCena();
 
-            await prepararAnimacao();
+            prepararTextura();
 
-            atualizarProgresso(
+            carregado = true;
+
+            progresso(
                 93,
                 "A iniciar a câmara..."
             );
 
-            /* INICIAR CÂMARA */
-
             const sistema =
-                cena.systems[
-                    "mindar-image-system"
-                ];
+                cena.systems["mindar-image-system"];
 
             if (!sistema) {
 
@@ -987,39 +956,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
             await sistema.start();
 
-            atualizarProgresso(
+            await autorizacaoSom;
+
+            progresso(
                 100,
                 "Experiência pronta!"
             );
-
-            /* ESCONDER ECRÃ DE CARREGAMENTO */
 
             mostrarEcra(null);
 
             mensagem.textContent =
                 "Aponta a câmara para o planeta impresso ✦";
 
-            /*
-               Se o target tiver sido encontrado
-               durante a inicialização.
-            */
-
             if (targetVisivel) {
-
                 reconhecerTarget();
-
             }
 
-        } catch (erro) {
+        } catch (e) {
 
-            mostrarErro(erro);
+            mostrarErro(e);
 
         }
 
     }
 
     /* =====================================
-       19. BOTÕES
+       18. BOTÕES
     ===================================== */
 
     botaoIniciar.addEventListener(
@@ -1029,11 +991,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     botaoRepetir.addEventListener(
         "click",
-        function () {
-
-            window.location.reload();
-
-        }
+        () => window.location.reload()
     );
 
 });
