@@ -15,9 +15,9 @@ Estrela Viva é uma experiência de realidade aumentada
 integrada no meu portefólio digital, criada a partir
 de uma ilustração original da minha autoria.
 
-O projeto permite reconhecer a imagem de uma estrela
-através da câmara de um telemóvel e apresentar uma
-animação digital associada ao desenho.
+O projeto permite reconhecer uma estrela apresentada
+no ecrã do computador através da câmara do telemóvel,
+revelando uma animação digital associada ao desenho.
 
 O objetivo é explorar novas formas de apresentar
 as minhas ilustrações, combinando desenho, animação
@@ -25,16 +25,16 @@ e interação.
 
 ## 2. Conceito e objetivo
 
-A experiência foi concebida para estabelecer
-uma ligação entre o portefólio apresentado no
-computador e o telemóvel do visitante.
+A experiência estabelece uma ligação entre
+o portefólio apresentado no computador e o telemóvel
+do visitante.
 
-A estrela funciona como marcador visual e como
-elemento central da identidade gráfica da experiência.
+A estrela funciona como marcador visual
+e como elemento central da identidade gráfica.
 
-Através do reconhecimento da imagem, o visitante
-descobre uma animação que complementa a ilustração
-original.
+Através do reconhecimento da imagem,
+o visitante descobre uma animação
+que complementa a ilustração original.
 
 ## 3. Porque utilizar realidade aumentada?
 
@@ -44,18 +44,18 @@ em vez de surgir apenas como um vídeo independente.
 
 O desenho passa a ter uma função interativa:
 é necessário encontrar a estrela, apontar
-a câmara e reconhecer o marcador para revelar
-o conteúdo digital.
+a câmara e reconhecer o marcador
+para revelar o conteúdo digital.
 
-Desta forma, a experiência acrescenta
-participação, descoberta e uma ligação direta
-entre a imagem do portefólio e a animação.
+A experiência acrescenta participação,
+descoberta e uma ligação direta entre
+a imagem do portefólio e a animação.
 
 ## 4. Funcionamento
 
 1. Abrir o portefólio no computador.
 2. Localizar a ilustração da estrela.
-3. Abrir a experiência Estrela Viva no telemóvel.
+3. Abrir a Estrela Viva no telemóvel.
 4. Autorizar o acesso à câmara.
 5. Apontar a câmara para a imagem da estrela.
 6. Aguardar pelo reconhecimento do marcador.
@@ -74,49 +74,46 @@ A experiência utiliza image tracking,
 com reconhecimento de uma imagem de referência
 compilada num ficheiro `.mind`.
 
-O conteúdo animado é apresentado como uma
-textura de vídeo aplicada a um plano 3D.
+O conteúdo animado é apresentado como
+uma textura de vídeo aplicada a um plano 3D.
 
-## 6. Desenvolvimento
+## 6. Processo criativo
 
 ### 6.1. Ilustração
 
-Criação de uma ilustração original centrada
-numa estrela azul e numa personagem desenhada
-por mim.
+Criação de uma ilustração original,
+centrada numa estrela azul e numa personagem
+desenhada por mim.
 
 ### 6.2. Storyboard
 
-Planeamento da sequência visual e dos momentos
-principais da animação.
+Planeamento da sequência visual
+e dos principais momentos da animação.
 
 ### 6.3. Animação
 
-Produção da animação em Adobe After Effects,
-utilizando camadas e movimento de elementos
-gráficos.
+Produção da animação no Adobe After Effects,
+utilizando camadas e movimento
+de elementos gráficos.
 
 ### 6.4. Integração em AR
 
 Preparação do marcador para reconhecimento
 através do MindAR.
 
-Integração da animação no ambiente de realidade
-aumentada e associação do conteúdo ao marcador.
+Integração da animação no ambiente
+de realidade aumentada e associação
+do conteúdo ao marcador.
 
-### 6.5. Ajustes e testes
+### 6.5. Ajustes
 
 Foram realizados ajustes ao tamanho da animação,
 à suavização do acompanhamento do marcador
 e à reprodução do conteúdo multimédia.
 
-A experiência foi registada através de
-capturas de ecrã e vídeo durante a utilização
-no telemóvel.
-
 ## 7. Decisões técnicas
 
-### Utilização de MP4
+### Conversão de PNG para MP4
 
 A animação foi inicialmente preparada
 como uma sequência de imagens PNG.
@@ -125,11 +122,11 @@ Posteriormente, foi substituída
 por um ficheiro MP4, utilizado como textura
 de vídeo no A-Frame.
 
-Esta alteração permitiu simplificar
+Esta alteração simplificou
 a gestão dos fotogramas no código.
 
-A comparação objetiva de desempenho
-entre as duas versões não foi medida.
+Não foi realizada uma comparação quantitativa
+entre o desempenho das duas versões.
 
 ### Escala
 
@@ -144,20 +141,14 @@ e tolerância do MindAR para suavizar
 o acompanhamento do marcador e reduzir
 oscilações visuais.
 
-Estes parâmetros não garantem uma
-percentagem fixa de estabilidade.
-
 ### Áudio
 
 A música é reproduzida separadamente
 da textura de vídeo.
 
-Na versão desenvolvida, está configurada
-para começar 3 segundos antes da animação
-e terminar 3 segundos depois do vídeo.
-
-A reprodução com som depende das permissões
-do navegador.
+Foi configurada para começar três segundos
+antes da animação e terminar três segundos
+depois do vídeo.
 
 ## 8. Estados da experiência
 
@@ -167,10 +158,12 @@ para reconhecer o marcador.
 **Encontrado:** o reconhecimento ativa
 a sequência da experiência.
 
-**Perdido:** o conteúdo deixa de estar
-ancorado visualmente quando o marcador
-não é reconhecido. O comportamento em
-perdas breves deve ser validado nos testes.
+**Perdido:** o MindAR emite um evento de perda
+quando o marcador deixa de ser reconhecido.
+
+O comportamento visual durante perdas
+e recuperações deve ser confirmado
+através de testes adicionais.
 
 ## 9. Ficha técnica
 
@@ -182,85 +175,140 @@ perdas breves deve ser validado nos testes.
 | Marcador | Ilustração da estrela |
 | Reconhecimento | MindAR image tracking |
 | Motor 3D | A-Frame |
-| Animação AR | Vídeo MP4 como textura |
+| Animação AR | MP4 como textura |
 | Software de animação | Adobe After Effects |
-| Duração da animação | Aproximadamente 10 s |
+| Duração da animação | 10 segundos |
 | Vídeo sem câmara | MP4 com áudio |
 | Resolução do vídeo sem câmara | 1920 × 1080 |
-| FPS nominais do vídeo | 25 |
+| Taxa nominal do vídeo | 25 FPS |
 | Peso do vídeo sem câmara | Aproximadamente 16,9 MB |
-| Tempo até ao primeiro fotograma | Por medir |
-| FPS efetivos em AR | Por medir |
-| Peso dos recursos transferidos | Por medir |
-| Dispositivo testado | Telemóvel Android; modelo a confirmar |
-| Navegador testado | Chrome para Android; versão a confirmar |
+| Vídeo de demonstração | 28 segundos |
+| Sincronização musical | 3 segundos antes e depois do vídeo |
 
-Os dados do vídeo sem câmara não substituem
-as medições de desempenho da experiência AR.
+## 10. Teste técnico de 06/12/2026
 
-## 10. Testes realizados
+### 10.1. Dispositivo e ambiente
 
-### Teste 1 — Reconhecimento do marcador
+**Data:** 6 de dezembro de 2026  
+**Navegador:** Chrome 158 para Android  
+**Sistema:** Android, versão não confirmada  
+**Modelo do telemóvel:** Não identificado no relatório  
+**Resolução CSS:** 360 × 780 píxeis
 
-**Dispositivo:** por registar  
-**Navegador:** por registar  
-**Resultado observado:** reconhecimento
-documentado por captura e gravação.
+### 10.2. Reconhecimento do marcador
 
-### Teste 2 — Enquadramento
+O sistema de diagnóstico registou:
 
-**Objetivo:** ajustar a dimensão do conteúdo
-animado ao ecrã do telemóvel.
+- 1 reconhecimento do marcador.
+- 1 perda do marcador.
+- Marcador ausente no momento da recolha.
+- Nenhum erro identificado pelo diagnóstico.
 
-**Alteração:** redução da escala do plano 3D.
+Estes eventos confirmam que o sistema
+de diagnóstico recebeu notificações
+de reconhecimento e perda.
 
-**Resultado:** a confirmar no teste final.
+Não comprovam, isoladamente,
+o comportamento visual do conteúdo
+durante a perda do marcador.
 
-### Teste 3 — Estabilidade
+### 10.3. Tempo de arranque da câmara
 
-**Objetivo:** reduzir tremores e oscilações.
+**Resultado:** 3,60 segundos.
 
-**Alteração:** ajuste de filtros e tolerâncias
-de acompanhamento do MindAR.
+O valor foi obtido através dos eventos
+observados pelo diagnóstico.
 
-**Resultado:** a confirmar no teste final.
+Este resultado não representa necessariamente
+o primeiro instante em que surgiu imagem
+da câmara no ecrã.
 
-### Teste 4 — Perda e recuperação do marcador
+### 10.4. Primeiro fotograma do vídeo
 
-**Objetivo:** observar o comportamento da AR
-ao afastar a câmara e voltar a reconhecer a estrela.
+**Resultado:** 3,05 segundos
+após o primeiro reconhecimento do marcador.
 
-**Resultado:** por registar.
+O valor é coerente com a espera
+de três segundos configurada antes
+do início da animação.
+
+A medição refere-se ao primeiro fotograma
+registado do vídeo e não confirma
+o instante exato da sua apresentação
+na textura de realidade aumentada.
+
+### 10.5. FPS aproximados
+
+**Resultado:** 33,4 FPS.
+
+O valor corresponde à frequência média
+aproximada do ciclo de apresentação
+do navegador durante a sessão.
+
+Não corresponde necessariamente
+aos FPS efetivos do vídeo na AR.
+
+### 10.6. Recursos transferidos
+
+O diagnóstico identificou:
+
+- 9 recursos.
+- 5 recursos com transferência mensurável.
+- 0,17 MB de transferência observável.
+
+Esta medição é parcial e pode excluir
+ficheiros em cache ou recursos sem dados
+de transferência acessíveis.
+
+Por esse motivo, o peso total da página
+continua por determinar.
+
+### 10.7. Erros
+
+Não foram identificados erros
+pelo sistema de diagnóstico
+durante a sessão registada.
+
+Este resultado não garante
+a ausência de erros noutras condições
+ou dispositivos.
 
 ## 11. Limitações identificadas
 
 - O reconhecimento depende da iluminação,
   do contraste e dos reflexos no ecrã.
 - O desempenho pode variar conforme o dispositivo.
-- A reprodução de áudio pode ser bloqueada
-  pelo navegador até existir interação do utilizador.
+- A reprodução de áudio pode depender de uma
+  interação prévia do utilizador.
 - A textura MP4 utilizada não possui transparência,
-  pelo que apresenta o fundo incluído no vídeo.
+  apresentando o fundo incluído no vídeo.
+- As medições representam uma sessão de teste.
+- Os FPS efetivos da animação não foram medidos.
+- O peso total da página ainda não foi determinado.
 
 ## 12. Melhorias futuras
 
 - Alargar os testes a diferentes dispositivos.
-- Comparar objetivamente o desempenho das versões
-  PNG e MP4.
-- Explorar soluções para transparência no vídeo AR.
+- Comparar quantitativamente as versões PNG e MP4.
+- Explorar soluções para transparência na animação AR.
 - Aperfeiçoar o reconhecimento em condições
   de iluminação menos favoráveis.
+- Medir o peso total da página sem cache.
+- Confirmar o comportamento visual
+  na perda e recuperação do marcador.
 
 ## 13. Recursos e demonstrações
 
-Na página de projeto encontram-se:
+Na página do projeto encontram-se:
 
-- Vídeo da experiência em utilização real.
+- Vídeo da experiência real de 28 segundos.
 - Imagem do marcador em PDF.
 - Versão da animação sem câmara.
 - Storyboard.
 - Captura do processo no After Effects.
 - Captura da experiência no telemóvel.
+- Registos do funcionamento em realidade aumentada.
+- Ficha técnica e resultados do teste.
 
 ## 14. Autoria e créditos
 
@@ -288,13 +336,16 @@ a autorização ou licença necessária.
 
 ## 15. Conclusão
 
-A Estrela Viva permitiu explorar a ligação
-entre ilustração, animação e realidade aumentada.
+A Estrela Viva permitiu explorar
+a ligação entre ilustração, animação
+e realidade aumentada.
 
-O projeto transformou uma imagem do portefólio
-num elemento interativo, convidando o visitante
-a participar na descoberta do conteúdo.
+O projeto transformou uma imagem
+do portefólio num elemento interativo,
+convidando o visitante a participar
+na descoberta do conteúdo.
 
 A experiência contribuiu para desenvolver
-competências de animação, integração multimédia,
-programação web e testes de realidade aumentada.
+competências de animação, programação web,
+integração multimédia e testes
+de realidade aumentada.
