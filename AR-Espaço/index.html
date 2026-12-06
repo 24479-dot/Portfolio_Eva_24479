@@ -16,8 +16,7 @@
 
     <link rel="stylesheet" href="./style.css?v=62">
 
-    <!-- MANTER O JAVASCRIPT MINDAR EXISTENTE -->
-    <script src="./script.js?v=60" defer></script>
+    <script src="./script.js?v=77" defer></script>
 </head>
 
 <body>
@@ -31,8 +30,6 @@
         class="ecra ativo"
     >
 
-        <!-- ESTRELAS DECORATIVAS -->
-
         <span class="estrela estrela-1" aria-hidden="true">✦</span>
         <span class="estrela estrela-2" aria-hidden="true">✧</span>
         <span class="estrela estrela-3" aria-hidden="true">✦</span>
@@ -40,8 +37,10 @@
         <span class="estrela estrela-5" aria-hidden="true">✦</span>
         <span class="estrela estrela-6" aria-hidden="true">✧</span>
 
-        <!-- PLANETA DECORATIVO -->
-        <div class="planeta-decorativo" aria-hidden="true"></div>
+        <div
+            class="planeta-decorativo"
+            aria-hidden="true"
+        ></div>
 
         <div class="conteudo-ecra">
 
@@ -85,7 +84,6 @@
 
     </section>
 
-
     <!-- =====================================
          2. CARREGAMENTO
     ====================================== -->
@@ -95,8 +93,19 @@
         class="ecra"
     >
 
-        <span class="estrela estrela-1" aria-hidden="true">✦</span>
-        <span class="estrela estrela-4" aria-hidden="true">✧</span>
+        <span
+            class="estrela estrela-1"
+            aria-hidden="true"
+        >
+            ✦
+        </span>
+
+        <span
+            class="estrela estrela-4"
+            aria-hidden="true"
+        >
+            ✧
+        </span>
 
         <div class="conteudo-ecra">
 
@@ -108,6 +117,7 @@
                 id="circulo-progresso"
                 class="circulo-progresso"
             >
+
                 <div class="circulo-interior">
 
                     <span id="percentagem">
@@ -115,6 +125,7 @@
                     </span>
 
                 </div>
+
             </div>
 
             <h2 class="titulo-secundario">
@@ -130,7 +141,9 @@
                 aria-valuemax="100"
                 aria-valuenow="0"
             >
+
                 <div id="barra-valor"></div>
+
             </div>
 
             <p id="texto-carregamento">
@@ -141,7 +154,6 @@
 
     </section>
 
-
     <!-- =====================================
          3. ECRÃ DE ERRO
     ====================================== -->
@@ -151,12 +163,26 @@
         class="ecra"
     >
 
-        <span class="estrela estrela-2" aria-hidden="true">✧</span>
-        <span class="estrela estrela-3" aria-hidden="true">✦</span>
+        <span
+            class="estrela estrela-2"
+            aria-hidden="true"
+        >
+            ✧
+        </span>
+
+        <span
+            class="estrela estrela-3"
+            aria-hidden="true"
+        >
+            ✦
+        </span>
 
         <div class="conteudo-ecra">
 
-            <div class="icone-erro" aria-hidden="true">
+            <div
+                class="icone-erro"
+                aria-hidden="true"
+            >
                 !
             </div>
 
@@ -191,7 +217,6 @@
 
     </section>
 
-
     <!-- =====================================
          4. EXPERIÊNCIA MINDAR
     ====================================== -->
@@ -201,15 +226,7 @@
         class="ecra-ar"
     >
 
-        <!--
-            O script.js existente cria
-            a cena MindAR nesta área.
-        -->
-
         <div id="area-ar"></div>
-
-
-        <!-- CONTROLOS DA CÂMARA -->
 
         <div class="barra-scanner">
 
@@ -225,9 +242,6 @@
             </span>
 
         </div>
-
-
-        <!-- INSTRUÇÃO INFERIOR -->
 
         <p
             id="mensagem-scanner"
