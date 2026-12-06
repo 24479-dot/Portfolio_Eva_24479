@@ -7,1279 +7,246 @@
 
     <meta
         name="viewport"
-        content="width=device-width, initial-scale=1.0"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     >
 
-    <meta name="theme-color" content="#203A58">
+    <meta name="theme-color" content="#102C49">
 
-    <meta
-        name="description"
-        content="Estrela Viva, uma experiência de realidade aumentada criada por Eva Guedelha."
-    >
+    <title>Experiência AR Estrela | Eva Guedelha</title>
 
-    <title>Estrela Viva | Eva Guedelha</title>
+    <link rel="stylesheet" href="./ar.css?v=65">
 
-    <link rel="stylesheet" href="./projeto.css?v=7">
+    <!-- JAVASCRIPT ORIGINAL DA EXPERIÊNCIA -->
+    <script src="./ar.js?v=61" defer></script>
+
+    <!-- DIAGNÓSTICO TÉCNICO — VERSÃO 3 -->
+    <script src="./diagnostico.js?v=3" defer></script>
+
 </head>
 
 <body>
 
-    <!-- CABEÇALHO -->
+    <!-- =====================================
+         1. ECRÃ INICIAL
+    ====================================== -->
 
-    <header class="cabecalho">
+    <section id="inicio" class="ecra ativo">
 
-        <nav class="menu" aria-label="Navegação do projeto">
+        <!-- ESTRELAS DO FUNDO -->
 
-            <a href="../Portefolio/index.html">
-                Portefólio
-            </a>
+        <div class="estrelas-fundo" aria-hidden="true">
+            <span class="estrela estrela-1">✦</span>
+            <span class="estrela estrela-2">✧</span>
+            <span class="estrela estrela-3">✦</span>
+            <span class="estrela estrela-4">✧</span>
+            <span class="estrela estrela-5">✦</span>
+            <span class="estrela estrela-6">✧</span>
+        </div>
 
-            <a href="#conceito">
-                Conceito
-            </a>
+        <!-- ESFERA DECORATIVA -->
 
-            <a href="#processo">
-                Processo
-            </a>
+        <div
+            class="esfera-decorativa"
+            aria-hidden="true"
+        ></div>
 
-            <a href="../AR-Espa%C3%A7o/projeto.html">
-                AR Espaço
-            </a>
+        <!-- CONTEÚDO -->
 
-        </nav>
+        <div class="conteudo-ecra">
 
-    </header>
-
-    <main>
-
-        <!-- APRESENTAÇÃO -->
-
-        <section class="hero" id="inicio">
-
-            <div class="estrelas-decorativas" aria-hidden="true">
-                <span>✦</span>
-                <span>✧</span>
-                <span>✦</span>
-                <span>✧</span>
-            </div>
-
-            <div class="hero-conteudo">
-
-                <p class="sobretitulo">
-                    ✦ EVA GUEDELHA ✦
-                </p>
-
-                <p class="identificacao">
-                    01 / REALIDADE AUMENTADA DIGITAL
-                </p>
-
-                <h1>
-                    Estrela
-                    <span>Viva</span>
-                </h1>
-
-                <p class="hero-descricao">
-                    Uma ilustração, uma animação
-                    e uma nova forma de explorar
-                    o meu universo criativo.
-                </p>
-
-                <div class="acoes-hero">
-
-                    <a
-                        class="botao botao-claro"
-                        href="./ar.html"
-                    >
-                        ✦ Iniciar experiência
-                    </a>
-
-                    <a
-                        class="botao botao-contorno"
-                        href="#conceito"
-                    >
-                        Descobrir o projeto ↓
-                    </a>
-
-                </div>
-
-            </div>
-
-            <div class="esfera" aria-hidden="true"></div>
-
-        </section>
-
-        <!-- 01 — CONCEITO -->
-
-        <section class="secao" id="conceito">
-
-            <div class="secao-topo">
-
-                <span class="numero">
-                    01 / CONCEITO
-                </span>
-
-                <h2>Uma estrela que ganha vida</h2>
-
-            </div>
-
-            <div class="grelha-duas">
-
-                <div class="imagem-destaque">
-
-                    <img
-                        src="../Portefolio/imagens/Eva%20Desenho.png"
-                        alt="Ilustração original de uma personagem numa estrela azul"
-                        loading="lazy"
-                    >
-
-                </div>
-
-                <div class="texto-conceito">
-
-                    <p>
-                        A <strong>Estrela Viva</strong>
-                        é uma experiência de realidade
-                        aumentada integrada no meu
-                        portefólio, criada a partir
-                        de uma ilustração original
-                        da minha autoria.
-                    </p>
-
-                    <p>
-                        Ao apontar a câmara do telemóvel
-                        para a estrela apresentada
-                        no ecrã, o visitante descobre
-                        uma animação que dá movimento
-                        à ilustração.
-                    </p>
-
-                    <p>
-                        O projeto combina desenho,
-                        animação e tecnologia,
-                        transformando uma imagem
-                        estática numa experiência
-                        interativa e numa forma
-                        diferente de conhecer
-                        o meu trabalho.
-                    </p>
-
-                    <a
-                        class="botao botao-azul"
-                        href="./ar.html"
-                    >
-                        ✦ Explorar Estrela Viva
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- 02 — DEMONSTRAÇÃO -->
-
-        <section
-            class="secao secao-suave"
-            id="demonstracao"
-        >
-
-            <div class="secao-topo">
-
-                <span class="numero">
-                    02 / DEMONSTRAÇÃO
-                </span>
-
-                <h2>A experiência em funcionamento</h2>
-
-                <p>
-                    Descobre como a estrela ganha vida
-                    através da realidade aumentada.
-                    O vídeo mostra a experiência
-                    real a funcionar no telemóvel,
-                    desde o reconhecimento
-                    da imagem até à animação.
-                </p>
-
-            </div>
-
-            <div class="video-cartao video-demonstracao">
-
-                <video
-                    controls
-                    playsinline
-                    preload="metadata"
-                    aria-label="Demonstração real da Estrela Viva em realidade aumentada"
-                >
-                    <source
-                        src="./material%20do%20processo/video%20da%20ar%20a%20dar.mp4"
-                        type="video/mp4"
-                    >
-
-                    O teu navegador não suporta
-                    a reprodução deste vídeo.
-                </video>
-
-            </div>
-
-            <p class="legenda-simples">
-                Demonstração de 28 segundos,
-                gravada durante a utilização
-                da Estrela Viva no telemóvel.
+            <p class="assinatura">
+                ✦ EVA GUEDELHA ✦
             </p>
 
-        </section>
-
-        <!-- 03 — INSTRUÇÕES -->
-
-        <section class="secao" id="instrucoes">
-
-            <div class="secao-topo">
-
-                <span class="numero">
-                    03 / INSTRUÇÕES
-                </span>
-
-                <h2>Como utilizar</h2>
-
-            </div>
-
-            <ol class="passos">
-
-                <li>
-
-                    <span class="passo-numero">01</span>
-
-                    <div>
-                        <h3>Abre o portefólio</h3>
-
-                        <p>
-                            No computador, abre
-                            o meu portefólio
-                            e encontra a estrela.
-                        </p>
-                    </div>
-
-                </li>
-
-                <li>
-
-                    <span class="passo-numero">02</span>
-
-                    <div>
-                        <h3>Inicia a experiência</h3>
-
-                        <p>
-                            No telemóvel, abre a página
-                            Estrela Viva e clica
-                            em «Iniciar experiência».
-                        </p>
-                    </div>
-
-                </li>
-
-                <li>
-
-                    <span class="passo-numero">03</span>
-
-                    <div>
-                        <h3>Autoriza a câmara</h3>
-
-                        <p>
-                            Quando o navegador pedir,
-                            permite o acesso à câmara
-                            do telemóvel.
-                        </p>
-                    </div>
-
-                </li>
-
-                <li>
-
-                    <span class="passo-numero">04</span>
-
-                    <div>
-                        <h3>Aponta para a estrela</h3>
-
-                        <p>
-                            Aponta a câmara para a estrela
-                            apresentada no ecrã
-                            do computador.
-                        </p>
-                    </div>
-
-                </li>
-
-                <li>
-
-                    <span class="passo-numero">05</span>
-
-                    <div>
-                        <h3>Descobre a animação</h3>
-
-                        <p>
-                            Mantém a câmara estável,
-                            aguarda pelo reconhecimento
-                            e observa a estrela
-                            ganhar vida.
-                        </p>
-                    </div>
-
-                </li>
-
-            </ol>
-
-            <div class="nota">
-
-                <strong>
-                    ✦ Uma pequena dica
-                </strong>
-
-                <p>
-                    Para um melhor resultado,
-                    mantém a estrela totalmente
-                    visível, evita reflexos no
-                    ecrã e utiliza uma boa iluminação.
-                </p>
-
-            </div>
-
-        </section>
-
-        <!-- 04 — MARCADOR -->
-
-        <section
-            class="secao secao-suave"
-            id="marcador"
-        >
-
-            <div class="secao-topo">
-
-                <span class="numero">
-                    04 / MARCADOR
-                </span>
-
-                <h2>A imagem que ativa a experiência</h2>
-
-            </div>
-
-            <div class="grelha-duas">
-
-                <div class="imagem-destaque">
-
-                    <img
-                        src="../Portefolio/imagens/Eva%20Desenho.png"
-                        alt="Ilustração da estrela utilizada como marcador visual"
-                        loading="lazy"
-                    >
-
-                </div>
-
-                <div class="texto-conceito">
-
-                    <p>
-                        A experiência utiliza
-                        a tecnologia MindAR
-                        para reconhecer uma imagem
-                        através da câmara.
-                    </p>
-
-                    <p>
-                        A estrela funciona como
-                        o elemento que ativa
-                        a experiência, estabelecendo
-                        a ligação entre a ilustração
-                        e a animação digital.
-                    </p>
-
-                    <p>
-                        Podes visualizar ou descarregar
-                        a imagem em formato PDF
-                        e utilizá-la para experimentar
-                        a realidade aumentada.
-                    </p>
-
-                    <a
-                        class="botao botao-azul"
-                        href="./material%20do%20processo/Imagem%20da%20estrela%20.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        ✦ Ver ou descarregar PDF
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- 05 — ANIMAÇÃO SEM CÂMARA -->
-
-        <section class="secao" id="sem-camara">
-
-            <div class="secao-topo">
-
-                <span class="numero">
-                    05 / ANIMAÇÃO ORIGINAL
-                </span>
-
-                <h2>Experiência sem câmara</h2>
-
-                <p>
-                    Queres conhecer a animação
-                    sem utilizar a câmara?
-                    Aqui podes assistir ao vídeo
-                    original da Estrela Viva,
-                    acompanhado de música.
-                </p>
-
-            </div>
-
-            <div class="video-cartao">
-
-                <video
-                    class="video-projeto"
-                    controls
-                    playsinline
-                    preload="metadata"
-                    aria-label="Animação original Estrela Viva com música"
-                >
-
-                    <source
-                        src="./material%20do%20processo/AR_Estrela_animacao_com_musica.mp4"
-                        type="video/mp4"
-                    >
-
-                    O teu navegador não suporta
-                    a reprodução deste vídeo.
-
-                </video>
-
-            </div>
-
-            <div class="legenda-video">
-
-                <div>
-
-                    <strong>
-                        Estrela Viva — Animação original
-                    </strong>
-
-                    <p>
-                        Ilustração e animação
-                        de Eva Guedelha.
-                    </p>
-
-                </div>
-
-                <span>
-                    00:10 · 25 FPS · Full HD
-                </span>
-
-            </div>
-
-        </section>
-
-        <!-- 06 — PROCESSO CRIATIVO -->
-
-        <section
-            class="secao secao-suave"
-            id="processo"
-        >
-
-            <div class="secao-topo">
-
-                <span class="numero">
-                    06 / PROCESSO CRIATIVO
-                </span>
-
-                <h2>Do desenho à realidade aumentada</h2>
-
-                <p>
-                    Conhece as etapas que deram
-                    forma à Estrela Viva,
-                    desde o planeamento inicial
-                    até à animação e à sua integração
-                    em realidade aumentada.
-                </p>
-
-            </div>
-
-            <div class="grelha-etapas">
-
-                <!-- ETAPA 01 -->
-
-                <article class="etapa">
-
-                    <div class="imagem-processo">
-
-                        <img
-                            src="./material%20do%20processo/storyboard%20ar%20estrela.png"
-                            alt="Storyboard da animação da Estrela Viva"
-                            loading="lazy"
-                        >
-
-                    </div>
-
-                    <div class="etapa-conteudo">
-
-                        <span class="numero">
-                            ETAPA 01
-                        </span>
-
-                        <h3>Conceito e storyboard</h3>
-
-                        <p>
-                            O storyboard permitiu organizar
-                            os principais momentos
-                            da animação, definindo
-                            como a estrela e os elementos
-                            gráficos iriam ganhar movimento.
-                        </p>
-
-                    </div>
-
-                </article>
-
-                <!-- ETAPA 02 -->
-
-                <article class="etapa">
-
-                    <div class="imagem-processo">
-
-                        <img
-                            src="./material%20do%20processo/processo%20animacao%20estrela.png"
-                            alt="Processo de criação no Adobe After Effects"
-                            loading="lazy"
-                        >
-
-                    </div>
-
-                    <div class="etapa-conteudo">
-
-                        <span class="numero">
-                            ETAPA 02
-                        </span>
-
-                        <h3>Criação e animação</h3>
-
-                        <p>
-                            No Adobe After Effects,
-                            organizei as ilustrações
-                            em camadas e trabalhei
-                            o movimento dos elementos
-                            para dar vida à composição.
-                        </p>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-            <!-- ETAPA 03 — REGISTOS REAIS -->
-
-            <article class="etapa etapa-ar">
-
-                <div class="etapa-conteudo etapa-ar-intro">
-
-                    <span class="numero">
-                        ETAPA 03
-                    </span>
-
-                    <h3>Integração em realidade aumentada</h3>
-
-                    <p>
-                        Depois de finalizar a animação,
-                        integrei o vídeo no MindAR
-                        e associei-o ao marcador da estrela.
-                        Durante os testes, ajustei
-                        o tamanho, a estabilidade
-                        e o reconhecimento da imagem
-                        para melhorar a experiência
-                        no telemóvel.
-                    </p>
-
-                </div>
-
-                <div class="ar-showcase-grid">
-
-                    <!-- CAPTURA DO TELEMÓVEL -->
-
-                    <div class="ar-showcase-card">
-
-                        <div class="ar-showcase-media">
-
-                            <img
-                                src="./material%20do%20processo/Ar%20a%20funcionar%20.jpeg"
-                                alt="Estrela Viva em funcionamento no ecrã do telemóvel"
-                                loading="lazy"
-                            >
-
-                        </div>
-
-                        <div class="ar-showcase-content">
-
-                            <span class="numero">
-                                REGISTO 01
-                            </span>
-
-                            <h4>A experiência no telemóvel</h4>
-
-                            <p>
-                                Captura da estrela reconhecida
-                                pela câmara, com a animação
-                                integrada sobre o marcador.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <!-- VÍDEO DE DEMONSTRAÇÃO -->
-
-                    <div class="ar-showcase-card">
-
-                        <div class="ar-showcase-media">
-
-                            <video
-                                controls
-                                playsinline
-                                preload="metadata"
-                                aria-label="Vídeo real da experiência Estrela Viva em funcionamento"
-                            >
-
-                                <source
-                                    src="./material%20do%20processo/video%20da%20ar%20a%20dar.mp4"
-                                    type="video/mp4"
-                                >
-
-                                O teu navegador não suporta
-                                a reprodução deste vídeo.
-
-                            </video>
-
-                        </div>
-
-                        <div class="ar-showcase-content">
-
-                            <span class="numero">
-                                REGISTO 02
-                            </span>
-
-                            <h4>A animação em funcionamento</h4>
-
-                            <p>
-                                Gravação da experiência real,
-                                mostrando o reconhecimento
-                                da estrela e a reprodução
-                                do vídeo em realidade aumentada.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </article>
-
-        </section>
-
-        <!-- 07 — FICHA TÉCNICA -->
-
-        <section
-            class="secao"
-            id="ficha-tecnica"
-        >
-
-            <div class="secao-topo">
-
-                <span class="numero">
-                    07 / FICHA TÉCNICA
-                </span>
-
-                <h2>Informação técnica</h2>
-
-                <p>
-                    Características da experiência
-                    e resultados do teste funcional
-                    realizado em 6 de dezembro de 2026.
-                </p>
-
-            </div>
-
-            <div class="ficha-tecnica">
-
-                <dl>
-
-                    <div>
-                        <dt>Projeto</dt>
-                        <dd>Estrela Viva</dd>
-                    </div>
-
-                    <div>
-                        <dt>Autora</dt>
-                        <dd>Eva Guedelha</dd>
-                    </div>
-
-                    <div>
-                        <dt>Unidade curricular</dt>
-                        <dd>Produção Multimédia</dd>
-                    </div>
-
-                    <div>
-                        <dt>Ano letivo</dt>
-                        <dd>2026/2027</dd>
-                    </div>
-
-                    <div>
-                        <dt>Tecnologias de AR</dt>
-                        <dd>MindAR e A-Frame</dd>
-                    </div>
-
-                    <div>
-                        <dt>Linguagens</dt>
-                        <dd>HTML, CSS e JavaScript</dd>
-                    </div>
-
-                    <div>
-                        <dt>Tipo de reconhecimento</dt>
-                        <dd>
-                            Reconhecimento de imagem
-                            (image tracking)
-                        </dd>
-                    </div>
-
-                    <div>
-                        <dt>Marcador</dt>
-                        <dd>
-                            Ilustração original da estrela
-                        </dd>
-                    </div>
-
-                    <div>
-                        <dt>Software de animação</dt>
-                        <dd>Adobe After Effects</dd>
-                    </div>
-
-                    <div>
-                        <dt>Formato utilizado na AR</dt>
-                        <dd>
-                            Vídeo MP4 aplicado
-                            como textura 3D
-                        </dd>
-                    </div>
-
-                    <div>
-                        <dt>Formato da versão sem câmara</dt>
-                        <dd>
-                            MP4 com áudio incorporado
-                        </dd>
-                    </div>
-
-                    <div>
-                        <dt>Resolução da versão sem câmara</dt>
-                        <dd>1920 × 1080 píxeis</dd>
-                    </div>
-
-                    <div>
-                        <dt>Duração da animação</dt>
-                        <dd>10 segundos</dd>
-                    </div>
-
-                    <div>
-                        <dt>Taxa de fotogramas do vídeo</dt>
-                        <dd>25 FPS</dd>
-                    </div>
-
-                    <div>
-                        <dt>Peso da versão sem câmara</dt>
-                        <dd>Aproximadamente 16,9 MB</dd>
-                    </div>
-
-                    <div>
-                        <dt>Sincronização musical da AR</dt>
-                        <dd>
-                            Música 3 segundos antes
-                            e 3 segundos depois do vídeo
-                        </dd>
-                    </div>
-
-                    <div>
-                        <dt>Dispositivo principal</dt>
-                        <dd>Telemóvel com câmara</dd>
-                    </div>
-
-                    <div>
-                        <dt>Outros dispositivos possíveis</dt>
-                        <dd>
-                            Tablets e computadores
-                            com câmara compatível;
-                            funcionamento sujeito a testes
-                        </dd>
-                    </div>
-
-                    <div>
-                        <dt>Data do teste</dt>
-                        <dd>6 de dezembro de 2026</dd>
-                    </div>
-
-                    <div>
-                        <dt>Dispositivo utilizado</dt>
-                        <dd>
-                            Telemóvel Android;
-                            modelo não identificado
-                            no relatório
-                        </dd>
-                    </div>
-
-                    <div>
-                        <dt>Navegador utilizado</dt>
-                        <dd>
-                            Google Chrome 158 para Android
-                        </dd>
-                    </div>
-
-                    <div>
-                        <dt>Resolução CSS do dispositivo</dt>
-                        <dd>360 × 780 píxeis</dd>
-                    </div>
-
-                    <div>
-                        <dt>Tempo de arranque da câmara</dt>
-                        <dd>
-                            3,60 segundos
-                            (medição do diagnóstico)
-                        </dd>
-                    </div>
-
-                    <div>
-                        <dt>Tempo até ao primeiro fotograma</dt>
-                        <dd>
-                            3,05 segundos após
-                            o reconhecimento do marcador
-                        </dd>
-                    </div>
-
-                    <div>
-                        <dt>FPS médios do navegador</dt>
-                        <dd>
-                            Aproximadamente 33,4 FPS
-                        </dd>
-                    </div>
-
-                    <div>
-                        <dt>FPS efetivos do MP4 em AR</dt>
-                        <dd>Não medidos</dd>
-                    </div>
-
-                    <div>
-                        <dt>Reconhecimentos registados</dt>
-                        <dd>1</dd>
-                    </div>
-
-                    <div>
-                        <dt>Perdas do marcador registadas</dt>
-                        <dd>1</dd>
-                    </div>
-
-                    <div>
-                        <dt>Recursos detetados</dt>
-                        <dd>
-                            9 recursos;
-                            5 com transferência mensurável
-                        </dd>
-                    </div>
-
-                    <div>
-                        <dt>Transferência observável</dt>
-                        <dd>
-                            0,17 MB
-                            (valor parcial)
-                        </dd>
-                    </div>
-
-                    <div>
-                        <dt>Peso total da página AR</dt>
-                        <dd>
-                            Não determinado
-                        </dd>
-                    </div>
-
-                    <div>
-                        <dt>Erros registados</dt>
-                        <dd>
-                            Nenhum erro identificado
-                            pelo diagnóstico
-                        </dd>
-                    </div>
-
-                </dl>
-
-            </div>
-
-            <p class="legenda-simples">
-                Os resultados correspondem a uma sessão de teste.
-                Os FPS do navegador não representam necessariamente
-                os FPS efetivos do vídeo em realidade aumentada.
-                O valor de transferência não corresponde
-                ao peso total da página.
+            <h1 class="titulo-principal">
+                Experiência
+                <span>AR Estrela</span>
+            </h1>
+
+            <p class="texto-principal">
+                Descobre as minhas ilustrações
+                de uma forma diferente através
+                da realidade aumentada.
             </p>
 
-        </section>
-
-        <!-- 08 — TESTES E DESEMPENHO -->
-
-        <section
-            class="secao secao-suave"
-            id="testes"
-        >
-
-            <div class="secao-topo">
-
-                <span class="numero">
-                    08 / TESTES E DESEMPENHO
-                </span>
-
-                <h2>A experiência em teste</h2>
-
-                <p>
-                    Para avaliar o funcionamento
-                    da Estrela Viva, utilizei um
-                    sistema de diagnóstico que
-                    recolheu informações sobre
-                    o reconhecimento do marcador,
-                    os tempos de resposta
-                    e o desempenho do navegador.
-                </p>
-
-            </div>
-
-            <div class="grelha-etapas">
-
-                <article class="etapa">
-
-                    <div class="etapa-conteudo">
-
-                        <span class="numero">
-                            TEMPO DE RESPOSTA
-                        </span>
-
-                        <h3>3,05 segundos</h3>
-
-                        <p>
-                            Intervalo entre o primeiro
-                            reconhecimento do marcador
-                            e o primeiro fotograma
-                            registado do vídeo.
-                            O resultado é coerente
-                            com a espera de três segundos
-                            configurada na experiência.
-                        </p>
-
-                    </div>
-
-                </article>
-
-                <article class="etapa">
-
-                    <div class="etapa-conteudo">
-
-                        <span class="numero">
-                            DESEMPENHO
-                        </span>
-
-                        <h3>33,4 FPS</h3>
-
-                        <p>
-                            Frequência média aproximada
-                            do ciclo de apresentação
-                            do navegador durante o teste.
-                            Este valor não corresponde
-                            necessariamente à taxa efetiva
-                            de reprodução da animação.
-                        </p>
-
-                    </div>
-
-                </article>
-
-                <article class="etapa">
-
-                    <div class="etapa-conteudo">
-
-                        <span class="numero">
-                            RECONHECIMENTO
-                        </span>
-
-                        <h3>1 reconhecimento e 1 perda</h3>
-
-                        <p>
-                            O sistema registou a deteção
-                            e a perda do marcador
-                            durante a sessão.
-                            Estes eventos demonstram
-                            que o reconhecimento foi
-                            identificado pelo diagnóstico,
-                            mas não substituem a avaliação
-                            visual do comportamento da AR.
-                        </p>
-
-                    </div>
-
-                </article>
-
-                <article class="etapa">
-
-                    <div class="etapa-conteudo">
-
-                        <span class="numero">
-                            CARREGAMENTO
-                        </span>
-
-                        <h3>3,60 segundos</h3>
-
-                        <p>
-                            Tempo registado para
-                            a preparação da câmara
-                            através dos eventos observados
-                            pelo diagnóstico.
-                            Este resultado depende
-                            do dispositivo e das condições
-                            de utilização.
-                        </p>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-            <div class="nota">
-
-                <strong>
-                    ✦ Interpretação dos resultados
-                </strong>
-
-                <p>
-                    O teste foi realizado num
-                    telemóvel Android com Chrome 158.
-                    Não foram identificados erros
-                    pelo sistema de diagnóstico.
-                    Os valores são referentes
-                    a uma sessão e não permitem,
-                    isoladamente, avaliar o desempenho
-                    em todos os dispositivos.
-                </p>
-
-            </div>
-
-        </section>
-
-        <!-- 09 — REFLEXÃO CONCEPTUAL -->
-
-        <section
-            class="secao"
-            id="reflexao"
-        >
-
-            <div class="secao-topo">
-
-                <span class="numero">
-                    09 / REFLEXÃO CONCEPTUAL
-                </span>
-
-                <h2>Mais do que uma ilustração</h2>
-
-            </div>
-
-            <blockquote class="citacao">
-                Quando a imagem deixa de ser
-                apenas imagem.
-            </blockquote>
-
-            <div class="texto-reflexao">
-
-                <p>
-                    A Estrela Viva nasceu da vontade
-                    de dar uma nova dimensão
-                    às minhas ilustrações.
-                    Em vez de apresentar apenas
-                    uma imagem ou um vídeo,
-                    quis criar uma experiência
-                    que convidasse o visitante
-                    a descobrir algo por si próprio.
-                </p>
-
-                <p>
-                    A realidade aumentada torna essa
-                    descoberta possível. Ao reconhecer
-                    a estrela através da câmara,
-                    a animação surge associada
-                    ao desenho, criando uma ligação
-                    entre aquilo que vemos
-                    no mundo real e o conteúdo digital.
-                </p>
-
-                <p>
-                    O mais interessante desta experiência
-                    é a participação do visitante:
-                    é a sua ação que permite
-                    revelar a animação.
-                    A estrela deixa de ser apenas
-                    um elemento decorativo
-                    e passa a ser o ponto de partida
-                    para uma pequena descoberta visual.
-                </p>
-
-                <p>
-                    Este projeto representa também
-                    uma forma de explorar novas
-                    possibilidades para o meu trabalho,
-                    aproximando a ilustração
-                    da animação e da interação.
-                </p>
-
-            </div>
-
-        </section>
-
-        <!-- 10 — CRÉDITOS -->
-
-        <section
-            class="secao secao-suave"
-            id="creditos"
-        >
-
-            <div class="secao-topo">
-
-                <span class="numero">
-                    10 / CRÉDITOS E REFERÊNCIAS
-                </span>
-
-                <h2>Ferramentas e referências</h2>
-
-            </div>
-
-            <div class="creditos">
-
-                <div class="credito-linha">
-
-                    <h3>Autoria do projeto</h3>
-
-                    <p>
-                        Eva Guedelha — conceção,
-                        ilustração, animação
-                        e integração da experiência.
-                    </p>
-
-                </div>
-
-                <div class="credito-linha">
-
-                    <h3>Ilustrações e elementos gráficos</h3>
-
-                    <p>
-                        As ilustrações e os elementos
-                        gráficos originais deste projeto
-                        foram desenhados por mim.
-                    </p>
-
-                </div>
-
-                <div class="credito-linha">
-
-                    <h3>Software de animação</h3>
-
-                    <p>
-                        Adobe After Effects,
-                        utilizado na criação
-                        e preparação da animação.
-                    </p>
-
-                </div>
-
-                <div class="credito-linha">
-
-                    <h3>Realidade aumentada</h3>
-
-                    <p>
-                        MindAR e A-Frame,
-                        utilizados para o reconhecimento
-                        do marcador e integração
-                        do conteúdo animado.
-                    </p>
-
-                </div>
-
-                <div class="credito-linha">
-
-                    <h3>Tipografia</h3>
-
-                    <p>
-                        Shrikhand e Arial.
-                    </p>
-
-                </div>
-
-                <div class="credito-linha">
-
-                    <h3>Música</h3>
-
-                    <p>
-                        Música disponibilizada no YouTube
-                        e utilizada como acompanhamento
-                        da animação da Estrela Viva.
-                    </p>
-
-                    <a
-                        class="link-referencia"
-                        href="https://www.youtube.com/watch?v=xNXhix9rrLE"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        ♪ Consultar música original no YouTube ↗
-                    </a>
-
-                    <p class="observacao">
-                        Autor e condições de utilização
-                        a confirmar na fonte original.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <!-- RODAPÉ -->
-
-    <footer class="rodape">
-
-        <p class="rodape-assinatura">
-            ✦ EVA GUEDELHA ✦
-        </p>
-
-        <p>
-            Estrela Viva · Produção Multimédia · 2026/2027
-        </p>
-
-        <div class="rodape-acoes">
-
-            <a href="../Portefolio/index.html">
+            <button
+                id="botao-iniciar"
+                class="botao-principal"
+                type="button"
+            >
+                ✦ Iniciar experiência
+            </button>
+
+            <p class="texto-secundario">
+                Aponta a câmara para a estrela
+                e permite o acesso à câmara
+                do teu telemóvel.
+            </p>
+
+            <a
+                href="../Portefolio/index.html#experiencias-ar"
+                class="ligacao-voltar"
+            >
                 Voltar ao portefólio
-            </a>
-
-            <a href="../AR-Espa%C3%A7o/projeto.html">
-                Conhecer AR Espaço
             </a>
 
         </div>
 
-    </footer>
+    </section>
+
+    <!-- =====================================
+         2. CARREGAMENTO
+    ====================================== -->
+
+    <section id="carregamento" class="ecra">
+
+        <div class="conteudo-ecra">
+
+            <p class="assinatura">
+                ✦ EVA GUEDELHA ✦
+            </p>
+
+            <div id="circulo-progresso">
+
+                <div class="interior-circulo">
+                    <span id="percentagem">0%</span>
+                </div>
+
+            </div>
+
+            <h2 class="titulo-carregamento">
+                A preparar a experiência AR
+            </h2>
+
+            <div
+                id="barra-progresso"
+                class="barra-progresso"
+                role="progressbar"
+                aria-label="Carregamento"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+            >
+                <div id="barra-valor"></div>
+            </div>
+
+            <p id="texto-carregamento">
+                A preparar as ilustrações...
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         3. ECRÃ DE ERRO
+    ====================================== -->
+
+    <section id="erro" class="ecra">
+
+        <div class="conteudo-ecra">
+
+            <div
+                class="icone-erro"
+                aria-hidden="true"
+            >
+                !
+            </div>
+
+            <h2 class="titulo-carregamento">
+                Ocorreu um erro
+            </h2>
+
+            <p id="texto-erro">
+                Não foi possível carregar
+                a experiência AR.
+            </p>
+
+            <button
+                id="botao-tentar"
+                class="botao-principal"
+                type="button"
+            >
+                Tentar novamente
+            </button>
+
+            <a
+                href="../Portefolio/index.html#experiencias-ar"
+                class="ligacao-voltar"
+            >
+                Voltar ao portefólio
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         4. CÂMARA MINDAR
+    ====================================== -->
+
+    <section id="scanner" class="ecra">
+
+        <div id="area-ar"></div>
+
+        <!-- CONTROLOS -->
+
+        <div class="barra-scanner">
+
+            <a
+                href="../Portefolio/index.html#experiencias-ar"
+                class="botao-scanner"
+            >
+                ← Voltar
+            </a>
+
+            <button
+                id="botao-som"
+                class="botao-scanner"
+                type="button"
+                hidden
+            >
+                Ativar som ♪
+            </button>
+
+        </div>
+
+        <!-- CONTAGEM DECRESCENTE -->
+
+        <div
+            id="contagem"
+            hidden
+            aria-live="polite"
+        >
+            3
+        </div>
+
+        <!-- INSTRUÇÃO -->
+
+        <div
+            id="mensagem-scanner"
+            class="mensagem-scanner"
+            aria-live="polite"
+        >
+            Aponta a câmara para a estrela ✦
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         5. MÚSICA ORIGINAL
+    ====================================== -->
+
+    <audio
+        id="musica-ar"
+        preload="auto"
+        playsinline
+    >
+        <source
+            src="./animacao-portfolio/musica/musica do portefolio.mp3"
+            type="audio/mpeg"
+        >
+    </audio>
 
 </body>
 </html>
