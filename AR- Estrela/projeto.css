@@ -1324,3 +1324,33 @@ section {
         transition: none !important;
     }
 }
+
+/* DEMONSTRAÇÃO — VÍDEO MAIOR */
+
+.video-demonstracao {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.video-demonstracao video {
+    display: block;
+    width: 100%;
+    height: 720px;
+    max-height: none;
+
+    object-fit: contain;
+    object-position: center;
+
+    background: #102C49;
+    border-radius: 15px;
+}
+
+/* TELEMÓVEIS */
+
+@media (max-width: 700px) {
+    .video-demonstracao video {
+        height: 500px;
+    }
+}
+                                                                  
