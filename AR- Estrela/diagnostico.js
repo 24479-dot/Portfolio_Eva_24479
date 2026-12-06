@@ -1,326 +1,521 @@
 
 /*
- * ESTRELA VIVA
- * Diagnóstico técnico independente
- *
- * Não modifica a reprodução da experiência.
- * Ativar com ?diagnostico=1 no endereço.
- */
+    ESTRELA VIVA
+    DIAGNÓSTICO TÉCNICO — VERSÃO CORRIGIDA
+
+    Ativação:
+    ar.html?diagnostico=1
+
+    Não altera o funcionamento da AR.
+*/
 
 (() => {
     "use strict";
 
-    if (
-        new URLSearchParams(location.search)
-            .get("diagnostico") !== "1"
-    ) {
+    const parametros = new URLSearchParams(
+        window.location.search
+    );
+
+    if (parametros.get("diagnostico") !== "1") {
         return;
     }
 
-    const inicioPagina = performance.now();
+    /* ====================================
+       DADOS
+    ==================================== */
 
     const dados = {
+        inicio: performance.now(),
         inicioCamera: null,
-        cameraPreparada: null,
+        cameraPronta: null,
+        primeiroAlvo: null,
+        primeiroFotograma: null,
         reconhecimentos: 0,
         perdas: 0,
-        primeiroReconhecimento: null,
-        primeiroFotograma: null,
-        inicioVideo: null,
-        fimVideo: null,
-        segundosVideo: null,
-        fpsNavegador: [],
+        fps: [],
         erros: [],
-        dispositivo: navigator.userAgent,
-        resolucao: `${screen.width} × ${screen.height}`,
-        navegador: navigator.userAgent,
-        instante: new Date().toLocaleString("pt-PT")
+        data: new Date().toLocaleString("pt-PT")
     };
 
-    let alvoObservado = null;
-    let videoObservado = null;
-    let cenaObservada = null;
+    let alvoLigado = null;
+    let cenaLigada = null;
+    let videoLigado = null;
+    let videoEmReproducao = false;
+    let reportarPrimeiroFrame = false;
+    let alvoReconhecido = false;
 
-    let alvoPresente = false;
-    let houveReconhecimento = false;
-    let primeiroFrameRegistado = false;
+    let botao;
+    let janela;
+    let relatorioElemento;
 
     const $ = id => document.getElementById(id);
 
-    function segundos(ms) {
-        return (ms / 1000).toFixed(2);
+    const segundos = ms =>
+        (ms / 1000).toFixed(2);
+
+    const medido = valor =>
+        valor == null ? "Não medido" : valor;
+
+    /* ====================================
+       ESTILOS
+    ==================================== */
+
+    function criarEstilos() {
+        const style = document.createElement("style");
+
+        style.textContent = `
+            #eva-diagnostico-botao {
+                position: fixed !important;
+                right: 15px !important;
+                bottom: 95px !important;
+                z-index: 2147483647 !important;
+
+                display: block !important;
+                visibility: visible !important;
+
+                width: auto !important;
+                min-width: 150px !important;
+                height: 52px !important;
+
+                padding: 12px 18px !important;
+
+                border: 2px solid white !important;
+                border-radius: 30px !important;
+
+                background: #203A58 !important;
+                color: white !important;
+
+                font: bold 14px Arial, sans-serif !important;
+
+                box-shadow: 0 5px 25px #0006 !important;
+
+                pointer-events: auto !important;
+                touch-action: manipulation !important;
+
+                cursor: pointer !important;
+            }
+
+            #eva-diagnostico-janela {
+                position: fixed !important;
+
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                bottom: 0 !important;
+
+                width: 100vw !important;
+                width: 100dvw !important;
+
+                height: 100vh !important;
+                height: 100dvh !important;
+
+                max-width: none !important;
+                max-height: none !important;
+
+                margin: 0 !important;
+
+                padding:
+                    max(25px, env(safe-area-inset-top))
+                    20px
+                    max(25px, env(safe-area-inset-bottom)) !important;
+
+                border: none !important;
+                border-radius: 0 !important;
+
+                background: #E8F4FC !important;
+                color: #203A58 !important;
+
+                font-family: Arial, sans-serif !important;
+
+                overflow-y: auto !important;
+                overscroll-behavior: contain !important;
+
+                box-sizing: border-box !important;
+            }
+
+            #eva-diagnostico-janela::backdrop {
+                background: rgba(0,0,0,0.65);
+            }
+
+            #eva-diagnostico-janela:not([open]) {
+                display: none !important;
+            }
+
+            #eva-diagnostico-janela h2 {
+                margin: 0 0 14px !important;
+                font-size: 25px !important;
+                color: #203A58 !important;
+            }
+
+            #eva-diagnostico-janela p {
+                font-size: 14px !important;
+                line-height: 1.6 !important;
+                color: #203A58 !important;
+            }
+
+            #eva-diagnostico-relatorio {
+                display: block !important;
+
+                width: 100% !important;
+
+                margin: 20px 0 !important;
+                padding: 20px !important;
+
+                border-radius: 15px !important;
+
+                background: white !important;
+                color: #203A58 !important;
+
+                font: 13px/1.7 monospace !important;
+
+                white-space: pre-wrap !important;
+                overflow-wrap: anywhere !important;
+
+                box-sizing: border-box !important;
+            }
+
+            .eva-diagnostico-acoes {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                gap: 12px !important;
+                margin-top: 20px !important;
+            }
+
+            .eva-diagnostico-acoes button {
+                padding: 14px 20px !important;
+
+                border: none !important;
+                border-radius: 30px !important;
+
+                background: #203A58 !important;
+                color: white !important;
+
+                font: bold 14px Arial, sans-serif !important;
+
+                cursor: pointer !important;
+                touch-action: manipulation !important;
+            }
+
+            #eva-diagnostico-estado {
+                font-size: 14px !important;
+                margin-top: 12px !important;
+            }
+        `;
+
+        document.head.appendChild(style);
     }
 
-    function arredondar(valor) {
-        return Math.round(valor * 10) / 10;
-    }
+    /* ====================================
+       ABRIR E FECHAR RELATÓRIO
+    ==================================== */
 
-    function adicionarErro(mensagem) {
-        if (!dados.erros.includes(mensagem)) {
-            dados.erros.push(mensagem);
+    function abrirRelatorio() {
+        if (!janela || janela.open) {
+            return;
+        }
+
+        relatorioElemento.textContent =
+            gerarRelatorio();
+
+        try {
+            // A janela modal nativa fica acima
+            // das camadas criadas pelo MindAR.
+            janela.showModal();
+        } catch (erro) {
+            console.error(
+                "Não foi possível abrir o relatório:",
+                erro
+            );
         }
     }
 
-    /* =====================================
-       1. ESTILOS DO PAINEL
-    ===================================== */
-
-    const estilos = document.createElement("style");
-
-    estilos.textContent = `
-        #diagnostico-botao {
-            position: fixed !important;
-            right: 12px !important;
-            bottom: 90px !important;
-            z-index: 2147483646 !important;
-            padding: 12px 17px !important;
-            border: 1px solid #fff !important;
-            border-radius: 30px !important;
-            background: #203A58 !important;
-            color: white !important;
-            font: 700 14px Arial, sans-serif !important;
-            cursor: pointer !important;
-            box-shadow: 0 5px 25px #0005 !important;
+    function fecharRelatorio() {
+        if (janela && janela.open) {
+            janela.close();
         }
+    }
 
-        #diagnostico-painel {
-            position: fixed !important;
-            inset: 0 !important;
-            z-index: 2147483647 !important;
-            display: none;
-            flex-direction: column;
-            gap: 12px;
-            padding: 22px;
-            padding-top: max(22px, env(safe-area-inset-top));
-            background: #E8F4FC !important;
-            color: #203A58 !important;
-            overflow: auto;
-            font: 15px/1.6 Arial, sans-serif !important;
-        }
-
-        #diagnostico-painel.aberto {
-            display: flex !important;
-        }
-
-        #diagnostico-painel h2 {
-            font-size: 24px !important;
-            margin: 0 !important;
-        }
-
-        #diagnostico-painel pre {
-            background: white !important;
-            color: #203A58 !important;
-            border-radius: 15px;
-            padding: 18px !important;
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
-            font: 13px/1.65 monospace !important;
-            margin: 0 !important;
-        }
-
-        .diagnostico-acoes {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .diagnostico-acoes button {
-            border: none !important;
-            border-radius: 30px !important;
-            padding: 12px 17px !important;
-            background: #203A58 !important;
-            color: white !important;
-            font: 700 14px Arial, sans-serif !important;
-            cursor: pointer;
-        }
-
-        #diagnostico-estado {
-            font-size: 13px;
-            color: #4775A0;
-        }
-    `;
-
-    document.head.appendChild(estilos);
-
-    /* =====================================
-       2. PAINEL E BOTÕES
-    ===================================== */
+    /* ====================================
+       PAINEL
+    ==================================== */
 
     function criarPainel() {
-        const botao = document.createElement("button");
+        botao = document.createElement("button");
 
-        botao.id = "diagnostico-botao";
+        botao.id = "eva-diagnostico-botao";
         botao.type = "button";
         botao.textContent = "📊 Ver relatório";
 
-        const painel = document.createElement("div");
+        janela = document.createElement("dialog");
 
-        painel.id = "diagnostico-painel";
+        janela.id = "eva-diagnostico-janela";
 
-        painel.innerHTML = `
+        janela.innerHTML = `
             <h2>✦ Diagnóstico Estrela Viva</h2>
 
-            <p id="diagnostico-estado">
-                Resultados provisórios dos testes.
+            <p>
+                Resultados recolhidos durante
+                a utilização da realidade aumentada.
             </p>
 
-            <pre id="diagnostico-relatorio"></pre>
+            <pre id="eva-diagnostico-relatorio"></pre>
 
-            <div class="diagnostico-acoes">
-                <button id="diagnostico-copiar"
-                    type="button">
+            <div class="eva-diagnostico-acoes">
+
+                <button
+                    id="eva-diagnostico-copiar"
+                    type="button"
+                >
                     Copiar relatório
                 </button>
 
-                <button id="diagnostico-fechar"
-                    type="button">
+                <button
+                    id="eva-diagnostico-fechar"
+                    type="button"
+                >
                     Fechar
                 </button>
+
             </div>
+
+            <p id="eva-diagnostico-estado"></p>
         `;
 
-        document.body.append(botao, painel);
+        document.body.appendChild(botao);
+        document.body.appendChild(janela);
 
-        botao.addEventListener("click", () => {
-            $("diagnostico-relatorio").textContent =
-                gerarRelatorio();
-
-            painel.classList.add("aberto");
-        });
-
-        $("diagnostico-fechar").addEventListener(
-            "click",
-            () => painel.classList.remove("aberto")
+        relatorioElemento = $(
+            "eva-diagnostico-relatorio"
         );
 
-        $("diagnostico-copiar").addEventListener(
+        botao.addEventListener(
             "click",
-            async () => {
-                const relatorio = gerarRelatorio();
+            abrirRelatorio
+        );
 
-                try {
-                    await navigator.clipboard.writeText(
-                        relatorio
-                    );
+        $("eva-diagnostico-fechar").addEventListener(
+            "click",
+            fecharRelatorio
+        );
 
-                    $("diagnostico-estado").textContent =
-                        "Relatório copiado!";
+        $("eva-diagnostico-copiar").addEventListener(
+            "click",
+            copiarRelatorio
+        );
 
-                } catch (e) {
-                    const campo =
-                        document.createElement("textarea");
+        /*
+            PROTEÇÃO CONTRA A SOBREPOSIÇÃO DA AR
 
-                    campo.value = relatorio;
-                    document.body.appendChild(campo);
-                    campo.select();
+            Mesmo que a camada da câmara receba
+            o toque, verificamos se as coordenadas
+            coincidem com o botão do diagnóstico.
+        */
 
-                    try {
-                        document.execCommand("copy");
-
-                        $("diagnostico-estado")
-                            .textContent =
-                            "Relatório copiado!";
-                    } catch (_) {
-                        $("diagnostico-estado")
-                            .textContent =
-                            "Seleciona e copia o relatório.";
-                    }
-
-                    campo.remove();
+        document.addEventListener(
+            "pointerdown",
+            evento => {
+                if (janela.open) {
+                    return;
                 }
+
+                const rect =
+                    botao.getBoundingClientRect();
+
+                const dentro =
+                    evento.clientX >= rect.left &&
+                    evento.clientX <= rect.right &&
+                    evento.clientY >= rect.top &&
+                    evento.clientY <= rect.bottom;
+
+                if (!dentro) {
+                    return;
+                }
+
+                evento.preventDefault();
+                evento.stopImmediatePropagation();
+
+                abrirRelatorio();
+            },
+            { capture: true }
+        );
+
+        /*
+            Compatibilidade adicional com
+            navegadores móveis que utilizam
+            eventos touch.
+        */
+
+        document.addEventListener(
+            "touchstart",
+            evento => {
+                if (janela.open) {
+                    return;
+                }
+
+                const toque =
+                    evento.changedTouches[0];
+
+                if (!toque) {
+                    return;
+                }
+
+                const rect =
+                    botao.getBoundingClientRect();
+
+                const dentro =
+                    toque.clientX >= rect.left &&
+                    toque.clientX <= rect.right &&
+                    toque.clientY >= rect.top &&
+                    toque.clientY <= rect.bottom;
+
+                if (dentro) {
+                    evento.preventDefault();
+                    evento.stopImmediatePropagation();
+                    abrirRelatorio();
+                }
+            },
+            {
+                capture: true,
+                passive: false
             }
         );
     }
 
-    /* =====================================
-       3. DETETAR O MINDAR
-    ===================================== */
+    /* ====================================
+       COPIAR RELATÓRIO
+    ==================================== */
 
-    function observarAlvo(alvo) {
-        if (!alvo || alvo === alvoObservado) {
-            return;
-        }
+    async function copiarRelatorio() {
+        const texto = gerarRelatorio();
 
-        alvoObservado = alvo;
+        const estado = $(
+            "eva-diagnostico-estado"
+        );
 
-        alvo.addEventListener("targetFound", () => {
-            alvoPresente = true;
-            houveReconhecimento = true;
+        try {
+            await navigator.clipboard.writeText(texto);
 
-            dados.reconhecimentos++;
+            estado.textContent =
+                "✓ Relatório copiado com sucesso!";
 
-            if (dados.primeiroReconhecimento === null) {
-                dados.primeiroReconhecimento =
-                    performance.now();
+        } catch (erro) {
+            // Alternativa para navegadores móveis.
+
+            const campo =
+                document.createElement("textarea");
+
+            campo.value = texto;
+
+            campo.style.position = "fixed";
+            campo.style.top = "20px";
+            campo.style.left = "20px";
+            campo.style.opacity = "0";
+
+            janela.appendChild(campo);
+
+            campo.focus();
+            campo.select();
+
+            let copiado = false;
+
+            try {
+                copiado =
+                    document.execCommand("copy");
+            } catch (_) {
+                copiado = false;
             }
 
-            console.log(
-                "[Diagnóstico] Marcador reconhecido"
-            );
-        });
+            campo.remove();
 
-        alvo.addEventListener("targetLost", () => {
-            alvoPresente = false;
-            dados.perdas++;
-
-            console.log(
-                "[Diagnóstico] Marcador perdido"
-            );
-        });
+            estado.textContent = copiado
+                ? "✓ Relatório copiado!"
+                : "Não foi possível copiar. " +
+                  "Seleciona o texto do relatório.";
+        }
     }
+
+    /* ====================================
+       OBSERVAR CÂMARA E CENA
+    ==================================== */
 
     function observarCena(cena) {
-        if (!cena || cena === cenaObservada) {
+        if (!cena || cenaLigada === cena) {
             return;
         }
 
-        cenaObservada = cena;
+        cenaLigada = cena;
 
         cena.addEventListener("arReady", () => {
-            if (dados.cameraPreparada === null) {
-                dados.cameraPreparada =
+            if (dados.cameraPronta === null) {
+                dados.cameraPronta =
                     performance.now();
             }
         });
 
         cena.addEventListener("arError", () => {
-            adicionarErro(
-                "Erro comunicado pelo MindAR."
-            );
+            if (!dados.erros.includes("Erro MindAR")) {
+                dados.erros.push("Erro MindAR");
+            }
         });
     }
 
-    /* =====================================
-       4. DETETAR O VÍDEO
-    ===================================== */
+    /* ====================================
+       RECONHECIMENTO DO MARCADOR
+    ==================================== */
 
-    function observarVideo(video) {
-        if (!video || video === videoObservado) {
+    function observarAlvo(alvo) {
+        if (!alvo || alvoLigado === alvo) {
             return;
         }
 
-        videoObservado = video;
+        alvoLigado = alvo;
 
-        function registarFotograma(agora) {
+        alvo.addEventListener("targetFound", () => {
+            alvoReconhecido = true;
+
+            dados.reconhecimentos++;
+
+            if (dados.primeiroAlvo === null) {
+                dados.primeiroAlvo =
+                    performance.now();
+            }
+        });
+
+        alvo.addEventListener("targetLost", () => {
+            alvoReconhecido = false;
+
+            dados.perdas++;
+        });
+    }
+
+    /* ====================================
+       OBSERVAR VÍDEO
+    ==================================== */
+
+    function observarVideo(video) {
+        if (!video || videoLigado === video) {
+            return;
+        }
+
+        videoLigado = video;
+
+        function registarFrame(agora) {
             if (
-                !houveReconhecimento ||
-                primeiroFrameRegistado
+                !alvoReconhecido ||
+                reportarPrimeiroFrame
             ) {
                 return;
             }
 
-            primeiroFrameRegistado = true;
             dados.primeiroFotograma = agora;
+            reportarPrimeiroFrame = true;
         }
 
         video.addEventListener("playing", () => {
-            if (!houveReconhecimento) {
-                return;
-            }
+            videoEmReproducao = true;
 
-            if (dados.inicioVideo === null) {
-                dados.inicioVideo =
-                    performance.now();
+            if (reportarPrimeiroFrame) {
+                return;
             }
 
             if (
@@ -328,264 +523,230 @@
                 "function"
             ) {
                 video.requestVideoFrameCallback(
-                    (agora) => registarFotograma(agora)
+                    agora => registarFrame(agora)
                 );
             } else {
-                // Aproximação: "playing" não garante
-                // que o primeiro fotograma já apareceu.
-                registarFotograma(performance.now());
+                // Aproximação baseada no evento playing.
+                registarFrame(performance.now());
             }
         });
 
+        video.addEventListener("pause", () => {
+            videoEmReproducao = false;
+        });
+
         video.addEventListener("ended", () => {
-            dados.fimVideo = performance.now();
+            videoEmReproducao = false;
         });
-
-        video.addEventListener("loadedmetadata", () => {
-            dados.segundosVideo = video.duration;
-        });
-
-        if (video.readyState >= 1) {
-            dados.segundosVideo = video.duration;
-        }
 
         video.addEventListener("error", () => {
-            adicionarErro(
-                "Erro de carregamento ou descodificação do MP4."
+            dados.erros.push(
+                "Erro na reprodução do vídeo."
             );
         });
     }
 
-    /* =====================================
-       5. ENCONTRAR ELEMENTOS DINÂMICOS
-    ===================================== */
+    /* ====================================
+       ENCONTRAR ELEMENTOS DA AR
+    ==================================== */
 
     function detetarElementos() {
         const cena = document.querySelector(
-            "#area-ar a-scene, a-scene"
+            "a-scene"
         );
 
         const alvo = document.querySelector(
-            "#area-ar [mindar-image-target], " +
             "[mindar-image-target]"
         );
 
-        const video = document.querySelector(
-            "#video-estrela-ar, " +
-            "#video-estrela, " +
-            'video[src*="Estrela"]'
-        );
+        const videos = [
+            ...document.querySelectorAll("video")
+        ];
 
-        if (cena) observarCena(cena);
-        if (alvo) observarAlvo(alvo);
-        if (video) observarVideo(video);
+        const video = videos.find(v => {
+            const origem =
+                v.currentSrc ||
+                v.src ||
+                v.querySelector("source")?.src ||
+                "";
 
-        const scanner = $("scanner");
+            return origem.includes(
+                "Estrela animada.mp4"
+            ) ||
+            origem.includes(
+                "Estrela%20animada.mp4"
+            );
+        }) || videos[0];
 
-        if (
-            scanner &&
-            scanner.classList.contains("ativo") &&
-            dados.cameraPreparada === null
-        ) {
-            // O scanner visível não prova que
-            // a câmara tenha terminado o arranque.
-            // Apenas serve como informação auxiliar.
-        }
+        observarCena(cena);
+        observarAlvo(alvo);
+        observarVideo(video);
     }
 
-    /* =====================================
-       6. MEDIR FPS DO NAVEGADOR
-    ===================================== */
+    /* ====================================
+       FPS DO NAVEGADOR
+    ==================================== */
 
-    let ultimoFrame = null;
-    let inicioJanela = null;
-    let framesJanela = 0;
+    let inicioAmostra = null;
+    let frames = 0;
 
     function medirFPS(agora) {
-        if (inicioJanela === null) {
-            inicioJanela = agora;
+        if (inicioAmostra === null) {
+            inicioAmostra = agora;
         }
 
-        if (ultimoFrame !== null) {
-            framesJanela++;
-        }
+        frames++;
 
-        const decorrido = agora - inicioJanela;
+        const decorrido = agora - inicioAmostra;
 
         if (decorrido >= 1000) {
-            const scanner = $("scanner");
-
             if (
-                scanner &&
-                scanner.classList.contains("ativo") &&
+                alvoReconhecido &&
                 document.visibilityState === "visible"
             ) {
                 const fps =
-                    (framesJanela * 1000) / decorrido;
+                    (frames * 1000) / decorrido;
 
-                dados.fpsNavegador.push(fps);
-
-                // Conservar as amostras recentes.
-                if (dados.fpsNavegador.length > 120) {
-                    dados.fpsNavegador.shift();
-                }
+                dados.fps.push(fps);
             }
 
-            inicioJanela = agora;
-            framesJanela = 0;
+            frames = 0;
+            inicioAmostra = agora;
         }
 
-        ultimoFrame = agora;
         requestAnimationFrame(medirFPS);
     }
 
-    /* =====================================
-       7. RECURSOS TRANSFERIDOS
-    ===================================== */
+    /* ====================================
+       RECURSOS
+    ==================================== */
 
     function medirRecursos() {
-        const entradas = performance.getEntriesByType(
-            "resource"
-        );
+        const recursos =
+            performance.getEntriesByType(
+                "resource"
+            );
 
-        let transferenciaConhecida = 0;
-        let recursosComMedida = 0;
+        let bytes = 0;
+        let recursosMedidos = 0;
 
-        for (const entrada of entradas) {
-            if (
-                entrada.transferSize &&
-                entrada.transferSize > 0
-            ) {
-                transferenciaConhecida +=
-                    entrada.transferSize;
-
-                recursosComMedida++;
+        for (const recurso of recursos) {
+            if (recurso.transferSize > 0) {
+                bytes += recurso.transferSize;
+                recursosMedidos++;
             }
         }
 
         return {
-            total: entrada.length,
-            medidos: recursosComMedida,
-            mb: transferenciaConhecida / (1024 * 1024)
+            total: recursos.length,
+            medidos: recursosMedidos,
+            mb: (bytes / (1024 * 1024)).toFixed(2)
         };
     }
 
-    /* =====================================
-       8. RELATÓRIO
-    ===================================== */
+    /* ====================================
+       RELATÓRIO FINAL
+    ==================================== */
 
     function gerarRelatorio() {
         const recursos = medirRecursos();
 
-        const fps = dados.fpsNavegador.length
-            ? arredondar(
-                dados.fpsNavegador.reduce(
+        const fps = dados.fps.length
+            ? (
+                dados.fps.reduce(
                     (a, b) => a + b,
                     0
-                ) / dados.fpsNavegador.length
-            )
+                ) / dados.fps.length
+            ).toFixed(1)
             : null;
 
-        const tempoPrimeiroFotograma =
-            dados.primeiroReconhecimento !== null &&
+        const tempoFotograma =
+            dados.primeiroAlvo !== null &&
             dados.primeiroFotograma !== null
                 ? segundos(
                     dados.primeiroFotograma -
-                    dados.primeiroReconhecimento
-                )
+                    dados.primeiroAlvo
+                ) + " segundos"
                 : null;
 
-        const tempoArranque =
-            dados.cameraPreparada !== null &&
-            dados.inicioCamera !== null
+        const tempoCamera =
+            dados.inicioCamera !== null &&
+            dados.cameraPronta !== null
                 ? segundos(
-                    dados.cameraPreparada -
+                    dados.cameraPronta -
                     dados.inicioCamera
-                )
+                ) + " segundos"
                 : null;
-
-        const formato = valor =>
-            valor === null || valor === undefined
-                ? "Não medido"
-                : valor;
 
         return [
             "ESTRELA VIVA — RELATÓRIO TÉCNICO",
             "================================",
             "",
-            "Data: " + dados.instante,
+            "Data: " + dados.data,
             "",
             "DISPOSITIVO",
-            "Identificação do navegador:",
-            dados.dispositivo,
-            "Resolução CSS: " + dados.resolucao,
+            navigator.userAgent,
+            "",
+            "Resolução CSS: " +
+                screen.width + " × " + screen.height,
             "",
             "RECONHECIMENTO",
-            "Reconhecimentos: " +
-                dados.reconhecimentos,
-            "Perdas do marcador: " + dados.perdas,
+            "Marcador reconhecido: " +
+                dados.reconhecimentos + " vezes",
+            "Marcador perdido: " +
+                dados.perdas + " vezes",
+            "Marcador visível no momento: " +
+                (alvoReconhecido ? "Sim" : "Não"),
             "",
             "ANIMAÇÃO",
-            "Duração do MP4: " +
-                formato(
-                    Number.isFinite(dados.segundosVideo)
-                        ? segundos(
-                            dados.segundosVideo * 1000
-                        ) + " s"
-                        : null
-                ),
-            "Tempo até ao primeiro fotograma",
-            "após reconhecimento: " +
-                formato(
-                    tempoPrimeiroFotograma === null
-                        ? null
-                        : tempoPrimeiroFotograma + " s"
-                ),
+            "Tempo após reconhecimento até " +
+                "primeiro fotograma:",
+            medido(tempoFotograma),
+            "",
+            "Vídeo em reprodução:",
+            videoEmReproducao ? "Sim" : "Não",
             "",
             "DESEMPENHO",
-            "FPS médios aproximados do navegador: " +
-                formato(fps),
-            "FPS reais do vídeo AR: não medidos",
-            "Tempo de arranque da câmara: " +
-                formato(
-                    tempoArranque === null
-                        ? null
-                        : tempoArranque + " s"
-                ),
+            "FPS médios aproximados do navegador:",
+            medido(fps),
+            "",
+            "Tempo de arranque da câmara:",
+            medido(tempoCamera),
+            "",
+            "FPS efetivos do MP4 em AR:",
+            "Não medidos",
             "",
             "RECURSOS",
-            "Recursos detetados: " + recursos.total,
+            "Recursos detetados: " +
+                recursos.total,
             "Recursos com transferência mensurável: " +
                 recursos.medidos,
             "Transferência observável: " +
-                recursos.mb.toFixed(2) + " MB",
-            "",
-            "Nota: a transferência observável pode",
-            "excluir recursos em cache ou de outros",
-            "domínios. Não representa necessariamente",
-            "o peso total da página.",
+                recursos.mb + " MB",
             "",
             "ERROS",
             dados.erros.length
                 ? dados.erros.join("; ")
-                : "Nenhum erro registado pelo diagnóstico",
+                : "Nenhum erro registado.",
             "",
             "NOTAS",
-            "Os FPS indicados são aproximados e",
-            "correspondem ao ciclo de apresentação",
-            "do navegador, não aos FPS do vídeo.",
-            "A deteção do primeiro fotograma pode",
-            "ser aproximada em alguns navegadores.",
-            "Os resultados devem ser confirmados",
-            "com testes no dispositivo real."
+            "As medições são aproximadas.",
+            "FPS do navegador não são necessariamente",
+            "os FPS da animação em AR.",
+            "O tamanho transferido pode excluir cache",
+            "e recursos sem informação de tamanho.",
+            "O primeiro fotograma medido é do vídeo,",
+            "não uma confirmação da sua apresentação",
+            "no plano de realidade aumentada."
         ].join("\n");
     }
 
-    /* =====================================
-       9. INICIALIZAÇÃO
-    ===================================== */
+    /* ====================================
+       INICIAR DIAGNÓSTICO
+    ==================================== */
 
     function iniciar() {
+        criarEstilos();
         criarPainel();
 
         const botaoIniciar = $("botao-iniciar");
@@ -614,7 +775,7 @@
         requestAnimationFrame(medirFPS);
 
         console.log(
-            "[Diagnóstico] Estrela Viva ativo."
+            "Diagnóstico Estrela Viva iniciado."
         );
     }
 
