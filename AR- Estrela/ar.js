@@ -7,45 +7,25 @@ document.addEventListener("DOMContentLoaded", () => {
     ===================================== */
 
     const CONFIG = {
-        target: "./target/target.mind",
+        video: "./animacao-portfolio/Estrela animada.mp4",
 
-        // Nova animação do After Effects
-        prefixo: "Composição 2_",
-        extensao: ".png",
+        musica:
+            "./animacao-portfolio/musica/musica do portefolio.mp3",
 
-        // Pastas possíveis dentro do projeto
-        pastas: [
-            "./imagens da animaçao/",
-            "./imagens da animação/",
-            "./imagwns da animaçao/",
-            "./animacao-portfolio/imagens animadas/"
-        ],
+        marcador: "./target/target.mind",
 
-        // 250 imagens a 25 FPS = 10 segundos
-        fotogramas: 250,
-        fps: 25,
+        segundosAntes: 3,
+        segundosDepois: 3,
 
-        // Música
-        antes: 3000,
-        depois: 3000,
-
-        // Transição apenas da animação
-        fadeIn: 250,
-        fadeOut: 250,
-
-        // Dimensão da imagem sobre a estrela
-        largura: 1.55,
-
-        // Reconhecimento mais estável
-        confirmarTarget: 350,
-        toleranciaPerda: 1200
+        larguraAR: 1.8,
+        volume: 0.85
     };
 
-    /* =====================================
-       2. ELEMENTOS HTML
-    ===================================== */
+    const $ = id => document.getElementById(id);
 
-    const $ = (id) => document.getElementById(id);
+    /* =====================================
+       2. ELEMENTOS DO HTML
+    ===================================== */
 
     const inicio = $("inicio");
     const carregamento = $("carregamento");
@@ -56,11 +36,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const botaoTentar = $("botao-tentar");
     const botaoSom = $("botao-som");
 
-    const audio = $("musica-ar");
+    const areaAR = $("area-ar");
+
     const mensagem = $("mensagem-scanner");
     const contagem = $("contagem");
 
-    const areaAR = $("area-ar");
+    const percentagem = $("percentagem");
+    const circulo = $("circulo-progresso");
+    const barraValor = $("barra-valor");
+    const textoCarregamento = $("texto-carregamento");
+    const textoErro = $("texto-erro");
 
     /* =====================================
        3. VARIÁVEIS
@@ -70,111 +55,178 @@ document.addEventListener("DOMContentLoaded", () => {
     let alvo = null;
     let plano = null;
 
-    let canvas = null;
-    let contexto = null;
+    let video = null;
+    let musica = null;
+
     let textura = null;
-    let material = null;
 
-    let imagens = [];
-    let pasta = "";
+    let pronto = false;
+    let iniciado = false;
 
-    let carregado = false;
-    let targetVisivel = false;
+    let marcadorVisivel = false;
+    let reproduziuNesteMarcador = false;
 
-    let aReproduzir = false;
-    let aFinalizar = false;
-    let reproduzido = false;
+    let estado = "parado";
 
-    let timerFound = null;
-    let timerLost = null;
-    let timerIntro = null;
-    let timerFinal = null;
-
-    let animacaoFrame = null;
-
-    let inicioMusica = 0;
-    let inicioFotogramas = 0;
-
-    let ultimoIndice = -1;
-    let aDesenhar = false;
-
-    let sessao = 0;
-
-    const duracao =
-        CONFIG.fotogramas / CONFIG.fps * 1000;
-
-    const intervalo =
-        1000 / CONFIG.fps;
+    let ciclo = 0;
+    let temporizadores = [];
 
     /* =====================================
        4. ECRÃS
     ===================================== */
 
     function mostrarEcra(elemento) {
-        [
-            inicio,
-            carregamento,
-            erro,
-            scanner
-        ].forEach((ecra) => {
-            ecra.classList.toggle(
-                "ativo",
-                ecra === elemento
-            );
-        });
 
-        if (elemento === scanner) {
-            scanner.classList.remove("preparar");
+        [inicio, carregamento, erro, scanner]
+            .filter(Boolean)
+            .forEach(ecra => {
+
+                ecra.classList.toggle(
+                    "ativo",
+                    ecra === elemento
+                );
+
+            });
+    }
+
+    function escreverMensagem(texto) {
+
+        if (mensagem) {
+            mensagem.textContent = texto;
         }
     }
 
-    function progresso(valor, texto) {
+    /* =====================================
+       5. PROGRESSO
+    ===================================== */
+
+    function atualizarProgresso(valor, texto) {
+
         const numero = Math.max(
             0,
             Math.min(100, Math.round(valor))
         );
 
-        $("percentagem").textContent =
-            numero + "%";
+        if (percentagem) {
+            percentagem.textContent = numero + "%";
+        }
 
-        $("circulo-progresso").style.setProperty(
-            "--valor",
-            numero
-        );
+        if (circulo) {
+            circulo.style.setProperty(
+                "--valor",
+                numero
+            );
+        }
 
-        $("barra-valor").style.width =
-            numero + "%";
+        if (barraValor) {
+            barraValor.style.width = numero + "%";
+        }
 
-        $("barra-progresso").setAttribute(
-            "aria-valuenow",
-            String(numero)
-        );
-
-        $("texto-carregamento").textContent =
-            texto;
-    }
-
-    function mostrarErro(texto, detalhe) {
-        console.error("Erro AR:", detalhe || texto);
-
-        pararExperiencia();
-
-        $("texto-erro").textContent = texto;
-
-        mostrarEcra(erro);
-
-        botaoIniciar.disabled = false;
+        if (textoCarregamento) {
+            textoCarregamento.textContent = texto;
+        }
     }
 
     /* =====================================
-       5. CARREGAR BIBLIOTECAS
+       6. TEMPORIZADORES
     ===================================== */
 
-    function importarScript(url) {
+    function agendar(funcao, tempo) {
+
+        const id = setTimeout(funcao, tempo);
+
+        temporizadores.push(id);
+
+        return id;
+    }
+
+    function limparTemporizadores() {
+
+        temporizadores.forEach(clearTimeout);
+
+        temporizadores = [];
+    }
+
+    /* =====================================
+       7. PREPARAR VÍDEO
+    ===================================== */
+
+    function criarVideo() {
+
+        video = document.createElement("video");
+
+        video.id = "video-estrela";
+
+        video.src = CONFIG.video;
+
+        video.preload = "auto";
+
+        // O vídeo não reproduz o áudio próprio.
+        // A música é controlada separadamente.
+        video.muted = true;
+        video.defaultMuted = true;
+
+        video.playsInline = true;
+
+        video.setAttribute("playsinline", "");
+        video.setAttribute("webkit-playsinline", "");
+        video.setAttribute("muted", "");
+
+        video.loop = false;
+        video.controls = false;
+
+        video.style.position = "absolute";
+        video.style.width = "1px";
+        video.style.height = "1px";
+        video.style.opacity = "0";
+        video.style.pointerEvents = "none";
+
+        document.body.appendChild(video);
+
+        video.addEventListener(
+            "ended",
+            finalizarVideo
+        );
+    }
+
+    /* =====================================
+       8. PREPARAR MÚSICA
+    ===================================== */
+
+    function criarMusica() {
+
+        musica = $("musica-ar");
+
+        if (!musica) {
+
+            musica = document.createElement("audio");
+
+            musica.id = "musica-ar";
+
+            document.body.appendChild(musica);
+        }
+
+        musica.src = CONFIG.musica;
+
+        musica.preload = "auto";
+
+        musica.volume = CONFIG.volume;
+
+        // A música pode ser repetida se
+        // o ficheiro for mais curto do que
+        // a duração total da experiência.
+        musica.loop = true;
+    }
+
+    /* =====================================
+       9. CARREGAR BIBLIOTECAS
+    ===================================== */
+
+    function carregarScript(url) {
+
         return new Promise((resolve, reject) => {
-            const script = document.createElement(
-                "script"
-            );
+
+            const script = document.createElement("script");
 
             script.src = url;
 
@@ -190,30 +242,34 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    async function prepararBibliotecas() {
-        progresso(
+    async function carregarBibliotecas() {
+
+        atualizarProgresso(
             5,
             "A preparar a realidade aumentada..."
         );
 
         if (!window.AFRAME) {
-            await importarScript(
+
+            await carregarScript(
                 "https://aframe.io/releases/1.5.0/aframe.min.js"
             );
         }
 
-        progresso(
-            10,
-            "A preparar o reconhecimento..."
+        atualizarProgresso(
+            15,
+            "A preparar o reconhecimento MindAR..."
         );
 
         if (!AFRAME.components["mindar-image"]) {
-            await importarScript(
+
+            await carregarScript(
                 "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"
             );
         }
 
         if (!AFRAME.components["mindar-image"]) {
+
             throw new Error(
                 "A biblioteca MindAR não está disponível."
             );
@@ -221,143 +277,128 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       6. LOCALIZAR NOVOS PNG
+       10. CARREGAR O VÍDEO
     ===================================== */
 
-    function nomeImagem(indice) {
-        return (
-            CONFIG.prefixo +
-            String(indice).padStart(5, "0") +
-            CONFIG.extensao
-        );
-    }
+    function carregarVideo() {
 
-    function urlImagem(indice) {
-        return pasta + nomeImagem(indice);
-    }
+        return new Promise((resolve, reject) => {
 
-    async function encontrarPasta() {
-        for (const candidata of CONFIG.pastas) {
-            const url = candidata + nomeImagem(0);
+            let terminado = false;
 
-            try {
-                const resposta = await fetch(url, {
-                    method: "HEAD",
-                    cache: "no-store"
-                });
+            const limite = setTimeout(() => {
 
-                if (resposta.ok) {
-                    return candidata;
-                }
-            } catch (e) {
-                console.warn(
-                    "Pasta não disponível:",
-                    candidata
+                falhar(
+                    new Error(
+                        "O vídeo demorou demasiado a carregar."
+                    )
+                );
+
+            }, 30000);
+
+            function limpar() {
+
+                clearTimeout(limite);
+
+                video.removeEventListener(
+                    "loadeddata",
+                    concluir
+                );
+
+                video.removeEventListener(
+                    "error",
+                    erroVideo
                 );
             }
-        }
 
-        throw new Error(
-            "Não encontrei a primeira imagem " +
-            "Composição 2_00000.png. " +
-            "Verifica a pasta e o nome dos PNG."
-        );
+            function concluir() {
+
+                if (terminado) return;
+
+                terminado = true;
+
+                limpar();
+
+                resolve();
+            }
+
+            function falhar(e) {
+
+                if (terminado) return;
+
+                terminado = true;
+
+                limpar();
+
+                reject(e);
+            }
+
+            function erroVideo() {
+
+                falhar(
+                    new Error(
+                        "Não foi possível abrir o vídeo: " +
+                        CONFIG.video
+                    )
+                );
+            }
+
+            video.addEventListener(
+                "loadeddata",
+                concluir
+            );
+
+            video.addEventListener(
+                "error",
+                erroVideo
+            );
+
+            if (video.readyState >= 2) {
+
+                concluir();
+
+            } else {
+
+                video.load();
+            }
+        });
     }
 
     /* =====================================
-       7. CARREGAR A ANIMAÇÃO
-    ===================================== */
-
-    async function carregarFotogramas() {
-        progresso(
-            12,
-            "A procurar a nova animação..."
-        );
-
-        pasta = await encontrarPasta();
-
-        console.log(
-            "Pasta da animação:",
-            pasta
-        );
-
-        imagens = new Array(
-            CONFIG.fotogramas
-        );
-
-        let seguinte = 0;
-        let concluidas = 0;
-
-        async function trabalhador() {
-            while (seguinte < CONFIG.fotogramas) {
-                const indice = seguinte++;
-
-                const resposta = await fetch(
-                    urlImagem(indice)
-                );
-
-                if (!resposta.ok) {
-                    throw new Error(
-                        "Fotograma em falta: " +
-                        nomeImagem(indice)
-                    );
-                }
-
-                imagens[indice] =
-                    await resposta.blob();
-
-                concluidas++;
-
-                progresso(
-                    15 +
-                    concluidas /
-                    CONFIG.fotogramas * 70,
-
-                    "A carregar animação: " +
-                    concluidas +
-                    " / " +
-                    CONFIG.fotogramas
-                );
-            }
-        }
-
-        await Promise.all(
-            Array.from(
-                { length: 5 },
-                () => trabalhador()
-            )
-        );
-
-        console.log(
-            "Animação carregada:",
-            CONFIG.fotogramas,
-            "fotogramas"
-        );
-    }
-
-    /* =====================================
-       8. CRIAR CENA MINDAR
+       11. CRIAR CENA MINDAR
     ===================================== */
 
     function criarCena() {
+
+        if (!areaAR) {
+
+            throw new Error(
+                "O elemento area-ar não existe no HTML."
+            );
+        }
+
         areaAR.innerHTML = `
+
             <a-scene
-                id="cena-ar"
+                id="cena-estrela"
+
                 embedded
+
                 mindar-image="
-                    imageTargetSrc: ${CONFIG.target};
+                    imageTargetSrc: ${CONFIG.marcador};
                     autoStart: false;
                     uiLoading: no;
                     uiScanning: no;
                     uiError: no;
-                    filterMinCF: 0.1;
-                    filterBeta: 10;
                     warmupTolerance: 5;
                     missTolerance: 12"
+
                 renderer="
                     colorManagement: true;
                     antialias: true"
+
                 vr-mode-ui="enabled: false"
+
                 device-orientation-permission-ui="
                     enabled: false">
 
@@ -367,57 +408,61 @@ document.addEventListener("DOMContentLoaded", () => {
                 </a-camera>
 
                 <a-entity
-                    id="alvo-ar"
+                    id="alvo-estrela"
                     mindar-image-target="targetIndex: 0">
 
                     <a-plane
-                        id="animacao-ar"
+                        id="plano-estrela"
                         position="0 0 0.05"
-                        width="${CONFIG.largura}"
-                        height="1"
                         visible="false"
+
                         material="
                             shader: flat;
                             transparent: true;
                             side: double;
-                            depthWrite: false;
-                            opacity: 0">
+                            depthWrite: false">
                     </a-plane>
 
                 </a-entity>
 
             </a-scene>
+
         `;
 
-        cena = $("cena-ar");
-        alvo = $("alvo-ar");
-        plano = $("animacao-ar");
+        cena = $("cena-estrela");
 
-        cena.addEventListener("arError", () => {
-            mostrarErro(
-                "Não foi possível iniciar a câmara. " +
-                "Verifica as permissões e tenta novamente."
-            );
-        });
+        alvo = $("alvo-estrela");
+
+        plano = $("plano-estrela");
 
         alvo.addEventListener(
             "targetFound",
-            reconhecerTarget
+            reconhecerMarcador
         );
 
         alvo.addEventListener(
             "targetLost",
-            perderTarget
+            perderMarcador
         );
+
+        cena.addEventListener("arError", () => {
+
+            apresentarErro(
+                "Não foi possível iniciar a câmara."
+            );
+        });
     }
 
     /* =====================================
-       9. PREPARAR TEXTURA TRANSPARENTE
+       12. ESPERAR A CENA
     ===================================== */
 
     function esperarCena() {
-        return new Promise((resolve) => {
+
+        return new Promise(resolve => {
+
             if (cena.hasLoaded) {
+
                 resolve();
                 return;
             }
@@ -430,577 +475,430 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    function esperarMalha() {
-        return new Promise((resolve, reject) => {
-            const limite =
-                performance.now() + 10000;
+    /* =====================================
+       13. TEXTURA DE VÍDEO
+    ===================================== */
 
-            function verificar() {
-                const malha = plano.getObject3D(
-                    "mesh"
-                );
-
-                if (malha) {
-                    resolve(malha);
-                    return;
-                }
-
-                if (performance.now() > limite) {
-                    reject(
-                        new Error(
-                            "Não foi possível preparar o plano AR."
-                        )
-                    );
-                    return;
-                }
-
-                requestAnimationFrame(verificar);
-            }
-
-            verificar();
-        });
-    }
-
-    async function prepararTextura() {
-        await esperarCena();
-
-        const malha = await esperarMalha();
-
-        const primeira = await createImageBitmap(
-            imagens[0]
-        );
-
-        const proporcao =
-            primeira.height / primeira.width;
-
-        canvas = document.createElement(
-            "canvas"
-        );
-
-        canvas.width = Math.min(
-            primeira.width,
-            1200
-        );
-
-        canvas.height = Math.max(
-            1,
-            Math.round(
-                canvas.width * proporcao
-            )
-        );
-
-        contexto = canvas.getContext("2d", {
-            alpha: true
-        });
-
-        plano.setAttribute(
-            "width",
-            CONFIG.largura
-        );
-
-        plano.setAttribute(
-            "height",
-            CONFIG.largura * proporcao
-        );
-
-        textura = new AFRAME.THREE.CanvasTexture(
-            canvas
-        );
+    function prepararTextura() {
 
         const THREE = AFRAME.THREE;
 
-        if (THREE.SRGBColorSpace) {
-            textura.colorSpace =
-                THREE.SRGBColorSpace;
-        }
+        if (!video.videoWidth || !video.videoHeight) {
 
-        material = malha.material;
-
-        material.map = textura;
-        material.transparent = true;
-        material.depthWrite = false;
-        material.opacity = 0;
-        material.needsUpdate = true;
-
-        desenharImagem(primeira);
-
-        primeira.close();
-    }
-
-    /* =====================================
-       10. DESENHAR SEM FUNDO EXTRA
-    ===================================== */
-
-    function desenharImagem(imagem) {
-        contexto.clearRect(
-            0,
-            0,
-            canvas.width,
-            canvas.height
-        );
-
-        contexto.imageSmoothingEnabled = true;
-        contexto.imageSmoothingQuality = "high";
-
-        contexto.drawImage(
-            imagem,
-            0,
-            0,
-            canvas.width,
-            canvas.height
-        );
-
-        textura.needsUpdate = true;
-    }
-
-    /* =====================================
-       11. MÚSICA
-    ===================================== */
-
-    function pararMusica() {
-        audio.pause();
-
-        try {
-            audio.currentTime = 0;
-        } catch (e) {
-            console.warn(e);
-        }
-    }
-
-    async function tocarMusica() {
-        try {
-            audio.currentTime = 0;
-            await audio.play();
-
-            botaoSom.hidden = true;
-        } catch (e) {
-            botaoSom.hidden = false;
-
-            console.warn(
-                "O navegador bloqueou o áudio.",
-                e
+            throw new Error(
+                "O vídeo não tem dimensões válidas."
             );
         }
-    }
 
-    async function desbloquearAudio() {
-        try {
-            await audio.play();
+        const largura = CONFIG.larguraAR;
 
-            audio.pause();
-            audio.currentTime = 0;
-        } catch (e) {
-            botaoSom.hidden = false;
+        const altura =
+            largura *
+            video.videoHeight /
+            video.videoWidth;
+
+        plano.setAttribute("width", largura);
+        plano.setAttribute("height", altura);
+
+        textura = new THREE.VideoTexture(video);
+
+        textura.minFilter = THREE.LinearFilter;
+        textura.magFilter = THREE.LinearFilter;
+
+        textura.generateMipmaps = false;
+
+        if (THREE.SRGBColorSpace) {
+
+            textura.colorSpace = THREE.SRGBColorSpace;
         }
+
+        const material = new THREE.MeshBasicMaterial({
+
+            map: textura,
+
+            side: THREE.DoubleSide,
+
+            transparent: true,
+
+            depthWrite: false,
+
+            toneMapped: false
+        });
+
+        function aplicarMaterial() {
+
+            const mesh = plano.getObject3D("mesh");
+
+            if (mesh) {
+
+                mesh.material = material;
+            }
+        }
+
+        plano.addEventListener(
+            "object3dset",
+            aplicarMaterial
+        );
+
+        aplicarMaterial();
     }
 
     /* =====================================
-       12. RECONHECIMENTO ESTÁVEL
+       14. PARAR REPRODUÇÃO
     ===================================== */
 
-    function reconhecerTarget() {
-        clearTimeout(timerLost);
-        clearTimeout(timerFound);
+    function pararVideo() {
 
-        targetVisivel = true;
+        if (video) {
 
-        if (!carregado || reproduzido) {
-            return;
+            video.pause();
+
+            try {
+                video.currentTime = 0;
+            } catch (_) {}
         }
-
-        // Confirma o reconhecimento antes de iniciar
-        timerFound = setTimeout(() => {
-            timerFound = null;
-
-            if (
-                targetVisivel &&
-                carregado &&
-                !reproduzido
-            ) {
-                iniciarExperiencia();
-            }
-        }, CONFIG.confirmarTarget);
-    }
-
-    function perderTarget() {
-        targetVisivel = false;
-
-        clearTimeout(timerFound);
-        clearTimeout(timerLost);
-
-        // Ignora pequenas perdas de reconhecimento
-        timerLost = setTimeout(() => {
-            timerLost = null;
-
-            if (targetVisivel) {
-                return;
-            }
-
-            if (aFinalizar) {
-                // A música final continua.
-                return;
-            }
-
-            if (
-                aReproduzir ||
-                (reproduzido && timerIntro !== null)
-            ) {
-                pararExperiencia();
-
-                if (carregado) {
-                    mensagem.textContent =
-                        "Aponta novamente para a estrela ✦";
-                }
-            } else {
-                // Permite repetir após sair do target
-                reproduzido = false;
-            }
-        }, CONFIG.toleranciaPerda);
-    }
-
-    /* =====================================
-       13. REINICIAR
-    ===================================== */
-
-    function pararExperiencia() {
-        clearTimeout(timerFound);
-        clearTimeout(timerLost);
-        clearTimeout(timerIntro);
-        clearTimeout(timerFinal);
-
-        timerFound = null;
-        timerLost = null;
-        timerIntro = null;
-        timerFinal = null;
-
-        if (animacaoFrame !== null) {
-            cancelAnimationFrame(animacaoFrame);
-            animacaoFrame = null;
-        }
-
-        sessao++;
-
-        aReproduzir = false;
-        aFinalizar = false;
-        reproduzido = false;
-
-        ultimoIndice = -1;
-
-        contagem.hidden = true;
 
         if (plano) {
+
             plano.setAttribute(
                 "visible",
                 false
             );
         }
+    }
 
-        if (material) {
-            material.opacity = 0;
+    function pararMusica() {
+
+        if (musica) {
+
+            musica.pause();
+
+            try {
+                musica.currentTime = 0;
+            } catch (_) {}
         }
+    }
+
+    /* =====================================
+       15. CANCELAR EXPERIÊNCIA
+    ===================================== */
+
+    function cancelarSequencia() {
+
+        ciclo++;
+
+        limparTemporizadores();
+
+        pararVideo();
+        pararMusica();
+
+        estado = "parado";
+
+        if (contagem) {
+            contagem.hidden = true;
+        }
+    }
+
+    /* =====================================
+       16. ATIVAR SOM
+    ===================================== */
+
+    async function tocarMusica() {
 
         pararMusica();
-    }
-
-    /* =====================================
-       14. SUAVIZAR ENTRADA E SAÍDA
-    ===================================== */
-
-    function suavizar(t) {
-        const x = Math.max(
-            0,
-            Math.min(1, t)
-        );
-
-        return x * x * (3 - 2 * x);
-    }
-
-    function opacidade(decorrido) {
-        if (decorrido < CONFIG.fadeIn) {
-            return suavizar(
-                decorrido / CONFIG.fadeIn
-            );
-        }
-
-        if (
-            decorrido >
-            duracao - CONFIG.fadeOut
-        ) {
-            return suavizar(
-                (duracao - decorrido) /
-                CONFIG.fadeOut
-            );
-        }
-
-        return 1;
-    }
-
-    /* =====================================
-       15. CARREGAR FOTOGRAMA
-    ===================================== */
-
-    async function desenharFotograma(indice, id) {
-        aDesenhar = true;
-
-        let imagem = null;
 
         try {
-            imagem = await createImageBitmap(
-                imagens[indice]
+
+            await musica.play();
+
+            if (botaoSom) {
+                botaoSom.hidden = true;
+            }
+
+        } catch (e) {
+
+            console.warn(
+                "Reprodução de áudio bloqueada:",
+                e
             );
 
+            if (botaoSom) {
+                botaoSom.hidden = false;
+            }
+        }
+    }
+
+    /* =====================================
+       17. CONTAGEM DECRESCENTE
+    ===================================== */
+
+    function iniciarContagem(idCiclo) {
+
+        if (!contagem) return;
+
+        let numero = CONFIG.segundosAntes;
+
+        contagem.hidden = false;
+        contagem.textContent = numero;
+
+        function seguinte() {
+
             if (
-                id !== sessao ||
-                !aReproduzir
+                idCiclo !== ciclo ||
+                estado !== "introducao"
             ) {
                 return;
             }
 
-            desenharImagem(imagem);
-        } catch (e) {
-            console.error(
-                "Erro no fotograma:",
-                indice,
-                e
-            );
-        } finally {
-            if (imagem) {
-                imagem.close();
+            numero--;
+
+            if (numero > 0) {
+
+                contagem.textContent = numero;
+
+                agendar(seguinte, 1000);
+
+            } else {
+
+                contagem.hidden = true;
+            }
+        }
+
+        agendar(seguinte, 1000);
+    }
+
+    /* =====================================
+       18. INICIAR ANIMAÇÃO
+    ===================================== */
+
+    async function iniciarVideo(idCiclo) {
+
+        if (
+            idCiclo !== ciclo ||
+            estado !== "introducao"
+        ) {
+            return;
+        }
+
+        estado = "video";
+
+        if (contagem) {
+            contagem.hidden = true;
+        }
+
+        try {
+
+            video.pause();
+            video.currentTime = 0;
+
+            plano.setAttribute("visible", true);
+
+            await video.play();
+
+            if (idCiclo !== ciclo) {
+
+                video.pause();
+                return;
             }
 
-            aDesenhar = false;
-        }
-    }
+            escreverMensagem(
+                "A animação está a decorrer ✦"
+            );
 
-    /* =====================================
-       16. REPRODUÇÃO A 25 FPS
-    ===================================== */
+        } catch (e) {
 
-    function atualizar(id) {
-        if (
-            id !== sessao ||
-            !aReproduzir
-        ) {
-            return;
-        }
+            console.error(
+                "Erro na reprodução do vídeo:",
+                e
+            );
 
-        const decorrido =
-            performance.now() - inicioFotogramas;
+            cancelarSequencia();
 
-        if (decorrido >= duracao) {
-            terminarAnimacao();
-            return;
-        }
-
-        material.opacity = opacidade(
-            decorrido
-        );
-
-        // O fotograma é calculado pelo tempo real
-        const indice = Math.min(
-            CONFIG.fotogramas - 1,
-
-            Math.floor(
-                decorrido / intervalo
-            )
-        );
-
-        if (
-            indice !== ultimoIndice &&
-            !aDesenhar
-        ) {
-            ultimoIndice = indice;
-
-            desenharFotograma(
-                indice,
-                id
+            escreverMensagem(
+                "Não foi possível reproduzir o vídeo."
             );
         }
-
-        animacaoFrame = requestAnimationFrame(
-            () => atualizar(id)
-        );
     }
 
     /* =====================================
-       17. COMEÇAR ANIMAÇÃO
+       19. FIM DO VÍDEO
     ===================================== */
 
-    function comecarAnimacao() {
-        timerIntro = null;
+    function finalizarVideo() {
 
-        if (!targetVisivel) {
-            pararExperiencia();
-            return;
-        }
+        if (estado !== "video") return;
 
-        contagem.hidden = true;
+        const idCiclo = ciclo;
 
-        aReproduzir = true;
-        aFinalizar = false;
+        estado = "final";
 
-        ultimoIndice = -1;
+        plano.setAttribute("visible", false);
 
-        inicioFotogramas = performance.now();
-
-        material.opacity = 0;
-
-        plano.setAttribute(
-            "visible",
-            true
+        escreverMensagem(
+            "Animação concluída ✦"
         );
 
-        mensagem.textContent =
-            "A descobrir a animação ✦";
+        // A música continua durante
+        // três segundos após o fim do vídeo.
+        agendar(() => {
 
-        atualizar(++sessao);
-    }
-
-    /* =====================================
-       18. FINALIZAR ANIMAÇÃO
-    ===================================== */
-
-    function terminarAnimacao() {
-        aReproduzir = false;
-        aFinalizar = true;
-
-        sessao++;
-
-        if (animacaoFrame !== null) {
-            cancelAnimationFrame(animacaoFrame);
-            animacaoFrame = null;
-        }
-
-        material.opacity = 0;
-
-        plano.setAttribute(
-            "visible",
-            false
-        );
-
-        mensagem.textContent =
-            "Animação concluída ✦";
-
-        const decorridoTotal =
-            performance.now() - inicioMusica;
-
-        const tempoRestante = Math.max(
-            0,
-            CONFIG.antes +
-            duracao +
-            CONFIG.depois -
-            decorridoTotal
-        );
-
-        timerFinal = setTimeout(() => {
-            timerFinal = null;
+            if (idCiclo !== ciclo) return;
 
             pararMusica();
 
-            aFinalizar = false;
+            estado = "concluido";
 
-            mensagem.textContent =
-                "Experiência concluída ✦";
+            escreverMensagem(
+                "Experiência concluída ✦"
+            );
 
-            if (!targetVisivel) {
-                reproduzido = false;
-            }
-        }, tempoRestante);
+        }, CONFIG.segundosDepois * 1000);
     }
 
     /* =====================================
-       19. INICIAR MÚSICA E CONTAGEM
+       20. SEQUÊNCIA COMPLETA
     ===================================== */
 
-    function iniciarExperiencia() {
+    function iniciarSequencia() {
+
         if (
-            reproduzido ||
-            !carregado ||
-            !targetVisivel
+            !pronto ||
+            estado !== "parado" ||
+            reproduziuNesteMarcador
         ) {
             return;
         }
 
-        reproduzido = true;
+        reproduziuNesteMarcador = true;
 
-        inicioMusica = performance.now();
+        estado = "introducao";
 
+        const idCiclo = ++ciclo;
+
+        escreverMensagem(
+            "Estrela reconhecida! " +
+            "A animação começa em 3 segundos ✦"
+        );
+
+        // A música começa primeiro.
         tocarMusica();
 
-        contagem.hidden = false;
+        // Contagem de 3 segundos.
+        iniciarContagem(idCiclo);
 
-        mensagem.textContent =
-            "Estrela reconhecida! ✦";
+        // A animação começa depois.
+        agendar(() => {
 
-        function contar() {
-            if (
-                !reproduzido ||
-                !targetVisivel
-            ) {
-                return;
-            }
+            iniciarVideo(idCiclo);
 
-            const restante =
-                CONFIG.antes -
-                (performance.now() - inicioMusica);
-
-            if (restante <= 0) {
-                comecarAnimacao();
-                return;
-            }
-
-            contagem.textContent = String(
-                Math.ceil(
-                    restante / 1000
-                )
-            );
-
-            timerIntro = setTimeout(
-                contar,
-                80
-            );
-        }
-
-        contar();
+        }, CONFIG.segundosAntes * 1000);
     }
 
     /* =====================================
-       20. INICIAR CÂMARA
+       21. RECONHECIMENTO
     ===================================== */
 
-    async function iniciar() {
-        botaoIniciar.disabled = true;
+    function reconhecerMarcador() {
+
+        marcadorVisivel = true;
+
+        if (estado === "concluido") {
+            estado = "parado";
+        }
+
+        iniciarSequencia();
+    }
+
+    function perderMarcador() {
+
+        marcadorVisivel = false;
+
+        // Ao perder o reconhecimento,
+        // a animação e a música param.
+        if (
+            estado === "introducao" ||
+            estado === "video" ||
+            estado === "final"
+        ) {
+
+            cancelarSequencia();
+        }
+
+        reproduziuNesteMarcador = false;
+
+        escreverMensagem(
+            "Aponta a câmara para a estrela ✦"
+        );
+    }
+
+    /* =====================================
+       22. ERROS
+    ===================================== */
+
+    function apresentarErro(texto) {
+
+        console.error("AR Estrela:", texto);
+
+        cancelarSequencia();
+
+        if (textoErro) {
+            textoErro.textContent = texto;
+        }
+
+        mostrarEcra(erro);
+
+        iniciado = false;
+
+        if (botaoIniciar) {
+            botaoIniciar.disabled = false;
+        }
+    }
+
+    /* =====================================
+       23. INICIAR MINDAR
+    ===================================== */
+
+    async function iniciarExperiencia() {
+
+        if (iniciado) return;
+
+        iniciado = true;
+
+        if (botaoIniciar) {
+            botaoIniciar.disabled = true;
+        }
 
         mostrarEcra(carregamento);
 
-        progresso(
+        atualizarProgresso(
             0,
-            "A preparar a experiência..."
+            "A iniciar a experiência..."
         );
 
-        // Tenta autorizar o áudio através do clique
-        desbloquearAudio();
-
         try {
-            await prepararBibliotecas();
 
-            await carregarFotogramas();
+            await carregarBibliotecas();
 
-            progresso(
-                88,
-                "A preparar a animação..."
+            atualizarProgresso(
+                25,
+                "A carregar o vídeo..."
             );
 
-            // Mantém a cena montada durante
-            // a preparação da câmara
-            scanner.classList.add("preparar");
+            await carregarVideo();
+
+            atualizarProgresso(
+                55,
+                "A preparar a realidade aumentada..."
+            );
 
             criarCena();
 
-            await prepararTextura();
+            await esperarCena();
 
-            progresso(
-                94,
+            prepararTextura();
+
+            atualizarProgresso(
+                85,
                 "A iniciar a câmara..."
             );
 
@@ -1008,88 +906,92 @@ document.addEventListener("DOMContentLoaded", () => {
                 cena.systems["mindar-image-system"];
 
             if (!sistema) {
+
                 throw new Error(
-                    "Sistema MindAR indisponível."
+                    "O sistema MindAR não está disponível."
                 );
             }
 
             await sistema.start();
 
-            carregado = true;
+            pronto = true;
 
-            progresso(
+            atualizarProgresso(
                 100,
                 "Experiência pronta!"
             );
 
             mostrarEcra(scanner);
 
-            mensagem.textContent =
-                "Aponta a câmara para a estrela ✦";
+            escreverMensagem(
+                "Aponta a câmara para a estrela ✦"
+            );
 
-            if (targetVisivel && !reproduzido) {
-                reconhecerTarget();
+            if (marcadorVisivel) {
+
+                iniciarSequencia();
             }
 
         } catch (e) {
-            mostrarErro(
-                "Não foi possível carregar a experiência. " +
-                "Verifica os ficheiros PNG e as " +
-                "permissões da câmara.",
-                e
+
+            console.error(e);
+
+            apresentarErro(
+                "Não foi possível iniciar a experiência. " +
+                "Confirma o vídeo, o marcador " +
+                "e as permissões da câmara."
             );
         }
     }
 
     /* =====================================
-       21. BOTÕES
+       24. BOTÕES
     ===================================== */
 
-    botaoIniciar.addEventListener(
-        "click",
-        iniciar
-    );
+    if (botaoIniciar) {
 
-    botaoTentar.addEventListener(
-        "click",
-        () => {
-            window.location.reload();
-        }
-    );
+        botaoIniciar.addEventListener(
+            "click",
+            iniciarExperiencia
+        );
+    }
 
-    botaoSom.addEventListener(
-        "click",
-        async () => {
-            try {
-                if (reproduzido) {
-                    const segundos =
-                        (performance.now() -
-                        inicioMusica) / 1000;
+    if (botaoTentar) {
 
-                    audio.currentTime = Math.min(
-                        segundos,
-                        audio.duration || segundos
+        botaoTentar.addEventListener(
+            "click",
+            () => location.reload()
+        );
+    }
+
+    if (botaoSom) {
+
+        botaoSom.addEventListener(
+            "click",
+            async () => {
+
+                try {
+
+                    await musica.play();
+
+                    botaoSom.hidden = true;
+
+                } catch (e) {
+
+                    console.warn(
+                        "O som continua bloqueado:",
+                        e
                     );
-                } else {
-                    audio.currentTime = 0;
                 }
-
-                await audio.play();
-
-                if (!reproduzido) {
-                    audio.pause();
-                    audio.currentTime = 0;
-                }
-
-                botaoSom.hidden = true;
-
-            } catch (e) {
-                console.warn(
-                    "Não foi possível ativar o som.",
-                    e
-                );
             }
-        }
-    );
+        );
+    }
+
+    /* =====================================
+       25. PREPARAÇÃO INICIAL
+    ===================================== */
+
+    criarVideo();
+    criarMusica();
 
 });
