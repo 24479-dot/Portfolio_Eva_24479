@@ -1,19 +1,15 @@
 
 /* =====================================
-   TIPOGRAFIA
+   TIPOGRAFIA E CORES
 ===================================== */
 
 @font-face {
     font-family: "Shrikhand";
     src: url("../Portefolio/fontes/Shrikhand-Regular.ttf")
          format("truetype");
-    font-display: swap;
     font-weight: 400;
+    font-display: swap;
 }
-
-/* =====================================
-   CORES
-===================================== */
 
 :root {
     --azul-profundo: #102C49;
@@ -21,7 +17,6 @@
     --azul-medio: #4775A0;
     --azul-claro: #AED5F0;
     --azul-gelo: #E8F4FC;
-    --branco: #FFFFFF;
 
     --gradiente: linear-gradient(
         90deg,
@@ -56,16 +51,14 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 120px;
+    scroll-padding-top: 125px;
 }
 
 body {
     min-height: 100vh;
     overflow-x: hidden;
-
     color: var(--azul-escuro);
     background: var(--gradiente-fundo);
-
     font-family: Arial, sans-serif;
     line-height: 1.65;
 }
@@ -80,29 +73,28 @@ a {
     -webkit-tap-highlight-color: transparent;
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
     outline: 3px solid #4775A0;
     outline-offset: 4px;
 }
 
 section {
-    scroll-margin-top: 120px;
+    scroll-margin-top: 125px;
 }
 
 /* =====================================
-   CABEÇALHO
+   MENU FIXO
 ===================================== */
 
 .cabecalho {
     position: sticky;
     top: 0;
     z-index: 100;
-
     width: 100%;
     padding: 15px 25px;
 
     background: rgba(247,251,255,0.92);
-
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
 
@@ -152,13 +144,13 @@ section {
     text-decoration: none;
 
     transition:
-        filter 0.2s ease,
-        transform 0.2s ease;
+        transform 0.2s ease,
+        filter 0.2s ease;
 }
 
 .menu a:hover {
-    filter: brightness(1.15);
     transform: translateY(-2px);
+    filter: brightness(1.15);
 }
 
 /* =====================================
@@ -178,7 +170,6 @@ section {
     justify-content: center;
 
     overflow: hidden;
-
     color: white;
 
     background:
@@ -198,7 +189,6 @@ section {
 
 .hero::before {
     content: "";
-
     position: absolute;
     inset: 0;
 
@@ -211,7 +201,6 @@ section {
 
     background-size: 105px 125px;
     opacity: 0.48;
-
     pointer-events: none;
 }
 
@@ -221,13 +210,11 @@ section {
 
     width: 100%;
     max-width: 850px;
-
     text-align: center;
 }
 
 .sobretitulo {
     margin-bottom: 15px;
-
     color: #E4F4FC;
 
     font-size: 13px;
@@ -237,20 +224,17 @@ section {
 
 .identificacao {
     margin-bottom: 22px;
-
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
-
     opacity: 0.85;
 }
 
 .hero h1 {
     font-family: "Shrikhand", Georgia, serif;
     font-weight: 400;
-
-    font-size: clamp(45px,7vw,87px);
-    line-height: 1.25;
+    font-size: clamp(55px,8vw,95px);
+    line-height: 1.18;
 
     text-shadow:
         0 4px 20px rgba(16,44,73,0.16);
@@ -261,7 +245,7 @@ section {
 }
 
 .hero-descricao {
-    max-width: 680px;
+    max-width: 670px;
     margin: 25px auto 0;
 
     font-size: clamp(17px,2vw,23px);
@@ -314,13 +298,11 @@ section {
 .estrelas-decorativas {
     position: absolute;
     inset: 0;
-
     pointer-events: none;
 }
 
 .estrelas-decorativas span {
     position: absolute;
-
     color: #E8F7FF;
     font-size: 28px;
 }
@@ -359,7 +341,6 @@ section {
     gap: 10px;
 
     border-radius: 999px;
-
     font-size: 16px;
     font-weight: 800;
 
@@ -368,40 +349,37 @@ section {
 
     transition:
         transform 0.2s ease,
-        background 0.2s ease;
+        filter 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .botao:hover {
     transform: translateY(-3px);
+    filter: brightness(1.06);
 }
 
 .botao-claro {
     background: rgba(255,255,255,0.92);
     color: #203A58;
-
     border: 2px solid white;
 }
 
 .botao-contorno {
     background: rgba(255,255,255,0.08);
     color: white;
-
-    border:
-        2px solid rgba(255,255,255,0.85);
+    border: 2px solid rgba(255,255,255,0.85);
 }
 
 .botao-azul {
     background: var(--gradiente);
     color: white;
 
-    border:
-        2px solid rgba(255,255,255,0.65);
-
+    border: 2px solid rgba(255,255,255,0.65);
     box-shadow: var(--sombra);
 }
 
 /* =====================================
-   SECÇÕES
+   SECÇÕES E TÍTULOS
 ===================================== */
 
 .secao {
@@ -431,7 +409,6 @@ section {
     margin-bottom: 13px;
 
     color: #446D96;
-
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -441,16 +418,14 @@ section {
     font-family: "Shrikhand", Georgia, serif;
     font-size: clamp(34px,4.4vw,55px);
     font-weight: 400;
-    line-height: 1.2;
+    line-height: 1.25;
 
     margin-bottom: 20px;
 }
 
 .secao-topo h2::after {
     content: "";
-
     display: block;
-
     width: 95px;
     height: 4px;
 
@@ -462,13 +437,12 @@ section {
 
 .secao-topo p {
     max-width: 780px;
-
     font-size: clamp(16px,1.5vw,19px);
     line-height: 1.7;
 }
 
 /* =====================================
-   COLUNAS
+   CONCEITO E MARCADOR
 ===================================== */
 
 .grelha-duas {
@@ -493,16 +467,13 @@ section {
         1px solid rgba(255,255,255,0.65);
 
     border-radius: 28px;
-
     background: rgba(255,255,255,0.32);
-
     box-shadow: var(--sombra);
 }
 
 .imagem-destaque img {
     width: 100%;
     max-height: 480px;
-
     object-fit: contain;
 }
 
@@ -510,7 +481,6 @@ section {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-
     gap: 20px;
 }
 
@@ -520,81 +490,20 @@ section {
 }
 
 /* =====================================
-   VÍDEO DE DEMONSTRAÇÃO
-===================================== */
-
-.video-reserva {
-    width: 100%;
-    min-height: 320px;
-
-    aspect-ratio: 16 / 9;
-    padding: 35px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    gap: 15px;
-
-    border:
-        2px dashed rgba(71,117,160,0.55);
-
-    border-radius: 25px;
-
-    background: linear-gradient(
-        135deg,
-        rgba(32,58,88,0.95),
-        rgba(71,117,160,0.89)
-    );
-
-    color: white;
-    text-align: center;
-}
-
-.video-icone {
-    width: 78px;
-    height: 78px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: 2px solid white;
-    border-radius: 50%;
-
-    font-size: 28px;
-}
-
-.video-reserva strong {
-    font-family: "Shrikhand", Georgia, serif;
-    font-weight: 400;
-
-    font-size: clamp(25px,3vw,35px);
-}
-
-.video-reserva p {
-    max-width: 450px;
-
-    font-size: 15px;
-    opacity: 0.9;
-}
-
-/* =====================================
-   VÍDEO ORIGINAL COM MÚSICA
+   VÍDEOS
 ===================================== */
 
 .video-cartao {
     width: 100%;
     max-width: 1100px;
-
     margin: 0 auto;
     padding: 12px;
 
     overflow: hidden;
-
     border-radius: 25px;
-    border: 2px solid rgba(255,255,255,0.75);
+
+    border:
+        2px solid rgba(255,255,255,0.75);
 
     background: rgba(255,255,255,0.45);
 
@@ -603,27 +512,45 @@ section {
 }
 
 .video-projeto {
-    display: block;
-
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
 
     background: #102C49;
     border-radius: 15px;
-
     object-fit: contain;
+}
+
+.video-demonstracao {
+    max-width: 1000px;
+}
+
+.video-demonstracao video {
+    width: 100%;
+    height: auto;
+    max-height: 540px;
+
+    border-radius: 15px;
+    background: #102C49;
+    object-fit: contain;
+}
+
+.legenda-simples {
+    max-width: 1000px;
+    margin: 15px auto 0;
+
+    color: #486982;
+    font-size: 14px;
+    text-align: center;
 }
 
 .legenda-video {
     max-width: 1100px;
-
     margin: 18px auto 0;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: 20px;
 }
 
@@ -633,17 +560,14 @@ section {
 
 .legenda-video p {
     margin-top: 4px;
-
     font-size: 14px;
     color: #486982;
 }
 
 .legenda-video > span {
     color: #486982;
-
     font-size: 13px;
     font-weight: 700;
-
     white-space: nowrap;
 }
 
@@ -666,22 +590,31 @@ section {
 
     display: flex;
     align-items: flex-start;
-
     gap: 20px;
     padding: 28px;
 
-    background: rgba(255,255,255,0.58);
+    background: rgba(255,255,255,0.68);
 
     border:
-        1px solid rgba(255,255,255,0.75);
+        1px solid rgba(255,255,255,0.85);
 
     border-radius: 22px;
 
     box-shadow:
         0 5px 20px rgba(32,58,88,0.08);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.passos li:hover {
+    transform: translateY(-3px);
 }
 
 .passo-numero {
+    flex-shrink: 0;
+
     min-width: 53px;
     height: 53px;
 
@@ -690,7 +623,6 @@ section {
     justify-content: center;
 
     border-radius: 50%;
-
     color: white;
     background: var(--gradiente);
 
@@ -713,7 +645,6 @@ section {
 
     border-left: 5px solid #4775A0;
     border-radius: 0 18px 18px 0;
-
     background: rgba(255,255,255,0.48);
 }
 
@@ -721,10 +652,6 @@ section {
     margin-top: 7px;
     line-height: 1.65;
 }
-
-/* =====================================
-   OBSERVAÇÕES
-===================================== */
 
 .observacao {
     font-size: 14px !important;
@@ -745,27 +672,18 @@ section {
     gap: 24px;
 }
 
-/* TERCEIRA ETAPA OCUPA A LINHA TODA */
-
-.etapa:last-child {
-    grid-column: 1 / -1;
-}
-
 .etapa {
     min-width: 0;
-
     padding: 16px;
 
     border-radius: 25px;
+
     border:
         1px solid rgba(255,255,255,0.68);
 
     background: rgba(255,255,255,0.46);
-
     box-shadow: var(--sombra);
 }
-
-/* IMAGENS DO PROCESSO */
 
 .imagem-processo {
     width: 100%;
@@ -776,47 +694,17 @@ section {
     justify-content: center;
 
     overflow: hidden;
-
     border-radius: 16px;
 
     background: rgba(255,255,255,0.58);
 }
 
 .imagem-processo img {
-    display: block;
-
     width: 100%;
     height: auto;
-
     max-height: 370px;
-
     object-fit: contain;
 }
-
-/* ESPAÇO RESERVADO */
-
-.espaco-imagem {
-    min-height: 230px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 20px;
-
-    border-radius: 16px;
-
-    border:
-        1px dashed rgba(71,117,160,0.55);
-
-    background: #D9EAF8;
-    color: #45698B;
-
-    font-size: 14px;
-    text-align: center;
-}
-
-/* TEXTO DAS ETAPAS */
 
 .etapa-conteudo {
     padding: 22px 10px 12px;
@@ -833,19 +721,157 @@ section {
 }
 
 /* =====================================
+   ETAPA 03 — RESULTADO REAL DA AR
+===================================== */
+
+.etapa-ar {
+    width: 100%;
+    margin-top: 24px;
+
+    padding: 26px;
+    border-radius: 28px;
+
+    background: rgba(255,255,255,0.50);
+}
+
+.etapa-ar-intro {
+    padding: 0 2px 25px;
+    max-width: 900px;
+}
+
+.etapa-ar-intro h3 {
+    font-family: "Shrikhand", Georgia, serif;
+    font-size: clamp(25px,3vw,34px);
+    font-weight: 400;
+
+    margin-bottom: 12px;
+}
+
+.etapa-ar-intro p {
+    max-width: 820px;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+/* DOIS REGISTOS LADO A LADO */
+
+.ar-showcase-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,minmax(0,1fr));
+
+    gap: 24px;
+}
+
+.ar-showcase-card {
+    min-width: 0;
+
+    padding: 14px;
+
+    border-radius: 23px;
+
+    background: rgba(255,255,255,0.54);
+
+    border:
+        1px solid rgba(255,255,255,0.75);
+
+    box-shadow:
+        0 10px 26px rgba(32,58,88,0.10);
+}
+
+/* MOLDURAS HORIZONTAIS 16:9 */
+
+.ar-showcase-media {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+    border-radius: 16px;
+
+    background: #193D60;
+
+    border:
+        1px solid rgba(71,117,160,0.25);
+}
+
+.ar-showcase-media img,
+.ar-showcase-media video {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center center;
+}
+
+/*
+   A captura vertical é recortada
+   para destacar a animação central.
+*/
+
+.ar-showcase-media img {
+    object-position: center 52%;
+}
+
+/*
+   O vídeo também ocupa o formato
+   horizontal, sem distorcer a imagem.
+*/
+
+.ar-showcase-media video {
+    background: #193D60;
+    object-position: center 50%;
+}
+
+/* TEXTOS DOS REGISTOS */
+
+.ar-showcase-content {
+    padding: 19px 9px 10px;
+}
+
+.ar-showcase-content .numero {
+    margin-bottom: 8px;
+}
+
+.ar-showcase-content h4 {
+    margin-bottom: 10px;
+
+    font-size: 19px;
+    font-weight: 800;
+    color: #203A58;
+}
+
+.ar-showcase-content p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #35506F;
+}
+
+.nota-enquadramento {
+    margin-top: 19px;
+
+    color: #486982;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* =====================================
    FICHA TÉCNICA
 ===================================== */
 
 .ficha-tecnica {
     overflow: hidden;
-
     border-radius: 23px;
 
     border:
-        1px solid rgba(255,255,255,0.7);
+        1px solid rgba(255,255,255,0.70);
 
-    background: rgba(255,255,255,0.6);
-
+    background: rgba(255,255,255,0.60);
     box-shadow: var(--sombra);
 }
 
@@ -881,12 +907,8 @@ section {
     overflow-wrap: anywhere;
 }
 
-.nota-tecnica {
-    margin-top: 18px;
-}
-
 /* =====================================
-   REFLEXÃO
+   REFLEXÃO CONCEPTUAL
 ===================================== */
 
 .citacao {
@@ -898,7 +920,7 @@ section {
     border-left: 5px solid #4775A0;
     border-radius: 0 20px 20px 0;
 
-    background: rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.60);
 
     font-family: "Shrikhand", Georgia, serif;
     font-size: clamp(23px,3vw,36px);
@@ -922,13 +944,11 @@ section {
 
 .creditos {
     max-width: 1000px;
-
     padding: 15px 35px;
 
     border-radius: 22px;
 
     background: rgba(255,255,255,0.48);
-
     box-shadow: var(--sombra);
 }
 
@@ -956,7 +976,34 @@ section {
 }
 
 .credito-linha .observacao {
-    margin-top: 9px;
+    margin-top: 12px;
+}
+
+.link-referencia {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 12px;
+    padding: 12px 21px;
+
+    color: #FFFFFF;
+    background: var(--gradiente);
+
+    border-radius: 999px;
+
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.link-referencia:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra);
 }
 
 /* =====================================
@@ -968,7 +1015,6 @@ section {
 
     color: white;
     background: #203A58;
-
     text-align: center;
 }
 
@@ -989,7 +1035,6 @@ section {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-
     gap: 13px;
 }
 
@@ -997,10 +1042,10 @@ section {
     padding: 12px 23px;
 
     border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.75);
+    border:
+        1px solid rgba(255,255,255,0.75);
 
     color: white;
-
     text-decoration: none;
     font-weight: 700;
 }
@@ -1026,6 +1071,19 @@ section {
     .grelha-etapas {
         gap: 15px;
     }
+
+    .ar-showcase-grid {
+        gap: 15px;
+    }
+
+    .etapa-ar {
+        padding: 20px;
+    }
+
+    .passos li {
+        padding: 22px;
+        gap: 14px;
+    }
 }
 
 /* =====================================
@@ -1035,11 +1093,11 @@ section {
 @media (max-width: 700px) {
 
     html {
-        scroll-padding-top: 150px;
+        scroll-padding-top: 155px;
     }
 
     section {
-        scroll-margin-top: 150px;
+        scroll-margin-top: 155px;
     }
 
     .cabecalho {
@@ -1065,11 +1123,13 @@ section {
 
     .hero {
         min-height: 70vh;
+        min-height: 70dvh;
+
         padding: 65px 20px 80px;
     }
 
     .hero h1 {
-        font-size: clamp(38px,9vw,54px);
+        font-size: clamp(45px,11vw,65px);
     }
 
     .hero-descricao {
@@ -1099,12 +1159,9 @@ section {
 
     .grelha-duas,
     .grelha-etapas,
-    .passos {
+    .passos,
+    .ar-showcase-grid {
         grid-template-columns: 1fr;
-    }
-
-    .etapa:last-child {
-        grid-column: auto;
     }
 
     .secao-topo {
@@ -1121,11 +1178,6 @@ section {
 
     .texto-conceito {
         align-items: flex-start;
-    }
-
-    .video-reserva {
-        min-height: 240px;
-        padding: 25px;
     }
 
     .video-cartao {
@@ -1147,11 +1199,13 @@ section {
         padding: 21px;
     }
 
-    .ficha-tecnica dl > div {
-        grid-template-columns: 1fr;
-        gap: 5px;
+    .passo-numero {
+        min-width: 48px;
+        height: 48px;
+    }
 
-        padding: 15px 18px;
+    .nota {
+        padding: 20px;
     }
 
     .etapa {
@@ -1166,8 +1220,41 @@ section {
         max-height: 300px;
     }
 
-    .espaco-imagem {
-        min-height: 200px;
+    /* ETAPA 03 NO TELEMÓVEL */
+
+    .etapa-ar {
+        padding: 17px;
+        margin-top: 18px;
+    }
+
+    .etapa-ar-intro {
+        padding-bottom: 19px;
+    }
+
+    .ar-showcase-grid {
+        gap: 18px;
+    }
+
+    .ar-showcase-card {
+        padding: 10px;
+    }
+
+    .ar-showcase-media {
+        aspect-ratio: 16 / 9;
+    }
+
+    .ar-showcase-content {
+        padding: 15px 7px 8px;
+    }
+
+    .ficha-tecnica dl > div {
+        grid-template-columns: 1fr;
+        gap: 5px;
+        padding: 15px 18px;
+    }
+
+    .citacao {
+        padding: 23px;
     }
 
     .creditos {
@@ -1182,7 +1269,7 @@ section {
 @media (max-width: 380px) {
 
     .hero h1 {
-        font-size: 35px;
+        font-size: 42px;
     }
 
     .sobretitulo {
@@ -1202,8 +1289,21 @@ section {
         height: 44px;
     }
 
+    .ar-showcase-content h4 {
+        font-size: 17px;
+    }
+
     .citacao {
         padding: 20px;
+    }
+
+    .creditos {
+        padding: 10px 17px;
+    }
+
+    .link-referencia {
+        width: 100%;
+        text-align: center;
     }
 }
 
