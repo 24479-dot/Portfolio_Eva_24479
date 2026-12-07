@@ -2,30 +2,27 @@
 document.addEventListener("DOMContentLoaded", () => {
     "use strict";
 
-    /* =====================================
-       1. CONFIGURAÇÕES
-    ===================================== */
-
+    /* CONFIGURAÇÕES DA EXPERIÊNCIA */
     const CONFIG = {
-
         video: "./animacao-espaco/espaco animado.mp4",
         musica: "./animacao-espaco/musica/musica.mp3",
         marcador: "./target.mind",
 
-        // NOVA SINCRONIZAÇÃO
         segundosAntes: 2,
         segundosDepois: 3,
 
-        // MANTER TAMANHO E MOLDURA
-        larguraAR: 1.5,
+        // Reduzido de 1.5 para 0.85
+        larguraAR: 0.85,
+
+        // 70% da velocidade original
+        velocidadeVideo: 0.70,
+
         corMoldura: "#153E54",
         espessuraMoldura: 0.025,
 
-        // MANTER ENTRADA GRADUAL
         duracaoEntrada: 3000,
         volume: 0.85,
 
-        // ESTABILIZAÇÃO
         filterMinCF: 0.005,
         filterBeta: 0.05,
         warmupTolerance: 8,
@@ -33,10 +30,6 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const $ = id => document.getElementById(id);
-
-    /* =====================================
-       2. ELEMENTOS HTML
-    ===================================== */
 
     const inicio = $("ecra-inicio");
     const carregamento = $("ecra-carregamento");
@@ -54,12 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const circulo = $("circulo-progresso");
     const barraValor = $("barra-valor");
     const barraProgresso = $("barra-progresso");
-    const textoCarregamento =
-        $("texto-carregamento");
-
-    /* =====================================
-       3. ESTADO
-    ===================================== */
+    const textoCarregamento = $("texto-carregamento");
 
     let cena = null;
     let alvo = null;
@@ -81,15 +69,11 @@ document.addEventListener("DOMContentLoaded", () => {
     let botaoSom = null;
     let inicioAudio = 0;
 
-    /* =====================================
-       4. FICHEIROS MULTIMÉDIA
-    ===================================== */
-
+    /* VÍDEO */
     const video = document.createElement("video");
 
     video.id = "video-espaco-ar";
     video.src = CONFIG.video;
-
     video.preload = "auto";
     video.muted = true;
     video.defaultMuted = true;
@@ -101,6 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     video.loop = false;
     video.controls = false;
+    video.playbackRate = CONFIG.velocidadeVideo;
 
     video.style.cssText = `
         position: fixed;
@@ -114,27 +99,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.body.appendChild(video);
 
+    /* MÚSICA */
     const musica = document.createElement("audio");
 
     musica.id = "musica-espaco-ar";
     musica.src = CONFIG.musica;
-
     musica.preload = "auto";
     musica.volume = CONFIG.volume;
     musica.loop = true;
 
     document.body.appendChild(musica);
 
-    /* =====================================
-       5. ECRÃS
-    ===================================== */
-
+    /* ECRÃS */
     function mostrarEcra(elementoAtivo) {
-
         [inicio, carregamento, erro]
             .filter(Boolean)
             .forEach(elemento => {
-
                 elemento.classList.toggle(
                     "ativo",
                     elemento === elementoAtivo
@@ -150,18 +130,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function escreverMensagem(texto) {
-
         if (mensagem) {
             mensagem.textContent = texto;
         }
     }
 
-    /* =====================================
-       6. CARREGAMENTO
-    ===================================== */
-
+    /* PROGRESSO */
     function atualizarProgresso(valor, texto) {
-
         const numero = Math.max(
             0,
             Math.min(100, Math.round(valor))
@@ -194,39 +169,25 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* =====================================
-       7. TEMPORIZADORES
-    ===================================== */
-
+    /* TEMPORIZADORES */
     function agendar(funcao, tempo) {
-
         const id = setTimeout(funcao, tempo);
-
         temporizadores.push(id);
-
         return id;
     }
 
     function limparTemporizadores() {
-
         temporizadores.forEach(clearTimeout);
         temporizadores = [];
     }
 
-    /* =====================================
-       8. BIBLIOTECAS
-    ===================================== */
-
+    /* BIBLIOTECAS */
     function carregarScript(url) {
-
         return new Promise((resolve, reject) => {
-
             const script = document.createElement("script");
 
             script.src = url;
-
             script.onload = resolve;
-
             script.onerror = () => reject(
                 new Error("Falha ao carregar: " + url)
             );
@@ -236,14 +197,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     async function carregarBibliotecas() {
-
         atualizarProgresso(
             5,
             "A preparar a realidade aumentada..."
         );
 
         if (!window.AFRAME) {
-
             await carregarScript(
                 "https://aframe.io/releases/1.5.0/aframe.min.js"
             );
@@ -255,7 +214,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         if (!AFRAME.components["mindar-image"]) {
-
             await carregarScript(
                 "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"
             );
@@ -268,16 +226,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* =====================================
-       9. VERIFICAR FICHEIROS
-    ===================================== */
-
+    /* VERIFICAÇÃO DOS FICHEIROS */
     async function verificarFicheiro(caminho, nome) {
-
         const resposta = await fetch(caminho);
 
         if (!resposta.ok) {
-
             throw new Error(
                 nome + " não encontrado (" +
                 resposta.status + "): " + caminho
@@ -288,7 +241,6 @@ document.addEventListener("DOMContentLoaded", () => {
             resposta.headers.get("content-type") || "";
 
         if (tipo.includes("text/html")) {
-
             throw new Error(
                 nome + " devolveu HTML em vez " +
                 "do ficheiro esperado: " + caminho
@@ -296,28 +248,20 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* =====================================
-       10. CARREGAR VÍDEO
-    ===================================== */
-
+    /* CARREGAR VÍDEO */
     function carregarVideo() {
-
         return new Promise((resolve, reject) => {
-
             let terminado = false;
 
             const limite = setTimeout(() => {
-
                 falhar(
                     new Error(
                         "O vídeo demorou demasiado a carregar."
                     )
                 );
-
             }, 30000);
 
             function limpar() {
-
                 clearTimeout(limite);
 
                 video.removeEventListener(
@@ -332,7 +276,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             function concluir() {
-
                 if (terminado) return;
 
                 if (!video.videoWidth || !video.videoHeight) {
@@ -355,7 +298,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             function falhar(e) {
-
                 if (terminado) return;
 
                 terminado = true;
@@ -364,7 +306,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             function erroVideo() {
-
                 falhar(
                     new Error(
                         "Erro de descodificação do MP4: " +
@@ -391,12 +332,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    /* =====================================
-       11. CENA MINDAR ESTABILIZADA
-    ===================================== */
-
+    /* CENA MINDAR */
     function criarCena() {
-
         if (!areaAR) {
             throw new Error(
                 "Não existe o elemento area-ar."
@@ -404,11 +341,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         areaAR.innerHTML = `
-
             <a-scene
                 id="cena-espaco"
                 embedded
-
                 mindar-image="
                     imageTargetSrc: ${CONFIG.marcador};
                     autoStart: false;
@@ -420,13 +355,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     warmupTolerance: ${CONFIG.warmupTolerance};
                     missTolerance: ${CONFIG.missTolerance};
                     maxTrack: 1"
-
                 renderer="
                     colorManagement: true;
                     antialias: true"
-
                 vr-mode-ui="enabled: false"
-
                 device-orientation-permission-ui="
                     enabled: false">
 
@@ -444,7 +376,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         position="0 0 0.05"
                         scale="0.05 0.05 0.05"
                         visible="false"
-
                         animation__entrada="
                             property: scale;
                             from: 0.05 0.05 0.05;
@@ -453,9 +384,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             easing: easeInOutQuad;
                             startEvents: aparecer">
                     </a-entity>
-
                 </a-entity>
-
             </a-scene>
         `;
 
@@ -474,7 +403,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         cena.addEventListener("arError", () => {
-
             apresentarErro(
                 new Error(
                     "O MindAR não conseguiu iniciar a câmara."
@@ -484,9 +412,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function esperarCena() {
-
         return new Promise(resolve => {
-
             if (cena.hasLoaded) {
                 resolve();
                 return;
@@ -500,12 +426,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    /* =====================================
-       12. VÍDEO E MOLDURA
-    ===================================== */
-
+    /* TEXTURA, TAMANHO E MOLDURA */
     function prepararTextura() {
-
         const THREE = AFRAME.THREE;
 
         if (!video.videoWidth || !video.videoHeight) {
@@ -514,8 +436,9 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         }
 
+        // A altura acompanha a largura.
+        // Assim não distorcemos a animação.
         const largura = CONFIG.larguraAR;
-
         const altura =
             largura * video.videoHeight / video.videoWidth;
 
@@ -548,11 +471,9 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         planoVideo.position.z = 0.006;
-
         composicao.object3D.add(planoVideo);
 
-        /* MANTER MOLDURA AZUL */
-
+        /* MOLDURA AZUL */
         const espessura = CONFIG.espessuraMoldura;
 
         const materialMoldura =
@@ -568,7 +489,6 @@ document.addEventListener("DOMContentLoaded", () => {
             larguraBarra,
             alturaBarra
         ) {
-
             const barra = new THREE.Mesh(
                 new THREE.PlaneGeometry(
                     larguraBarra,
@@ -578,7 +498,6 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             barra.position.set(x, y, 0);
-
             composicao.object3D.add(barra);
         }
 
@@ -615,12 +534,8 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-    /* =====================================
-       13. PARAR REPRODUÇÃO
-    ===================================== */
-
+    /* PARAR REPRODUÇÃO */
     function pararVideo() {
-
         video.pause();
 
         if (composicao) {
@@ -632,7 +547,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function pararMusica() {
-
         musica.pause();
 
         try {
@@ -641,24 +555,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function cancelarSequencia() {
-
         ciclo++;
         limparTemporizadores();
-
         pararVideo();
         pararMusica();
-
         estado = "parado";
     }
 
-    /* =====================================
-       14. BOTÃO ATIVAR SOM
-    ===================================== */
-
+    /* BOTÃO PARA ATIVAR SOM */
     function mostrarBotaoSom() {
-
         if (!botaoSom) {
-
             botaoSom = document.createElement("button");
 
             botaoSom.type = "button";
@@ -678,24 +584,19 @@ document.addEventListener("DOMContentLoaded", () => {
             botaoSom.addEventListener(
                 "click",
                 async () => {
-
                     try {
-
                         const decorrido =
                             (performance.now() - inicioAudio) / 1000;
 
                         if (Number.isFinite(musica.duration)) {
-
                             musica.currentTime =
                                 decorrido % musica.duration;
                         }
 
                         await musica.play();
-
                         botaoSom.hidden = true;
 
                     } catch (e) {
-
                         console.warn(
                             "Som bloqueado:",
                             e
@@ -709,13 +610,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     async function tocarMusica(idCiclo) {
-
         pararMusica();
-
         inicioAudio = performance.now();
 
         try {
-
             await musica.play();
 
             if (idCiclo !== ciclo) {
@@ -728,7 +626,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         } catch (e) {
-
             console.warn(
                 "A música foi bloqueada:",
                 e
@@ -738,12 +635,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* =====================================
-       15. INICIAR ANIMAÇÃO
-    ===================================== */
-
+    /* INICIAR ANIMAÇÃO */
     async function iniciarVideo(idCiclo) {
-
         if (
             idCiclo !== ciclo ||
             estado !== "introducao"
@@ -754,9 +647,11 @@ document.addEventListener("DOMContentLoaded", () => {
         estado = "video";
 
         try {
-
             video.pause();
             video.currentTime = 0;
+
+            // Reaplicar a velocidade em cada reprodução.
+            video.playbackRate = CONFIG.velocidadeVideo;
 
             composicao.setAttribute(
                 "scale",
@@ -788,7 +683,6 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
         } catch (e) {
-
             console.error(
                 "Falha na reprodução do vídeo:",
                 e
@@ -802,12 +696,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* =====================================
-       16. FIM DA ANIMAÇÃO
-    ===================================== */
-
+    /* FIM DA ANIMAÇÃO */
     function finalizarVideo() {
-
         if (estado !== "video") return;
 
         const idCiclo = ciclo;
@@ -826,7 +716,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         agendar(() => {
-
             if (idCiclo !== ciclo) return;
 
             pararMusica();
@@ -849,12 +738,8 @@ document.addEventListener("DOMContentLoaded", () => {
         finalizarVideo
     );
 
-    /* =====================================
-       17. RECONHECIMENTO MINDAR
-    ===================================== */
-
+    /* RECONHECIMENTO MINDAR */
     function reconhecerMarcador() {
-
         marcadorVisivel = true;
 
         if (
@@ -867,19 +752,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function perderMarcador() {
-
         marcadorVisivel = false;
 
-        // Pequenas perdas de reconhecimento
-        // não interrompem a música ou o vídeo.
-
+        // Preservar a tolerância a perdas breves.
         if (estado === "concluido") {
-
             estado = "parado";
             repetirDepoisDeSair = false;
 
         } else if (estado === "parado") {
-
             repetirDepoisDeSair = false;
         }
 
@@ -890,12 +770,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* =====================================
-       18. SEQUÊNCIA: 2 + VÍDEO + 3
-    ===================================== */
-
+    /* SEQUÊNCIA: MÚSICA + VÍDEO + MÚSICA */
     function iniciarSequencia() {
-
         if (
             !pronto ||
             !marcadorVisivel ||
@@ -906,7 +782,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         repetirDepoisDeSair = true;
-
         estado = "introducao";
 
         const idCiclo = ++ciclo;
@@ -916,24 +791,15 @@ document.addEventListener("DOMContentLoaded", () => {
             "A animação começa em 2 segundos ✦"
         );
 
-        // A música começa primeiro.
         tocarMusica(idCiclo);
 
-        // NOVO: a animação começa
-        // dois segundos depois.
         agendar(() => {
-
             iniciarVideo(idCiclo);
-
         }, CONFIG.segundosAntes * 1000);
     }
 
-    /* =====================================
-       19. ERROS
-    ===================================== */
-
+    /* ERROS */
     function apresentarErro(e) {
-
         console.error(
             "Erro AR Espaço:",
             e
@@ -948,7 +814,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         mostrarEcra(erro);
-
         iniciado = false;
 
         if (botaoIniciar) {
@@ -956,12 +821,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* =====================================
-       20. INICIAR MINDAR
-    ===================================== */
-
+    /* INICIAR MINDAR */
     async function iniciarExperiencia() {
-
         if (iniciado) return;
 
         iniciado = true;
@@ -991,7 +852,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         try {
-
             await carregarBibliotecas();
 
             atualizarProgresso(
@@ -1010,16 +870,12 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             try {
-
                 await verificarFicheiro(
                     CONFIG.musica,
                     "Música"
                 );
-
             } catch (e) {
-
                 console.warn(e.message);
-
                 mostrarBotaoSom();
             }
 
@@ -1036,9 +892,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             criarCena();
-
             await esperarCena();
-
             prepararTextura();
 
             atualizarProgresso(
@@ -1075,15 +929,11 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         } catch (e) {
-
             apresentarErro(e);
         }
     }
 
-    /* =====================================
-       21. BOTÕES
-    ===================================== */
-
+    /* BOTÕES */
     botaoIniciar.addEventListener(
         "click",
         iniciarExperiencia
@@ -1105,5 +955,4 @@ document.addEventListener("DOMContentLoaded", () => {
         CONFIG.filterMinCF,
         CONFIG.filterBeta
     );
-
 });
