@@ -12,18 +12,25 @@
 
     <meta name="theme-color" content="#10263D">
 
+    <meta
+        name="description"
+        content="Experiência de realidade aumentada física de Eva Guedelha, ativada por um planeta impresso através da webcam."
+    >
+
     <title>Experiência AR Espaço | Eva Guedelha</title>
 
     <link rel="stylesheet" href="./style.css?v=62">
 
-    <script src="./script.js?v=77" defer></script>
+    <script src="./script.js?v=79" defer></script>
+
+    <!-- DIAGNÓSTICO TÉCNICO -->
+    <script src="./diagnostico.js?v=1" defer></script>
+
 </head>
 
 <body>
 
-    <!-- =====================================
-         1. ECRÃ INICIAL
-    ====================================== -->
+    <!-- ECRÃ INICIAL -->
 
     <section
         id="ecra-inicio"
@@ -67,10 +74,9 @@
             </button>
 
             <p class="aviso">
-                Para uma melhor experiência,
-                utiliza a imagem impressa
-                e permite o acesso à câmara
-                do teu telemóvel.
+                Utiliza a webcam do computador.
+                Mostra o planeta impresso à câmara
+                e permite o acesso quando solicitado.
             </p>
 
             <a
@@ -84,28 +90,15 @@
 
     </section>
 
-    <!-- =====================================
-         2. CARREGAMENTO
-    ====================================== -->
+    <!-- CARREGAMENTO -->
 
     <section
         id="ecra-carregamento"
         class="ecra"
     >
 
-        <span
-            class="estrela estrela-1"
-            aria-hidden="true"
-        >
-            ✦
-        </span>
-
-        <span
-            class="estrela estrela-4"
-            aria-hidden="true"
-        >
-            ✧
-        </span>
+        <span class="estrela estrela-1" aria-hidden="true">✦</span>
+        <span class="estrela estrela-4" aria-hidden="true">✧</span>
 
         <div class="conteudo-ecra">
 
@@ -117,15 +110,9 @@
                 id="circulo-progresso"
                 class="circulo-progresso"
             >
-
                 <div class="circulo-interior">
-
-                    <span id="percentagem">
-                        0%
-                    </span>
-
+                    <span id="percentagem">0%</span>
                 </div>
-
             </div>
 
             <h2 class="titulo-secundario">
@@ -141,9 +128,7 @@
                 aria-valuemax="100"
                 aria-valuenow="0"
             >
-
                 <div id="barra-valor"></div>
-
             </div>
 
             <p id="texto-carregamento">
@@ -154,28 +139,15 @@
 
     </section>
 
-    <!-- =====================================
-         3. ECRÃ DE ERRO
-    ====================================== -->
+    <!-- ECRÃ DE ERRO -->
 
     <section
         id="ecra-erro"
         class="ecra"
     >
 
-        <span
-            class="estrela estrela-2"
-            aria-hidden="true"
-        >
-            ✧
-        </span>
-
-        <span
-            class="estrela estrela-3"
-            aria-hidden="true"
-        >
-            ✦
-        </span>
+        <span class="estrela estrela-2" aria-hidden="true">✧</span>
+        <span class="estrela estrela-3" aria-hidden="true">✦</span>
 
         <div class="conteudo-ecra">
 
@@ -217,13 +189,13 @@
 
     </section>
 
-    <!-- =====================================
-         4. EXPERIÊNCIA MINDAR
-    ====================================== -->
+    <!-- EXPERIÊNCIA MINDAR COM WEBCAM -->
 
     <section
         id="ecra-ar"
         class="ecra-ar"
+        aria-label="Experiência de realidade aumentada"
+        style="visibility: hidden;"
     >
 
         <div id="area-ar"></div>
@@ -248,7 +220,7 @@
             class="mensagem-scanner"
             aria-live="polite"
         >
-            Aponta a câmara para o planeta impresso ✦
+            Mostra o planeta impresso à webcam ✦
         </p>
 
     </section>
