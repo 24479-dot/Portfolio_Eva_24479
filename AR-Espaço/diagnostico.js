@@ -1,60 +1,36 @@
 
 /*
-    AR ESPAÇO — DIAGNÓSTICO TÉCNICO
-    Eva Guedelha | Produção Multimédia
-
-    Ativação:
-    index.html?diagnostico=1
-
-    Este ficheiro não altera a reprodução,
-    o reconhecimento nem a cena do MindAR.
-*/
+ * AR ESPAÇO — DIAGNÓSTICO TÉCNICO
+ * Eva Guedelha | Produção Multimédia
+ *
+ * Versão com medição por etapas.
+ *
+ * Ativação:
+ * index.html?diagnostico=1
+ *
+ * Este ficheiro apenas observa a experiência.
+ * Não altera o MindAR, o vídeo ou a música.
+ */
 
 document.addEventListener("DOMContentLoaded", () => {
     "use strict";
 
-    const parametros = new URLSearchParams(
-        window.location.search
-    );
+    const parametros =
+        new URLSearchParams(location.search);
 
     if (parametros.get("diagnostico") !== "1") {
         return;
     }
 
+    /* =====================================
+       1. CONFIGURAÇÃO
+    ===================================== */
+
+    const $ = id => document.getElementById(id);
+
     const agora = () => performance.now();
 
-    const dados = {
-        inicio: null,
-        camera: null,
-        reconhecimentos: 0,
-        perdas: 0,
-        marcadorVisivel: false,
-        primeiroFotograma: null,
-        temposFotograma: [],
-        fpsNavegador: null,
-        fpsVideo: null,
-        sessoesVideo: [],
-        recursos: {},
-        transferencia: null,
-        erros: [],
-        modelo: navigator.userAgent,
-        resolucao: (
-            window.innerWidth + " × " +
-            window.innerHeight
-        )
-    };
-
-    let alvoLigado = null;
-    let videoLigado = null;
-    let cameraRegistada = false;
-    let reconhecimentoPendente = null;
-    let sessao = null;
-
-    let framesNavegador = 0;
-    let inicioFPS = agora();
-    let ultimoFPS = agora();
-
-    const ficheiros = {
+    const recursos = {
         video: "./animacao-espaco/espaco animado.mp4",
         musica: "./animacao-espaco/musica/musica.mp3",
         marcador: "./target.mind",
@@ -63,34 +39,90 @@ document.addEventListener("DOMContentLoaded", () => {
         html: "./index.html"
     };
 
-    const formatarNumero = (numero, casas = 2) => {
-        if (!Number.isFinite(numero)) {
-            return "Não determinado";
-        }
+    const dados = {
+        inicio: null,
+        inicioCamera: null,
+        camera: null,
 
-        return numero.toFixed(casas).replace(".", ",");
+        etapas: {},
+        total: null,
+
+        video: {
+            largura: null,
+            altura: null,
+            duracao: null,
+            velocidade: null
+        },
+
+        reconhecimentos: 0,
+        perdas: 0,
+        marcadorVisivel: false,
+
+        instanteReconhecimento: null,
+        primeiroFotograma: null,
+        temposFotograma: [],
+
+        fpsNavegador: null,
+        fpsVideo: null,
+
+        sessoesVideo: [],
+        sessaoAtual: null,
+
+        tamanhos: {},
+        erros: [],
+
+        resolucao:
+            window.innerWidth +
+            " × " +
+            window.innerHeight,
+
+        dispositivo: navigator.userAgent
     };
 
-    const segundos = (valor) => {
-        if (!Number.isFinite(valor)) {
-            return "Não medidos";
-        }
+    let alvoLigado = null;
+    let videoLigado = null;
 
-        return formatarNumero(valor) + " segundos";
-    };
-
-    const megabytes = bytes => {
-        if (!Number.isFinite(bytes)) {
-            return "Não determinado";
-        }
-
-        return formatarNumero(
-            bytes / (1024 * 1024)
-        ) + " MB";
-    };
+    let sessaoVideoAtiva = false;
+    let cameraRegistada = false;
 
     /* =====================================
-       1. INTERFACE DO DIAGNÓSTICO
+       2. FORMATAÇÃO
+    ===================================== */
+
+    function numero(valor, casas = 2) {
+        if (!Number.isFinite(valor)) {
+            return "Não determinado";
+        }
+
+        return valor
+            .toFixed(casas)
+            .replace(".", ",");
+    }
+
+    function segundos(valor) {
+        return Number.isFinite(valor)
+            ? numero(valor) + " s"
+            : "Não medido";
+    }
+
+    function megabytes(valor) {
+        return Number.isFinite(valor)
+            ? numero(valor / (1024 * 1024)) + " MB"
+            : "Não determinado";
+    }
+
+    function registarErro(mensagem) {
+        const texto = String(
+            mensagem || "Erro desconhecido"
+        );
+
+        if (!dados.erros.includes(texto)) {
+            dados.erros.push(texto);
+        }
+    }
+
+    /* =====================================
+       3. INTERFACE DO DIAGNÓSTICO
     ===================================== */
 
     const estilo = document.createElement("style");
@@ -102,31 +134,42 @@ document.addEventListener("DOMContentLoaded", () => {
             left: 50% !important;
             transform: translateX(-50%) !important;
             z-index: 2147483646 !important;
+
             padding: 13px 22px !important;
+
             border: 2px solid #AFCB83 !important;
             border-radius: 30px !important;
-            color: white !important;
+
             background: #091C2D !important;
+            color: white !important;
+
             font: bold 15px Arial, sans-serif !important;
+
             cursor: pointer !important;
-            box-shadow: 0 4px 20px #0008 !important;
             pointer-events: auto !important;
+
+            box-shadow: 0 4px 20px #0008 !important;
         }
 
         #diagnostico-espaco-modal {
             position: fixed !important;
             inset: 0 !important;
             z-index: 2147483647 !important;
+
             width: 100vw !important;
             height: 100dvh !important;
             max-width: none !important;
             max-height: none !important;
+
             margin: 0 !important;
             padding: 20px !important;
+
             border: 0 !important;
             overflow: auto !important;
+
             background: #091C2D !important;
             color: white !important;
+
             font: 14px/1.5 Arial, sans-serif !important;
         }
 
@@ -135,20 +178,24 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         #diagnostico-espaco-modal h2 {
-            margin: 0 0 14px !important;
-            font: bold 24px Arial, sans-serif !important;
+            margin: 0 0 16px !important;
             color: #AFCB83 !important;
+            font: bold 24px Arial, sans-serif !important;
         }
 
-        #diagnostico-espaco-modal pre {
+        #diagnostico-espaco-relatorio {
             display: block !important;
             width: 100% !important;
+
+            margin: 18px 0 !important;
             padding: 18px !important;
-            margin: 16px 0 !important;
+
             border: 1px solid #42627B !important;
             border-radius: 12px !important;
+
             background: #17445D !important;
             color: white !important;
+
             font: 13px/1.6 monospace !important;
             white-space: pre-wrap !important;
             overflow-wrap: anywhere !important;
@@ -162,12 +209,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
         .diagnostico-espaco-acoes button {
             padding: 12px 18px !important;
+
             border: 1px solid white !important;
             border-radius: 12px !important;
-            color: white !important;
+
             background: #42627B !important;
+            color: white !important;
+
             font: bold 14px Arial, sans-serif !important;
             cursor: pointer !important;
+        }
+
+        #diagnostico-espaco-estado {
+            margin-top: 12px !important;
+            color: #AFCB83 !important;
         }
     `;
 
@@ -189,43 +244,109 @@ document.addEventListener("DOMContentLoaded", () => {
         <h2>✦ Diagnóstico AR Espaço</h2>
 
         <div class="diagnostico-espaco-acoes">
-            <button type="button" id="diag-espaco-copiar">
+
+            <button
+                id="diagnostico-espaco-copiar"
+                type="button">
                 Copiar relatório
             </button>
 
-            <button type="button" id="diag-espaco-fechar">
+            <button
+                id="diagnostico-espaco-fechar"
+                type="button">
                 Fechar
             </button>
+
         </div>
 
-        <pre id="diag-espaco-texto"></pre>
+        <pre id="diagnostico-espaco-relatorio"></pre>
+
+        <p id="diagnostico-espaco-estado"></p>
     `;
 
     document.body.appendChild(modal);
 
-    const textoRelatorio = document.getElementById(
-        "diag-espaco-texto"
-    );
+    const campoRelatorio =
+        $("diagnostico-espaco-relatorio");
 
-    const botaoCopiar = document.getElementById(
-        "diag-espaco-copiar"
-    );
+    const botaoCopiar =
+        $("diagnostico-espaco-copiar");
 
-    const botaoFechar = document.getElementById(
-        "diag-espaco-fechar"
+    const botaoFechar =
+        $("diagnostico-espaco-fechar");
+
+    const campoEstado =
+        $("diagnostico-espaco-estado");
+
+    /* =====================================
+       4. RECEBER MEDIÇÕES DO SCRIPT
+    ===================================== */
+
+    window.addEventListener(
+        "eva-espaco-diagnostico",
+        evento => {
+            const detalhe = evento.detail || {};
+
+            switch (detalhe.nome) {
+                case "inicio":
+                    dados.inicio = detalhe.instante;
+                    dados.camera = null;
+                    dados.total = null;
+                    dados.etapas = {};
+                    cameraRegistada = false;
+                    break;
+
+                case "etapa-inicio":
+                    if (detalhe.etapa === "camera") {
+                        dados.inicioCamera =
+                            detalhe.instante;
+                    }
+                    break;
+
+                case "etapa-fim":
+                    dados.etapas[detalhe.etapa] = {
+                        segundos: detalhe.segundos,
+                        sucesso: detalhe.sucesso
+                    };
+
+                    if (
+                        detalhe.etapa === "camera" &&
+                        detalhe.sucesso
+                    ) {
+                        cameraRegistada = true;
+                        dados.camera = detalhe.segundos;
+                    }
+                    break;
+
+                case "video-preparado":
+                    dados.video = {
+                        largura: detalhe.largura,
+                        altura: detalhe.altura,
+                        duracao: detalhe.duracao,
+                        velocidade: detalhe.velocidade
+                    };
+                    break;
+
+                case "pronto":
+                    dados.total = detalhe.total;
+                    break;
+
+                case "erro":
+                    registarErro(detalhe.mensagem);
+                    break;
+
+                case "aviso":
+                    // Um aviso não é necessariamente
+                    // um erro funcional.
+                    console.warn(detalhe.mensagem);
+                    break;
+            }
+        }
     );
 
     /* =====================================
-       2. ERROS
+       5. ERROS JAVASCRIPT
     ===================================== */
-
-    function registarErro(mensagem) {
-        const texto = String(mensagem || "Erro desconhecido");
-
-        if (!dados.erros.includes(texto)) {
-            dados.erros.push(texto);
-        }
-    }
 
     window.addEventListener("error", evento => {
         registarErro(
@@ -244,103 +365,12 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     /* =====================================
-       3. ARRANQUE DA WEBCAM
+       6. RECONHECIMENTO DO MARCADOR
     ===================================== */
-
-    const iniciarOriginal = document.getElementById(
-        "botao-iniciar"
-    );
-
-    if (iniciarOriginal) {
-        iniciarOriginal.addEventListener(
-            "click",
-            () => {
-                if (dados.inicio === null) {
-                    dados.inicio = agora();
-                }
-            },
-            { capture: true }
-        );
-    }
-
-    function registarCamera() {
-        if (
-            cameraRegistada ||
-            dados.inicio === null
-        ) {
-            return;
-        }
-
-        cameraRegistada = true;
-
-        dados.camera = (
-            agora() - dados.inicio
-        ) / 1000;
-    }
-
-    function verificarCamera() {
-        const cena = document.getElementById(
-            "cena-espaco"
-        );
-
-        if (!cena) return;
-
-        if (!cena.dataset.diagnosticoLigado) {
-            cena.dataset.diagnosticoLigado = "1";
-
-            cena.addEventListener(
-                "arReady",
-                registarCamera
-            );
-        }
-
-        /*
-            Verifica se o vídeo real da webcam
-            já está a apresentar dados.
-
-            Não confundir com o MP4 da animação.
-        */
-
-        const videos = document.querySelectorAll(
-            "video"
-        );
-
-        for (const elemento of videos) {
-            if (
-                elemento.id !== "video-espaco-ar" &&
-                elemento.srcObject instanceof MediaStream &&
-                elemento.readyState >= 2
-            ) {
-                registarCamera();
-                break;
-            }
-        }
-    }
-
-    /* =====================================
-       4. RECONHECIMENTO DO MARCADOR
-    ===================================== */
-
-    function reconhecer() {
-        dados.reconhecimentos++;
-        dados.marcadorVisivel = true;
-
-        reconhecimentoPendente = agora();
-    }
-
-    function perder() {
-        dados.perdas++;
-        dados.marcadorVisivel = false;
-
-        reconhecimentoPendente = null;
-
-        finalizarSessao();
-    }
 
     function ligarMarcador() {
-        const alvo = document.getElementById(
-            "alvo-espaco"
-        );
+        const alvo =
+            $("alvo-espaco");
 
         if (!alvo || alvo === alvoLigado) {
             return;
@@ -350,160 +380,167 @@ document.addEventListener("DOMContentLoaded", () => {
 
         alvo.addEventListener(
             "targetFound",
-            reconhecer
+            () => {
+                dados.reconhecimentos++;
+                dados.marcadorVisivel = true;
+
+                dados.instanteReconhecimento =
+                    agora();
+            }
         );
 
         alvo.addEventListener(
             "targetLost",
-            perder
+            () => {
+                dados.perdas++;
+                dados.marcadorVisivel = false;
+                dados.instanteReconhecimento = null;
+            }
         );
     }
 
     /* =====================================
-       5. FPS DO NAVEGADOR
+       7. FPS DO NAVEGADOR
     ===================================== */
 
-    function medirNavegador(instante) {
-        framesNavegador++;
+    let contadorFrames = 0;
+    let inicioFPS = agora();
 
-        const decorrido = instante - inicioFPS;
+    function medirFPS(instante) {
+        contadorFrames++;
+
+        const decorrido =
+            instante - inicioFPS;
 
         if (decorrido >= 3000) {
             dados.fpsNavegador =
-                framesNavegador * 1000 / decorrido;
+                contadorFrames * 1000 / decorrido;
 
-            framesNavegador = 0;
+            contadorFrames = 0;
             inicioFPS = instante;
         }
 
-        ultimoFPS = instante;
-
-        requestAnimationFrame(medirNavegador);
+        requestAnimationFrame(medirFPS);
     }
 
-    requestAnimationFrame(medirNavegador);
+    requestAnimationFrame(medirFPS);
 
     /* =====================================
-       6. FPS DO VÍDEO MP4
+       8. FPS DO VÍDEO
     ===================================== */
 
-    function iniciarSessao() {
-        if (sessao) {
-            finalizarSessao();
-        }
+    function iniciarSessaoVideo() {
+        dados.sessaoAtual = {
+            primeiroTempo: null,
+            ultimoTempo: null,
 
-        sessao = {
-            inicio: agora(),
-            primeiro: null,
-            ultimo: null,
-            framesPrimeiro: null,
-            framesUltimo: null,
+            primeiroContador: null,
+            ultimoContador: null,
+
             amostras: 0
         };
+
+        sessaoVideoAtiva = true;
     }
 
     function registarFotograma(metadata) {
+        const sessao = dados.sessaoAtual;
+
         if (!sessao) return;
 
         const instante = agora();
 
-        if (sessao.primeiro === null) {
-            sessao.primeiro = instante;
-            sessao.framesPrimeiro =
+        if (sessao.primeiroTempo === null) {
+            sessao.primeiroTempo = instante;
+
+            sessao.primeiroContador =
                 metadata.presentedFrames;
 
             if (
-                reconhecimentoPendente !== null
+                dados.instanteReconhecimento !== null
             ) {
-                const tempo = (
-                    instante - reconhecimentoPendente
-                ) / 1000;
+                const atraso =
+                    (
+                        instante -
+                        dados.instanteReconhecimento
+                    ) / 1000;
 
-                dados.temposFotograma.push(tempo);
+                dados.temposFotograma.push(atraso);
 
-                if (
-                    dados.primeiroFotograma === null
-                ) {
-                    dados.primeiroFotograma = tempo;
+                if (dados.primeiroFotograma === null) {
+                    dados.primeiroFotograma = atraso;
                 }
 
-                reconhecimentoPendente = null;
+                dados.instanteReconhecimento = null;
             }
         }
 
-        sessao.ultimo = instante;
-        sessao.framesUltimo =
+        sessao.ultimoTempo = instante;
+
+        sessao.ultimoContador =
             metadata.presentedFrames;
 
         sessao.amostras++;
     }
 
-    function finalizarSessao() {
+    function finalizarSessaoVideo() {
+        if (!sessaoVideoAtiva) return;
+
+        sessaoVideoAtiva = false;
+
+        const sessao = dados.sessaoAtual;
+
         if (!sessao) return;
 
-        const atual = sessao;
-
-        sessao = null;
+        dados.sessaoAtual = null;
 
         if (
-            atual.primeiro !== null &&
-            atual.ultimo !== null &&
-            atual.ultimo > atual.primeiro &&
-            atual.framesPrimeiro !== null &&
-            atual.framesUltimo !== null
+            sessao.primeiroTempo === null ||
+            sessao.ultimoTempo === null ||
+            sessao.ultimoTempo <= sessao.primeiroTempo
         ) {
-            const duracao = (
-                atual.ultimo - atual.primeiro
-            ) / 1000;
-
-            const fotogramas = Math.max(
-                0,
-                atual.framesUltimo -
-                atual.framesPrimeiro
-            );
-
-            if (duracao > 0) {
-                dados.sessoesVideo.push({
-                    fps: fotogramas / duracao,
-                    duracao,
-                    fotogramas,
-                    amostras: atual.amostras
-                });
-            }
-        }
-
-        atualizarFPSVideo();
-    }
-
-    function atualizarFPSVideo() {
-        const sessoesValidas =
-            dados.sessoesVideo.filter(
-                item => item.duracao > 0
-            );
-
-        if (!sessoesValidas.length) {
-            dados.fpsVideo = null;
             return;
         }
 
-        const duracaoTotal = sessoesValidas.reduce(
-            (total, item) => total + item.duracao,
-            0
-        );
+        const duracao =
+            (
+                sessao.ultimoTempo -
+                sessao.primeiroTempo
+            ) / 1000;
 
-        const framesTotal = sessoesValidas.reduce(
-            (total, item) => total + item.fotogramas,
-            0
-        );
+        const fotogramas =
+            sessao.ultimoContador -
+            sessao.primeiroContador;
+
+        const fps = fotogramas / duracao;
+
+        dados.sessoesVideo.push({
+            duracao,
+            fotogramas,
+            fps
+        });
+
+        const duracaoTotal =
+            dados.sessoesVideo.reduce(
+                (total, item) =>
+                    total + item.duracao,
+                0
+            );
+
+        const fotogramasTotal =
+            dados.sessoesVideo.reduce(
+                (total, item) =>
+                    total + item.fotogramas,
+                0
+            );
 
         dados.fpsVideo =
-            framesTotal / duracaoTotal;
+            fotogramasTotal / duracaoTotal;
     }
 
     function ligarVideo() {
-        const video = document.getElementById(
-            "video-espaco-ar"
-        );
+        const video =
+            $("video-espaco-ar");
 
         if (!video || video === videoLigado) {
             return;
@@ -513,58 +550,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
         video.addEventListener(
             "play",
-            iniciarSessao
+            iniciarSessaoVideo
         );
 
         video.addEventListener(
             "pause",
-            finalizarSessao
+            finalizarSessaoVideo
         );
 
         video.addEventListener(
             "ended",
-            finalizarSessao
+            finalizarSessaoVideo
         );
 
-        /*
-            requestVideoFrameCallback mede os
-            fotogramas apresentados ao compositor.
-
-            Não é uma medição direta da textura
-            3D do MindAR.
-        */
-
         if (
-            typeof video.requestVideoFrameCallback
-            === "function"
+            typeof video.requestVideoFrameCallback ===
+            "function"
         ) {
-            const observarFotograma = (
-                instante,
-                metadata
-            ) => {
-                if (!video.paused && sessao) {
+            const observar = (instante, metadata) => {
+                if (
+                    !video.paused &&
+                    dados.sessaoAtual
+                ) {
                     registarFotograma(metadata);
                 }
 
                 video.requestVideoFrameCallback(
-                    observarFotograma
+                    observar
                 );
             };
 
             video.requestVideoFrameCallback(
-                observarFotograma
+                observar
             );
         }
     }
 
     /* =====================================
-       7. RECURSOS LOCAIS
+       9. RECURSOS LOCAIS
     ===================================== */
 
-    async function medirRecurso(
-        nome,
-        caminho
-    ) {
+    async function medirRecurso(nome, caminho) {
         try {
             const resposta = await fetch(caminho, {
                 method: "HEAD",
@@ -577,77 +603,72 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
             }
 
-            const tipo = resposta.headers.get(
-                "content-type"
-            ) || "";
-
-            if (
-                nome !== "html" &&
-                tipo.includes("text/html")
-            ) {
-                throw new Error(
-                    "Foi devolvida uma página HTML"
+            const comprimento =
+                resposta.headers.get(
+                    "content-length"
                 );
-            }
 
-            const comprimento = resposta.headers.get(
-                "content-length"
-            );
+            const tamanho = Number(comprimento);
 
-            if (
-                comprimento === null ||
-                !Number.isFinite(Number(comprimento))
-            ) {
-                dados.recursos[nome] = null;
-                return;
-            }
+            dados.tamanhos[nome] =
+                comprimento !== null &&
+                Number.isFinite(tamanho)
+                    ? tamanho
+                    : null;
 
-            dados.recursos[nome] =
-                Number(comprimento);
-
-        } catch (erro) {
-            dados.recursos[nome] = null;
-
-            console.warn(
-                "Não foi possível medir:",
-                nome,
-                erro
-            );
+        } catch (_) {
+            dados.tamanhos[nome] = null;
         }
     }
 
-    async function medirRecursos() {
-        await Promise.all(
-            Object.entries(ficheiros).map(
-                ([nome, caminho]) =>
-                    medirRecurso(nome, caminho)
-            )
-        );
-    }
+    Promise.all(
+        Object.entries(recursos).map(
+            ([nome, caminho]) =>
+                medirRecurso(nome, caminho)
+        )
+    ).catch(() => {});
 
-    medirRecursos();
+    /* =====================================
+       10. OBSERVAR ELEMENTOS DINÂMICOS
+    ===================================== */
 
-    function transferenciaObservavel() {
-        const entradas = performance.getEntriesByType(
-            "resource"
-        );
+    const observador = setInterval(() => {
+        ligarMarcador();
+        ligarVideo();
+    }, 250);
+
+    ligarMarcador();
+    ligarVideo();
+
+    window.addEventListener(
+        "pagehide",
+        () => clearInterval(observador)
+    );
+
+    /* =====================================
+       11. TRANSFERÊNCIA OBSERVÁVEL
+    ===================================== */
+
+    function obterTransferencia() {
+        const entradas =
+            performance.getEntriesByType(
+                "resource"
+            );
 
         let soma = 0;
         let quantidade = 0;
 
-        for (const entrada of entradas) {
+        for (const recurso of entradas) {
             if (
-                Number.isFinite(
-                    entrada.transferSize
-                ) &&
-                entrada.transferSize > 0
+                Number.isFinite(recurso.transferSize) &&
+                recurso.transferSize > 0
             ) {
-                soma += entrada.transferSize;
+                soma += recurso.transferSize;
                 quantidade++;
             }
         }
 
-        dados.transferencia = {
+        return {
             bytes: soma,
             quantidade,
             total: entradas.length
@@ -655,74 +676,69 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       8. OBSERVAR ELEMENTOS DINÂMICOS
-    ===================================== */
-
-    /*
-        O script.js cria a cena e o vídeo
-        dinamicamente.
-
-        Esta verificação liga o diagnóstico
-        quando os elementos existem.
-    */
-
-    const observador = setInterval(() => {
-        ligarMarcador();
-        ligarVideo();
-        verificarCamera();
-    }, 250);
-
-    window.addEventListener(
-        "pagehide",
-        () => clearInterval(observador)
-    );
-
-    ligarVideo();
-    ligarMarcador();
-
-    /* =====================================
-       9. CRIAR RELATÓRIO
+       12. RELATÓRIO
     ===================================== */
 
     function gerarRelatorio() {
-        transferenciaObservavel();
+        const transferencia =
+            obterTransferencia();
 
-        const recursos = Object.entries(
-            dados.recursos
-        );
+        const nomesEtapas = {
+            bibliotecas: "Bibliotecas A-Frame / MindAR",
+            video: "Preparação do vídeo MP4",
+            cena: "Criação da cena 3D",
+            camera: "Inicialização MindAR / webcam"
+        };
 
-        const medidos = recursos.filter(
-            ([, tamanho]) =>
-                Number.isFinite(tamanho)
-        );
+        const linhasEtapas =
+            Object.entries(nomesEtapas).map(
+                ([chave, nome]) => {
+                    const etapa =
+                        dados.etapas[chave];
 
-        const totalBytes = medidos.reduce(
-            (soma, [, tamanho]) =>
-                soma + tamanho,
-            0
-        );
-
-        const linhasRecursos = Object.keys(
-            ficheiros
-        ).map(nome => {
-            const tamanho = dados.recursos[nome];
-
-            return (
-                nome + ": " +
-                megabytes(tamanho)
+                    return (
+                        nome + ": " +
+                        segundos(etapa?.segundos) +
+                        (
+                            etapa && !etapa.sucesso
+                                ? " (falhou)"
+                                : ""
+                        )
+                    );
+                }
             );
-        });
 
-        const sessoes = dados.sessoesVideo.map(
-            (item, indice) => (
-                "Sessão " + (indice + 1) +
-                ": " +
-                formatarNumero(item.fps, 1) +
-                " FPS; " +
-                formatarNumero(item.duracao) +
-                " s de observação"
-            )
-        );
+        const linhasRecursos =
+            Object.keys(recursos).map(nome => {
+                return (
+                    nome + ": " +
+                    megabytes(dados.tamanhos[nome])
+                );
+            });
+
+        const tamanhosConhecidos =
+            Object.values(dados.tamanhos).filter(
+                Number.isFinite
+            );
+
+        const somaRecursos =
+            tamanhosConhecidos.reduce(
+                (total, valor) =>
+                    total + valor,
+                0
+            );
+
+        const sessoes =
+            dados.sessoesVideo.map(
+                (sessao, indice) => (
+                    "Sessão " + (indice + 1) +
+                    ": " +
+                    numero(sessao.fps, 1) +
+                    " FPS; " +
+                    segundos(sessao.duracao) +
+                    " de observação"
+                )
+            );
 
         return [
             "AR ESPAÇO — RELATÓRIO TÉCNICO",
@@ -732,22 +748,50 @@ document.addEventListener("DOMContentLoaded", () => {
                 new Date().toLocaleString("pt-PT"),
             "",
             "DISPOSITIVO",
-            dados.modelo,
+            dados.dispositivo,
             "",
             "Resolução CSS: " + dados.resolucao,
             "",
-            "WEBCAM",
-            "Tempo de arranque: " +
+            "CARREGAMENTO POR ETAPAS",
+            ...linhasEtapas,
+            "",
+            "Tempo total até experiência pronta: " +
+                segundos(dados.total),
+            "",
+            "Nota: MindAR / webcam inclui a",
+            "inicialização do sistema de seguimento.",
+            "Não representa apenas o acesso físico",
+            "à câmara.",
+            "",
+            "VÍDEO",
+            "Resolução: " +
+                (
+                    dados.video.largura
+                        ? dados.video.largura +
+                          " × " +
+                          dados.video.altura
+                        : "Não determinada"
+                ),
+            "Duração original: " +
+                segundos(dados.video.duracao),
+            "Velocidade: " +
+                numero(dados.video.velocidade) + "x",
+            "",
+            "WEBCAM / MINDAR",
+            "Tempo da etapa: " +
                 segundos(dados.camera),
             "",
             "RECONHECIMENTO",
             "Reconhecimentos: " +
                 dados.reconhecimentos,
-            "Perdas: " + dados.perdas,
+            "Perdas: " +
+                dados.perdas,
             "Marcador visível: " +
-                (dados.marcadorVisivel
-                    ? "Sim"
-                    : "Não"),
+                (
+                    dados.marcadorVisivel
+                        ? "Sim"
+                        : "Não"
+                ),
             "",
             "TEMPOS",
             "Primeiro fotograma após reconhecimento: " +
@@ -755,54 +799,42 @@ document.addEventListener("DOMContentLoaded", () => {
             "",
             "FPS",
             "FPS aproximados do navegador: " +
-                formatarNumero(
-                    dados.fpsNavegador,
-                    1
-                ),
-            "",
-            "FPS do vídeo MP4 (compositor): " +
-                formatarNumero(
-                    dados.fpsVideo,
-                    1
-                ),
+                numero(dados.fpsNavegador, 1),
+            "FPS do MP4 (compositor): " +
+                numero(dados.fpsVideo, 1),
             "",
             "Sessões de vídeo medidas: " +
                 dados.sessoesVideo.length,
             ...sessoes,
             "",
-            "Nota: os FPS do vídeo representam",
-            "fotogramas apresentados ao compositor.",
-            "Não garantem os mesmos FPS na",
-            "textura 3D do MindAR.",
+            "Nota: FPS do compositor não medem",
+            "diretamente os FPS da textura 3D.",
             "",
             "RECURSOS LOCAIS",
             ...linhasRecursos,
             "",
             "Recursos com tamanho conhecido: " +
-                medidos.length + "/" +
-                Object.keys(ficheiros).length,
+                tamanhosConhecidos.length +
+                "/" +
+                Object.keys(recursos).length,
             "",
             "Soma dos tamanhos conhecidos: " +
-                megabytes(totalBytes),
+                megabytes(somaRecursos),
             "",
             "TRANSFERÊNCIA OBSERVÁVEL",
-            "Transferência observável: " +
-                megabytes(
-                    dados.transferencia?.bytes
-                ),
-            "",
-            "Recursos com transferência mensurável: " +
-                (dados.transferencia?.quantidade ?? 0) +
+            "Transferência: " +
+                megabytes(transferencia.bytes),
+            "Recursos mensuráveis: " +
+                transferencia.quantidade +
                 "/" +
-                (dados.transferencia?.total ?? 0),
+                transferencia.total,
             "",
-            "Peso total exato da página AR:",
+            "Peso total exato da página:",
             "Não determinado automaticamente",
             "",
-            "Nota: os valores não incluem",
-            "necessariamente todas as bibliotecas",
-            "externas, recursos em cache ou",
-            "outros dados da rede.",
+            "Nota: podem existir recursos",
+            "em cache, bibliotecas externas",
+            "e respostas parciais de vídeo.",
             "",
             "ERROS",
             dados.erros.length
@@ -814,32 +846,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       10. ABRIR E COPIAR RELATÓRIO
+       13. ABRIR E FECHAR
     ===================================== */
 
     function abrirRelatorio() {
-        textoRelatorio.textContent =
+        campoRelatorio.textContent =
             gerarRelatorio();
 
-        if (
-            typeof modal.showModal === "function"
-        ) {
-            if (!modal.open) {
-                modal.showModal();
-            }
-        } else {
-            modal.setAttribute("open", "");
+        if (!modal.open) {
+            modal.showModal();
         }
     }
 
     function fecharRelatorio() {
-        if (
-            typeof modal.close === "function" &&
-            modal.open
-        ) {
+        if (modal.open) {
             modal.close();
-        } else {
-            modal.removeAttribute("open");
         }
     }
 
@@ -849,9 +870,9 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     /*
-        Proteção contra o canvas MindAR
-        intercetar o clique no botão.
-    */
+     * Proteção caso a camada da câmara
+     * se sobreponha ao botão.
+     */
 
     document.addEventListener(
         "pointerdown",
@@ -861,19 +882,20 @@ document.addEventListener("DOMContentLoaded", () => {
             const area =
                 botao.getBoundingClientRect();
 
-            if (
+            const dentro =
                 evento.clientX >= area.left &&
                 evento.clientX <= area.right &&
                 evento.clientY >= area.top &&
-                evento.clientY <= area.bottom
-            ) {
-                evento.preventDefault();
-                evento.stopImmediatePropagation();
+                evento.clientY <= area.bottom;
 
-                abrirRelatorio();
-            }
+            if (!dentro) return;
+
+            evento.preventDefault();
+            evento.stopImmediatePropagation();
+
+            abrirRelatorio();
         },
-        true
+        { capture: true }
     );
 
     botaoFechar.addEventListener(
@@ -881,57 +903,47 @@ document.addEventListener("DOMContentLoaded", () => {
         fecharRelatorio
     );
 
-    async function copiarTexto(texto) {
+    /* =====================================
+       14. COPIAR RELATÓRIO
+    ===================================== */
+
+    async function copiarRelatorio() {
+        const texto = gerarRelatorio();
+
         try {
             await navigator.clipboard.writeText(texto);
-            return true;
+
+            campoEstado.textContent =
+                "Relatório copiado com sucesso!";
+
         } catch (_) {
             const campo =
                 document.createElement("textarea");
 
             campo.value = texto;
 
-            campo.style.cssText = `
-                position: fixed;
-                left: 10px;
-                top: 10px;
-                width: 1px;
-                height: 1px;
-                opacity: 0;
-            `;
-
             document.body.appendChild(campo);
 
             campo.focus();
             campo.select();
 
-            const copiado =
-                document.execCommand("copy");
+            let sucesso = false;
+
+            try {
+                sucesso =
+                    document.execCommand("copy");
+            } catch (_) {}
 
             campo.remove();
 
-            return copiado;
+            campoEstado.textContent = sucesso
+                ? "Relatório copiado!"
+                : "Seleciona o relatório e copia manualmente.";
         }
     }
 
     botaoCopiar.addEventListener(
         "click",
-        async () => {
-            const sucesso = await copiarTexto(
-                gerarRelatorio()
-            );
-
-            if (sucesso) {
-                botaoCopiar.textContent =
-                    "Relatório copiado ✓";
-            } else {
-                botaoCopiar.textContent =
-                    "Seleciona e copia o texto";
-            }
-        }
-    );
-
-    console.log(
-        "Diagnóstico AR Espaço ativo."
+        copiarRelatorio
     );
 });

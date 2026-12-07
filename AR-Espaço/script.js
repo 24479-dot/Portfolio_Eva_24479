@@ -2,7 +2,26 @@
 document.addEventListener("DOMContentLoaded", () => {
     "use strict";
 
-    /* CONFIGURAÇÕES DA EXPERIÊNCIA */
+    /*
+     * UNIVERSO EM MOVIMENTO
+     * Eva Guedelha
+     *
+     * Experiência AR física
+     * MindAR + A-Frame
+     *
+     * Versão de otimização:
+     * - Suavização do seguimento
+     * - Menos verificações de rede
+     * - Medição das etapas de carregamento
+     *
+     * Mantém tamanho, velocidade,
+     * moldura e sincronização musical.
+     */
+
+    /* =====================================
+       1. CONFIGURAÇÕES
+    ===================================== */
+
     const CONFIG = {
         video: "./animacao-espaco/espaco animado.mp4",
         musica: "./animacao-espaco/musica/musica.mp3",
@@ -11,10 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
         segundosAntes: 2,
         segundosDepois: 3,
 
-        // Reduzido de 1.5 para 0.85
         larguraAR: 0.85,
-
-        // 70% da velocidade original
         velocidadeVideo: 0.70,
 
         corMoldura: "#153E54",
@@ -23,13 +39,21 @@ document.addEventListener("DOMContentLoaded", () => {
         duracaoEntrada: 3000,
         volume: 0.85,
 
-        filterMinCF: 0.005,
+        // Estabilização experimental
+        filterMinCF: 0.003,
         filterBeta: 0.05,
+
         warmupTolerance: 8,
-        missTolerance: 18
+        missTolerance: 12,
+
+        tempoLimiteVideo: 30000
     };
 
     const $ = id => document.getElementById(id);
+
+    /* =====================================
+       2. ELEMENTOS HTML
+    ===================================== */
 
     const inicio = $("ecra-inicio");
     const carregamento = $("ecra-carregamento");
@@ -49,12 +73,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const barraProgresso = $("barra-progresso");
     const textoCarregamento = $("texto-carregamento");
 
+    /* =====================================
+       3. ESTADO
+    ===================================== */
+
     let cena = null;
     let alvo = null;
     let composicao = null;
 
     let texturaVideo = null;
-    let planoVideo = null;
 
     let iniciado = false;
     let pronto = false;
@@ -69,11 +96,82 @@ document.addEventListener("DOMContentLoaded", () => {
     let botaoSom = null;
     let inicioAudio = 0;
 
-    /* VÍDEO */
+    /* =====================================
+       4. MEDIÇÃO DE DESEMPENHO
+    ===================================== */
+
+    const metricas = {
+        inicio: null,
+        etapas: {},
+        total: null
+    };
+
+    function enviarDiagnostico(nome, detalhe = {}) {
+        window.dispatchEvent(
+            new CustomEvent("eva-espaco-diagnostico", {
+                detail: {
+                    nome,
+                    instante: performance.now(),
+                    ...detalhe
+                }
+            })
+        );
+    }
+
+    async function medirEtapa(nome, operacao) {
+        const inicioEtapa = performance.now();
+
+        enviarDiagnostico("etapa-inicio", {
+            etapa: nome
+        });
+
+        try {
+            const resultado = await operacao();
+
+            const duracao =
+                (performance.now() - inicioEtapa) / 1000;
+
+            metricas.etapas[nome] = duracao;
+
+            enviarDiagnostico("etapa-fim", {
+                etapa: nome,
+                segundos: duracao,
+                sucesso: true
+            });
+
+            console.log(
+                "[AR Espaço]",
+                nome + ":",
+                duracao.toFixed(2) + " s"
+            );
+
+            return resultado;
+
+        } catch (falha) {
+            const duracao =
+                (performance.now() - inicioEtapa) / 1000;
+
+            metricas.etapas[nome] = duracao;
+
+            enviarDiagnostico("etapa-fim", {
+                etapa: nome,
+                segundos: duracao,
+                sucesso: false
+            });
+
+            throw falha;
+        }
+    }
+
+    /* =====================================
+       5. VÍDEO
+    ===================================== */
+
     const video = document.createElement("video");
 
     video.id = "video-espaco-ar";
     video.src = CONFIG.video;
+
     video.preload = "auto";
     video.muted = true;
     video.defaultMuted = true;
@@ -85,6 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     video.loop = false;
     video.controls = false;
+
     video.playbackRate = CONFIG.velocidadeVideo;
 
     video.style.cssText = `
@@ -99,18 +198,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.body.appendChild(video);
 
-    /* MÚSICA */
+    /* =====================================
+       6. MÚSICA
+    ===================================== */
+
     const musica = document.createElement("audio");
 
     musica.id = "musica-espaco-ar";
     musica.src = CONFIG.musica;
+
     musica.preload = "auto";
     musica.volume = CONFIG.volume;
     musica.loop = true;
 
     document.body.appendChild(musica);
 
-    /* ECRÃS */
+    musica.addEventListener("error", () => {
+        console.warn(
+            "Não foi possível carregar a música."
+        );
+
+        enviarDiagnostico("aviso", {
+            mensagem: "Falha ao carregar o MP3."
+        });
+    });
+
+    /* =====================================
+       7. ECRÃS
+    ===================================== */
+
     function mostrarEcra(elementoAtivo) {
         [inicio, carregamento, erro]
             .filter(Boolean)
@@ -135,7 +251,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* PROGRESSO */
     function atualizarProgresso(valor, texto) {
         const numero = Math.max(
             0,
@@ -143,7 +258,8 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         if (percentagem) {
-            percentagem.textContent = numero + "%";
+            percentagem.textContent =
+                numero + "%";
         }
 
         if (circulo) {
@@ -154,7 +270,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (barraValor) {
-            barraValor.style.width = numero + "%";
+            barraValor.style.width =
+                numero + "%";
         }
 
         if (barraProgresso) {
@@ -169,7 +286,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* TEMPORIZADORES */
+    /* =====================================
+       8. TEMPORIZADORES
+    ===================================== */
+
     function agendar(funcao, tempo) {
         const id = setTimeout(funcao, tempo);
         temporizadores.push(id);
@@ -181,15 +301,22 @@ document.addEventListener("DOMContentLoaded", () => {
         temporizadores = [];
     }
 
-    /* BIBLIOTECAS */
+    /* =====================================
+       9. BIBLIOTECAS
+    ===================================== */
+
     function carregarScript(url) {
         return new Promise((resolve, reject) => {
             const script = document.createElement("script");
 
             script.src = url;
-            script.onload = resolve;
+
+            script.onload = () => resolve();
+
             script.onerror = () => reject(
-                new Error("Falha ao carregar: " + url)
+                new Error(
+                    "Falha ao carregar: " + url
+                )
             );
 
             document.head.appendChild(script);
@@ -210,10 +337,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         atualizarProgresso(
             15,
-            "A preparar o MindAR..."
+            "A carregar o MindAR..."
         );
 
-        if (!AFRAME.components["mindar-image"]) {
+        if (
+            !AFRAME.components ||
+            !AFRAME.components["mindar-image"]
+        ) {
             await carregarScript(
                 "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"
             );
@@ -226,29 +356,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* VERIFICAÇÃO DOS FICHEIROS */
-    async function verificarFicheiro(caminho, nome) {
-        const resposta = await fetch(caminho);
+    /* =====================================
+       10. PREPARAÇÃO DO VÍDEO
+    ===================================== */
 
-        if (!resposta.ok) {
-            throw new Error(
-                nome + " não encontrado (" +
-                resposta.status + "): " + caminho
-            );
-        }
-
-        const tipo =
-            resposta.headers.get("content-type") || "";
-
-        if (tipo.includes("text/html")) {
-            throw new Error(
-                nome + " devolveu HTML em vez " +
-                "do ficheiro esperado: " + caminho
-            );
-        }
-    }
-
-    /* CARREGAR VÍDEO */
     function carregarVideo() {
         return new Promise((resolve, reject) => {
             let terminado = false;
@@ -259,7 +370,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         "O vídeo demorou demasiado a carregar."
                     )
                 );
-            }, 30000);
+            }, CONFIG.tempoLimiteVideo);
 
             function limpar() {
                 clearTimeout(limite);
@@ -278,12 +389,25 @@ document.addEventListener("DOMContentLoaded", () => {
             function concluir() {
                 if (terminado) return;
 
-                if (!video.videoWidth || !video.videoHeight) {
+                if (
+                    !video.videoWidth ||
+                    !video.videoHeight
+                ) {
                     return;
                 }
 
                 terminado = true;
                 limpar();
+
+                video.playbackRate =
+                    CONFIG.velocidadeVideo;
+
+                enviarDiagnostico("video-preparado", {
+                    largura: video.videoWidth,
+                    altura: video.videoHeight,
+                    duracao: video.duration,
+                    velocidade: video.playbackRate
+                });
 
                 console.log(
                     "Vídeo preparado:",
@@ -297,18 +421,19 @@ document.addEventListener("DOMContentLoaded", () => {
                 resolve();
             }
 
-            function falhar(e) {
+            function falhar(falha) {
                 if (terminado) return;
 
                 terminado = true;
                 limpar();
-                reject(e);
+
+                reject(falha);
             }
 
             function erroVideo() {
                 falhar(
                     new Error(
-                        "Erro de descodificação do MP4: " +
+                        "Erro ao carregar ou descodificar: " +
                         CONFIG.video
                     )
                 );
@@ -332,7 +457,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    /* CENA MINDAR */
+    /* =====================================
+       11. CENA MINDAR
+    ===================================== */
+
     function criarCena() {
         if (!areaAR) {
             throw new Error(
@@ -344,6 +472,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <a-scene
                 id="cena-espaco"
                 embedded
+
                 mindar-image="
                     imageTargetSrc: ${CONFIG.marcador};
                     autoStart: false;
@@ -355,10 +484,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     warmupTolerance: ${CONFIG.warmupTolerance};
                     missTolerance: ${CONFIG.missTolerance};
                     maxTrack: 1"
+
                 renderer="
                     colorManagement: true;
                     antialias: true"
+
                 vr-mode-ui="enabled: false"
+
                 device-orientation-permission-ui="
                     enabled: false">
 
@@ -376,6 +508,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         position="0 0 0.05"
                         scale="0.05 0.05 0.05"
                         visible="false"
+
                         animation__entrada="
                             property: scale;
                             from: 0.05 0.05 0.05;
@@ -384,13 +517,21 @@ document.addEventListener("DOMContentLoaded", () => {
                             easing: easeInOutQuad;
                             startEvents: aparecer">
                     </a-entity>
+
                 </a-entity>
+
             </a-scene>
         `;
 
         cena = $("cena-espaco");
         alvo = $("alvo-espaco");
         composicao = $("composicao-espaco");
+
+        if (!cena || !alvo || !composicao) {
+            throw new Error(
+                "A cena AR não foi criada corretamente."
+            );
+        }
 
         alvo.addEventListener(
             "targetFound",
@@ -426,21 +567,28 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    /* TEXTURA, TAMANHO E MOLDURA */
+    /* =====================================
+       12. TEXTURA E MOLDURA
+    ===================================== */
+
     function prepararTextura() {
         const THREE = AFRAME.THREE;
 
-        if (!video.videoWidth || !video.videoHeight) {
+        if (
+            !video.videoWidth ||
+            !video.videoHeight
+        ) {
             throw new Error(
                 "O MP4 não tem dimensões válidas."
             );
         }
 
-        // A altura acompanha a largura.
-        // Assim não distorcemos a animação.
         const largura = CONFIG.larguraAR;
+
         const altura =
-            largura * video.videoHeight / video.videoWidth;
+            largura *
+            video.videoHeight /
+            video.videoWidth;
 
         const textura = new THREE.VideoTexture(video);
 
@@ -465,15 +613,17 @@ document.addEventListener("DOMContentLoaded", () => {
         const geometria =
             new THREE.PlaneGeometry(largura, altura);
 
-        planoVideo = new THREE.Mesh(
+        const planoVideo = new THREE.Mesh(
             geometria,
             material
         );
 
         planoVideo.position.z = 0.006;
+
         composicao.object3D.add(planoVideo);
 
         /* MOLDURA AZUL */
+
         const espessura = CONFIG.espessuraMoldura;
 
         const materialMoldura =
@@ -498,6 +648,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             barra.position.set(x, y, 0);
+
             composicao.object3D.add(barra);
         }
 
@@ -528,13 +679,12 @@ document.addEventListener("DOMContentLoaded", () => {
             espessura,
             altura + 2 * espessura
         );
-
-        console.log(
-            "Textura, moldura e estabilização preparadas."
-        );
     }
 
-    /* PARAR REPRODUÇÃO */
+    /* =====================================
+       13. PARAR REPRODUÇÃO
+    ===================================== */
+
     function pararVideo() {
         video.pause();
 
@@ -556,13 +706,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function cancelarSequencia() {
         ciclo++;
+
         limparTemporizadores();
+
         pararVideo();
         pararMusica();
+
         estado = "parado";
     }
 
-    /* BOTÃO PARA ATIVAR SOM */
+    /* =====================================
+       14. CONTROLO DO SOM
+    ===================================== */
+
     function mostrarBotaoSom() {
         if (!botaoSom) {
             botaoSom = document.createElement("button");
@@ -586,20 +742,27 @@ document.addEventListener("DOMContentLoaded", () => {
                 async () => {
                     try {
                         const decorrido =
-                            (performance.now() - inicioAudio) / 1000;
+                            (
+                                performance.now() -
+                                inicioAudio
+                            ) / 1000;
 
-                        if (Number.isFinite(musica.duration)) {
+                        if (
+                            Number.isFinite(musica.duration) &&
+                            musica.duration > 0
+                        ) {
                             musica.currentTime =
                                 decorrido % musica.duration;
                         }
 
                         await musica.play();
+
                         botaoSom.hidden = true;
 
-                    } catch (e) {
+                    } catch (falha) {
                         console.warn(
                             "Som bloqueado:",
-                            e
+                            falha
                         );
                     }
                 }
@@ -611,6 +774,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function tocarMusica(idCiclo) {
         pararMusica();
+
         inicioAudio = performance.now();
 
         try {
@@ -625,17 +789,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 botaoSom.hidden = true;
             }
 
-        } catch (e) {
+        } catch (falha) {
             console.warn(
                 "A música foi bloqueada:",
-                e
+                falha
             );
 
             mostrarBotaoSom();
         }
     }
 
-    /* INICIAR ANIMAÇÃO */
+    /* =====================================
+       15. INICIAR ANIMAÇÃO
+    ===================================== */
+
     async function iniciarVideo(idCiclo) {
         if (
             idCiclo !== ciclo ||
@@ -650,8 +817,8 @@ document.addEventListener("DOMContentLoaded", () => {
             video.pause();
             video.currentTime = 0;
 
-            // Reaplicar a velocidade em cada reprodução.
-            video.playbackRate = CONFIG.velocidadeVideo;
+            video.playbackRate =
+                CONFIG.velocidadeVideo;
 
             composicao.setAttribute(
                 "scale",
@@ -682,10 +849,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 "A explorar o espaço ✦"
             );
 
-        } catch (e) {
+        } catch (falha) {
             console.error(
                 "Falha na reprodução do vídeo:",
-                e
+                falha
             );
 
             cancelarSequencia();
@@ -696,7 +863,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* FIM DA ANIMAÇÃO */
+    /* =====================================
+       16. FIM DA ANIMAÇÃO
+    ===================================== */
+
     function finalizarVideo() {
         if (estado !== "video") return;
 
@@ -738,7 +908,10 @@ document.addEventListener("DOMContentLoaded", () => {
         finalizarVideo
     );
 
-    /* RECONHECIMENTO MINDAR */
+    /* =====================================
+       17. RECONHECIMENTO
+    ===================================== */
+
     function reconhecerMarcador() {
         marcadorVisivel = true;
 
@@ -754,7 +927,12 @@ document.addEventListener("DOMContentLoaded", () => {
     function perderMarcador() {
         marcadorVisivel = false;
 
-        // Preservar a tolerância a perdas breves.
+        /*
+         * Preserva o comportamento anterior:
+         * perdas breves não cancelam a música
+         * nem o vídeo em reprodução.
+         */
+
         if (estado === "concluido") {
             estado = "parado";
             repetirDepoisDeSair = false;
@@ -770,7 +948,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* SEQUÊNCIA: MÚSICA + VÍDEO + MÚSICA */
+    /* =====================================
+       18. SEQUÊNCIA MUSICAL
+    ===================================== */
+
     function iniciarSequencia() {
         if (
             !pronto ||
@@ -798,22 +979,32 @@ document.addEventListener("DOMContentLoaded", () => {
         }, CONFIG.segundosAntes * 1000);
     }
 
-    /* ERROS */
-    function apresentarErro(e) {
+    /* =====================================
+       19. ERROS
+    ===================================== */
+
+    function apresentarErro(falha) {
         console.error(
             "Erro AR Espaço:",
-            e
+            falha
         );
+
+        enviarDiagnostico("erro", {
+            mensagem:
+                falha?.message ||
+                String(falha)
+        });
 
         cancelarSequencia();
 
         if (textoErro) {
             textoErro.textContent =
-                e.message ||
+                falha?.message ||
                 "Não foi possível iniciar a experiência.";
         }
 
         mostrarEcra(erro);
+
         iniciado = false;
 
         if (botaoIniciar) {
@@ -821,19 +1012,34 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* INICIAR MINDAR */
+    /* =====================================
+       20. INICIAR A EXPERIÊNCIA
+    ===================================== */
+
     async function iniciarExperiencia() {
         if (iniciado) return;
 
         iniciado = true;
+        pronto = false;
+
         botaoIniciar.disabled = true;
 
-        // Preparar vídeo para reprodução móvel.
+        metricas.inicio = performance.now();
+        metricas.etapas = {};
+        metricas.total = null;
+
+        enviarDiagnostico("inicio");
+
+        /*
+         * Preparar reprodução no clique,
+         * mantendo o desbloqueio de áudio
+         * e vídeo utilizado anteriormente.
+         */
+
         video.play().then(() => {
             video.pause();
         }).catch(() => {});
 
-        // Preparar música durante o clique.
         musica.muted = true;
 
         musica.play().then(() => {
@@ -852,66 +1058,97 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         try {
-            await carregarBibliotecas();
+            /*
+             * ETAPA 1 — Bibliotecas
+             */
+
+            await medirEtapa(
+                "bibliotecas",
+                carregarBibliotecas
+            );
 
             atualizarProgresso(
-                20,
-                "A verificar os ficheiros..."
+                25,
+                "A preparar o vídeo..."
             );
 
-            await verificarFicheiro(
-                CONFIG.video,
-                "Vídeo"
+            /*
+             * ETAPA 2 — Vídeo
+             *
+             * Sem fetch adicional apenas
+             * para verificar o MP4.
+             */
+
+            await medirEtapa(
+                "video",
+                carregarVideo
             );
-
-            await verificarFicheiro(
-                CONFIG.marcador,
-                "Marcador"
-            );
-
-            try {
-                await verificarFicheiro(
-                    CONFIG.musica,
-                    "Música"
-                );
-            } catch (e) {
-                console.warn(e.message);
-                mostrarBotaoSom();
-            }
-
-            atualizarProgresso(
-                35,
-                "A carregar o vídeo..."
-            );
-
-            await carregarVideo();
 
             atualizarProgresso(
                 60,
-                "A preparar a realidade aumentada..."
+                "A criar a cena AR..."
             );
 
-            criarCena();
-            await esperarCena();
-            prepararTextura();
+            /*
+             * ETAPA 3 — Cena 3D
+             */
+
+            await medirEtapa(
+                "cena",
+                async () => {
+                    criarCena();
+                    await esperarCena();
+                    prepararTextura();
+                }
+            );
 
             atualizarProgresso(
                 85,
                 "A iniciar a câmara..."
             );
 
-            const sistema =
-                cena.systems["mindar-image-system"];
+            /*
+             * ETAPA 4 — MindAR / webcam
+             */
 
-            if (!sistema) {
-                throw new Error(
-                    "O sistema MindAR não foi criado."
-                );
-            }
+            await medirEtapa(
+                "camera",
+                async () => {
+                    const sistema =
+                        cena.systems[
+                            "mindar-image-system"
+                        ];
 
-            await sistema.start();
+                    if (!sistema) {
+                        throw new Error(
+                            "O sistema MindAR não foi criado."
+                        );
+                    }
+
+                    await sistema.start();
+                }
+            );
 
             pronto = true;
+
+            metricas.total =
+                (
+                    performance.now() -
+                    metricas.inicio
+                ) / 1000;
+
+            enviarDiagnostico("pronto", {
+                total: metricas.total,
+                etapas: { ...metricas.etapas }
+            });
+
+            console.table({
+                "Bibliotecas": metricas.etapas.bibliotecas,
+                "Vídeo": metricas.etapas.video,
+                "Cena 3D": metricas.etapas.cena,
+                "MindAR / webcam": metricas.etapas.camera,
+                "Total": metricas.total
+            });
 
             atualizarProgresso(
                 100,
@@ -928,12 +1165,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 iniciarSequencia();
             }
 
-        } catch (e) {
-            apresentarErro(e);
+        } catch (falha) {
+            apresentarErro(falha);
         }
     }
 
-    /* BOTÕES */
+    /* =====================================
+       21. BOTÕES
+    ===================================== */
+
     botaoIniciar.addEventListener(
         "click",
         iniciarExperiencia
@@ -947,12 +1187,14 @@ document.addEventListener("DOMContentLoaded", () => {
     mostrarEcra(inicio);
 
     console.log(
-        "AR Espaço — vídeo com estabilização.",
-        "Atraso:",
-        CONFIG.segundosAntes,
-        "segundos.",
-        "Filtros:",
-        CONFIG.filterMinCF,
-        CONFIG.filterBeta
+        "AR Espaço — versão de otimização",
+        {
+            largura: CONFIG.larguraAR,
+            velocidade: CONFIG.velocidadeVideo,
+            filterMinCF: CONFIG.filterMinCF,
+            filterBeta: CONFIG.filterBeta,
+            warmupTolerance: CONFIG.warmupTolerance,
+            missTolerance: CONFIG.missTolerance
+        }
     );
 });
