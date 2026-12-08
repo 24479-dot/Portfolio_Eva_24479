@@ -2,12 +2,6 @@
 document.addEventListener("DOMContentLoaded", () => {
     "use strict";
 
-    /*
-     * UNIVERSO EM MOVIMENTO
-     * Eva Guedelha
-     * Experiência AR física — MindAR + A-Frame
-     */
-
     /* =====================================
        1. CONFIGURAÇÕES
     ===================================== */
@@ -20,9 +14,11 @@ document.addEventListener("DOMContentLoaded", () => {
         segundosAntes: 3,
         segundosDepois: 2,
 
-        larguraAR: 0.85,
+        // Duas reproduções de 5 segundos.
+        repeticoesVideo: 2,
         velocidadeVideo: 1.00,
 
+        larguraAR: 0.85,
         corMoldura: "#153E54",
         espessuraMoldura: 0.025,
 
@@ -31,7 +27,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         filterMinCF: 0.003,
         filterBeta: 0.05,
-
         warmupTolerance: 8,
         missTolerance: 12,
 
@@ -41,12 +36,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const $ = id => document.getElementById(id);
 
     /* =====================================
-       2. ELEMENTOS HTML
+       2. ELEMENTOS
     ===================================== */
 
     const inicio = $("ecra-inicio");
     const carregamento = $("ecra-carregamento");
     const erro = $("ecra-erro");
+
     const ecraAR = $("ecra-ar");
     const areaAR = $("area-ar");
 
@@ -86,15 +82,18 @@ document.addEventListener("DOMContentLoaded", () => {
     let botaoSom = null;
     let inicioAudio = 0;
 
-    /* =====================================
-       4. DIAGNÓSTICO
-    ===================================== */
+    // Número de reproduções concluídas.
+    let reproducoesConcluidas = 0;
 
     const metricas = {
         inicio: null,
         etapas: {},
         total: null
     };
+
+    /* =====================================
+       4. DIAGNÓSTICO
+    ===================================== */
 
     function enviarDiagnostico(nome, detalhe = {}) {
         window.dispatchEvent(
@@ -161,8 +160,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     video.id = "video-espaco-ar";
     video.src = CONFIG.video;
-
     video.preload = "auto";
+
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
@@ -173,7 +172,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     video.loop = false;
     video.controls = false;
-
     video.playbackRate = CONFIG.velocidadeVideo;
 
     video.style.cssText = `
@@ -347,7 +345,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       10. PREPARAÇÃO DO VÍDEO
+       10. CARREGAR O VÍDEO
     ===================================== */
 
     function carregarVideo() {
@@ -416,7 +414,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 terminado = true;
                 limpar();
-
                 reject(falha);
             }
 
@@ -462,7 +459,6 @@ document.addEventListener("DOMContentLoaded", () => {
             <a-scene
                 id="cena-espaco"
                 embedded
-
                 mindar-image="
                     imageTargetSrc: ${CONFIG.marcador};
                     autoStart: false;
@@ -474,13 +470,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     warmupTolerance: ${CONFIG.warmupTolerance};
                     missTolerance: ${CONFIG.missTolerance};
                     maxTrack: 1"
-
                 renderer="
                     colorManagement: true;
                     antialias: true"
-
                 vr-mode-ui="enabled: false"
-
                 device-orientation-permission-ui="
                     enabled: false">
 
@@ -498,7 +491,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         position="0 0 0.05"
                         scale="0.05 0.05 0.05"
                         visible="false"
-
                         animation__entrada="
                             property: scale;
                             from: 0.05 0.05 0.05;
@@ -509,7 +501,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     </a-entity>
 
                 </a-entity>
-
             </a-scene>
         `;
 
@@ -609,7 +600,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         planoVideo.position.z = 0.006;
-
         composicao.object3D.add(planoVideo);
 
         /* MOLDURA AZUL */
@@ -638,7 +628,6 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             barra.position.set(x, y, 0);
-
             composicao.object3D.add(barra);
         }
 
@@ -672,7 +661,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       13. PARAR REPRODUÇÃO
+       13. PARAR A REPRODUÇÃO
     ===================================== */
 
     function pararVideo() {
@@ -696,6 +685,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function cancelarSequencia() {
         ciclo++;
+
+        reproducoesConcluidas = 0;
 
         if (contagem) {
             contagem.hidden = true;
@@ -794,7 +785,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       CONTAGEM DE 3 SEGUNDOS
+       15. CONTAGEM 3, 2, 1
     ===================================== */
 
     function iniciarContagem(idCiclo) {
@@ -828,7 +819,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       15. INICIAR ANIMAÇÃO
+       16. INICIAR ANIMAÇÃO
     ===================================== */
 
     async function iniciarVideo(idCiclo) {
@@ -844,6 +835,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (contagem) {
             contagem.hidden = true;
         }
+
+        reproducoesConcluidas = 0;
 
         try {
             video.pause();
@@ -872,9 +865,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            if (marcadorVisivel) {
-                composicao.emit("aparecer", {}, false);
-            }
+            composicao.emit("aparecer", {}, false);
 
             texturaVideo.needsUpdate = true;
 
@@ -897,8 +888,61 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       16. FIM DA ANIMAÇÃO
+       17. TERMINAR APÓS 2 REPRODUÇÕES
     ===================================== */
+
+    async function gerirFimDoVideo() {
+        if (estado !== "video") return;
+
+        const idCiclo = ciclo;
+
+        reproducoesConcluidas++;
+
+        if (
+            reproducoesConcluidas <
+            CONFIG.repeticoesVideo
+        ) {
+            // O primeiro ciclo terminou.
+            // Recomeçar o mesmo vídeo sem
+            // reiniciar a música nem a contagem.
+
+            try {
+                video.currentTime = 0;
+
+                await video.play();
+
+                if (
+                    idCiclo !== ciclo ||
+                    !marcadorVisivel
+                ) {
+                    video.pause();
+                    return;
+                }
+
+                texturaVideo.needsUpdate = true;
+
+                escreverMensagem(
+                    "A explorar o espaço ✦"
+                );
+
+            } catch (falha) {
+                console.error(
+                    "Erro ao repetir o vídeo:",
+                    falha
+                );
+
+                cancelarSequencia();
+
+                escreverMensagem(
+                    "Não foi possível continuar a animação."
+                );
+            }
+
+            return;
+        }
+
+        finalizarVideo();
+    }
 
     function finalizarVideo() {
         if (estado !== "video") return;
@@ -938,11 +982,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     video.addEventListener(
         "ended",
-        finalizarVideo
+        gerirFimDoVideo
     );
 
     /* =====================================
-       17. RECONHECIMENTO
+       18. RECONHECIMENTO DO PLANETA
     ===================================== */
 
     function reconhecerMarcador() {
@@ -960,8 +1004,6 @@ document.addEventListener("DOMContentLoaded", () => {
     function perderMarcador() {
         marcadorVisivel = false;
 
-        // Interromper imagem e som quando o alvo desaparece.
-        // Invalidar também os temporizadores do ciclo anterior.
         cancelarSequencia();
         repetirDepoisDeSair = false;
 
@@ -975,7 +1017,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       18. SEQUÊNCIA MUSICAL
+       19. INICIAR A SEQUÊNCIA
     ===================================== */
 
     function iniciarSequencia() {
@@ -993,6 +1035,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const idCiclo = ++ciclo;
 
+        reproducoesConcluidas = 0;
+
         escreverMensagem(
             "Planeta reconhecido! " +
             "A animação começa em 3 segundos ✦"
@@ -1007,7 +1051,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       19. ERROS
+       20. ERROS
     ===================================== */
 
     function apresentarErro(falha) {
@@ -1040,7 +1084,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       20. INICIAR A EXPERIÊNCIA
+       21. INICIAR A EXPERIÊNCIA
     ===================================== */
 
     async function iniciarExperiencia() {
@@ -1057,11 +1101,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         enviarDiagnostico("inicio");
 
-        /*
-         * Preparar reprodução no clique,
-         * mantendo o desbloqueio de áudio
-         * e vídeo utilizado anteriormente.
-         */
+        // Desbloqueio da reprodução no clique.
 
         video.play().then(() => {
             video.pause();
@@ -1085,10 +1125,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         try {
-            /*
-             * ETAPA 1 — Bibliotecas
-             */
-
             await medirEtapa(
                 "bibliotecas",
                 carregarBibliotecas
@@ -1099,10 +1135,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 "A preparar o vídeo..."
             );
 
-            /*
-             * ETAPA 2 — Vídeo
-             */
-
             await medirEtapa(
                 "video",
                 carregarVideo
@@ -1112,10 +1144,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 60,
                 "A criar a cena AR..."
             );
-
-            /*
-             * ETAPA 3 — Cena 3D
-             */
 
             await medirEtapa(
                 "cena",
@@ -1130,10 +1158,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 85,
                 "A iniciar a câmara..."
             );
-
-            /*
-             * ETAPA 4 — MindAR / webcam
-             */
 
             await medirEtapa(
                 "camera",
@@ -1195,7 +1219,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       21. BOTÕES
+       22. BOTÕES
     ===================================== */
 
     botaoIniciar.addEventListener(
@@ -1211,10 +1235,13 @@ document.addEventListener("DOMContentLoaded", () => {
     mostrarEcra(inicio);
 
     console.log(
-        "AR Espaço — versão de otimização",
+        "AR Espaço — animação de 10 segundos",
         {
             largura: CONFIG.larguraAR,
             velocidade: CONFIG.velocidadeVideo,
+            repeticoes: CONFIG.repeticoesVideo,
+            segundosAntes: CONFIG.segundosAntes,
+            segundosDepois: CONFIG.segundosDepois,
             filterMinCF: CONFIG.filterMinCF,
             filterBeta: CONFIG.filterBeta,
             warmupTolerance: CONFIG.warmupTolerance,
