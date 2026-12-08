@@ -554,3 +554,22 @@ body {
         transition: none !important;
     }
 }
+
+/* CONTAGEM DECRESCENTE */
+
+.contagem-espaco {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 25;
+    color: #FFFFFF;
+    font: 800 clamp(72px, 12vw, 110px)/1 Arial, sans-serif;
+    text-shadow: 0 3px 22px rgba(0,0,0,0.75);
+    pointer-events: none;
+    text-align: center;
+}
+
+.contagem-espaco[hidden] {
+    display: none !important;
+}

@@ -5,17 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     /*
      * UNIVERSO EM MOVIMENTO
      * Eva Guedelha
-     *
-     * Experiência AR física
-     * MindAR + A-Frame
-     *
-     * Versão de otimização:
-     * - Suavização do seguimento
-     * - Menos verificações de rede
-     * - Medição das etapas de carregamento
-     *
-     * Mantém tamanho, velocidade,
-     * moldura e sincronização musical.
+     * Experiência AR física — MindAR + A-Frame
      */
 
     /* =====================================
@@ -27,11 +17,11 @@ document.addEventListener("DOMContentLoaded", () => {
         musica: "./animacao-espaco/musica/musica.mp3",
         marcador: "./target.mind",
 
-        segundosAntes: 2,
-        segundosDepois: 3,
+        segundosAntes: 3,
+        segundosDepois: 2,
 
         larguraAR: 0.85,
-        velocidadeVideo: 0.70,
+        velocidadeVideo: 1.00,
 
         corMoldura: "#153E54",
         espessuraMoldura: 0.025,
@@ -39,7 +29,6 @@ document.addEventListener("DOMContentLoaded", () => {
         duracaoEntrada: 3000,
         volume: 0.85,
 
-        // Estabilização experimental
         filterMinCF: 0.003,
         filterBeta: 0.05,
 
@@ -65,6 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const botaoRepetir = $("botao-repetir");
 
     const mensagem = $("mensagem-scanner");
+    const contagem = $("contagem-espaco");
     const textoErro = $("texto-erro");
 
     const percentagem = $("percentagem");
@@ -97,7 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let inicioAudio = 0;
 
     /* =====================================
-       4. MEDIÇÃO DE DESEMPENHO
+       4. DIAGNÓSTICO
     ===================================== */
 
     const metricas = {
@@ -707,6 +697,10 @@ document.addEventListener("DOMContentLoaded", () => {
     function cancelarSequencia() {
         ciclo++;
 
+        if (contagem) {
+            contagem.hidden = true;
+        }
+
         limparTemporizadores();
 
         pararVideo();
@@ -800,6 +794,40 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
+       CONTAGEM DE 3 SEGUNDOS
+    ===================================== */
+
+    function iniciarContagem(idCiclo) {
+        if (!contagem) return;
+
+        let numero = CONFIG.segundosAntes;
+
+        contagem.hidden = false;
+        contagem.textContent = numero;
+
+        function avancar() {
+            if (
+                idCiclo !== ciclo ||
+                estado !== "introducao"
+            ) {
+                contagem.hidden = true;
+                return;
+            }
+
+            numero--;
+
+            if (numero > 0) {
+                contagem.textContent = numero;
+                agendar(avancar, 1000);
+            } else {
+                contagem.hidden = true;
+            }
+        }
+
+        agendar(avancar, 1000);
+    }
+
+    /* =====================================
        15. INICIAR ANIMAÇÃO
     ===================================== */
 
@@ -812,6 +840,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         estado = "video";
+
+        if (contagem) {
+            contagem.hidden = true;
+        }
 
         try {
             video.pause();
@@ -832,16 +864,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
             await video.play();
 
-            if (idCiclo !== ciclo) {
+            if (
+                idCiclo !== ciclo ||
+                !marcadorVisivel
+            ) {
                 video.pause();
                 return;
             }
 
-            composicao.emit(
-                "aparecer",
-                {},
-                false
-            );
+            if (marcadorVisivel) {
+                composicao.emit("aparecer", {}, false);
+            }
 
             texturaVideo.needsUpdate = true;
 
@@ -927,25 +960,18 @@ document.addEventListener("DOMContentLoaded", () => {
     function perderMarcador() {
         marcadorVisivel = false;
 
-        /*
-         * Preserva o comportamento anterior:
-         * perdas breves não cancelam a música
-         * nem o vídeo em reprodução.
-         */
+        // Interromper imagem e som quando o alvo desaparece.
+        // Invalidar também os temporizadores do ciclo anterior.
+        cancelarSequencia();
+        repetirDepoisDeSair = false;
 
-        if (estado === "concluido") {
-            estado = "parado";
-            repetirDepoisDeSair = false;
-
-        } else if (estado === "parado") {
-            repetirDepoisDeSair = false;
+        if (botaoSom) {
+            botaoSom.hidden = true;
         }
 
-        if (estado === "parado") {
-            escreverMensagem(
-                "Aponta a câmara para o planeta ✦"
-            );
-        }
+        escreverMensagem(
+            "Marcador perdido. Mostra novamente o planeta ✦"
+        );
     }
 
     /* =====================================
@@ -969,10 +995,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         escreverMensagem(
             "Planeta reconhecido! " +
-            "A animação começa em 2 segundos ✦"
+            "A animação começa em 3 segundos ✦"
         );
 
         tocarMusica(idCiclo);
+        iniciarContagem(idCiclo);
 
         agendar(() => {
             iniciarVideo(idCiclo);
@@ -1000,7 +1027,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (textoErro) {
             textoErro.textContent =
                 falha?.message ||
-                "Não foi possível iniciar a experiência.";
+                "Não foi possível iniciar a experiência. Verifica a permissão da câmara no navegador.";
         }
 
         mostrarEcra(erro);
@@ -1074,9 +1101,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             /*
              * ETAPA 2 — Vídeo
-             *
-             * Sem fetch adicional apenas
-             * para verificar o MP4.
              */
 
             await medirEtapa(

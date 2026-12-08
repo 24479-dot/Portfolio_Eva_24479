@@ -17,23 +17,21 @@
         content="Experiência de realidade aumentada física de Eva Guedelha, ativada por um planeta impresso através da webcam."
     >
 
-    <title>Experiência AR Espaço | Eva Guedelha</title>
+    <title>Universo em Movimento | Eva Guedelha</title>
 
     <link rel="stylesheet" href="./style.css?v=62">
 
     <!-- JAVASCRIPT DA EXPERIÊNCIA AR -->
-    <script src="./script.js?v=81" defer></script>
+    <script src="./script.js?v=82" defer></script>
 
-    <!-- DIAGNÓSTICO TÉCNICO ATUALIZADO -->
+    <!-- DIAGNÓSTICO TÉCNICO -->
     <script src="./diagnostico.js?v=2" defer></script>
 
 </head>
 
 <body>
 
-    <!-- =====================================
-         1. ECRÃ INICIAL
-    ====================================== -->
+    <!-- 1. ECRÃ INICIAL -->
 
     <section
         id="ecra-inicio"
@@ -59,7 +57,7 @@
             </p>
 
             <h1 class="titulo-principal">
-                Experiência AR Espaço
+                Universo em Movimento
             </h1>
 
             <p class="descricao">
@@ -93,9 +91,7 @@
 
     </section>
 
-    <!-- =====================================
-         2. ECRÃ DE CARREGAMENTO
-    ====================================== -->
+    <!-- 2. ECRÃ DE CARREGAMENTO -->
 
     <section
         id="ecra-carregamento"
@@ -144,9 +140,7 @@
 
     </section>
 
-    <!-- =====================================
-         3. ECRÃ DE ERRO
-    ====================================== -->
+    <!-- 3. ECRÃ DE ERRO -->
 
     <section
         id="ecra-erro"
@@ -196,9 +190,7 @@
 
     </section>
 
-    <!-- =====================================
-         4. EXPERIÊNCIA MINDAR COM WEBCAM
-    ====================================== -->
+    <!-- 4. EXPERIÊNCIA MINDAR COM WEBCAM -->
 
     <section
         id="ecra-ar"
@@ -208,8 +200,6 @@
     >
 
         <div id="area-ar"></div>
-
-        <!-- CONTROLOS DA CÂMARA -->
 
         <div class="barra-scanner">
 
@@ -226,7 +216,15 @@
 
         </div>
 
-        <!-- MENSAGEM DE RECONHECIMENTO -->
+        <!-- CONTAGEM DECRESCENTE -->
+
+        <div
+            id="contagem-espaco"
+            class="contagem-espaco"
+            aria-live="polite"
+            aria-label="A animação começa dentro de"
+            hidden
+        >3</div>
 
         <p
             id="mensagem-scanner"
