@@ -2,842 +2,1132 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#203A58">
-<meta name="description" content="Estrela Viva — experiência de realidade aumentada digital de Eva Guedelha.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#203A58">
+    <meta name="description" content="Estrela Viva — experiência de realidade aumentada digital de Eva Guedelha.">
 
-<title>Estrela Viva | Eva Guedelha</title>
-<link rel="stylesheet" href="./projeto.css?v=13">
+    <title>Estrela Viva | Eva Guedelha</title>
+    <link rel="stylesheet" href="./projeto.css?v=13">
 
-<style>
-/* ACABAMENTO VISUAL — IMAGEM PRINCIPAL */
-.imagem-destaque.imagem-projeto-principal {
-    position: relative;
-    min-height: 440px;
-    padding: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    isolation: isolate;
-}
+    <style>
+        /* IMAGEM PRINCIPAL */
 
-.imagem-projeto-principal img {
-    display: block;
-    width: 100%;
-    max-height: 460px;
-    object-fit: contain;
-    object-position: center;
-    margin: auto;
-    border-radius: 14px;
-}
+        .imagem-destaque.imagem-projeto-principal {
+            position: relative;
+            min-height: 440px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            isolation: isolate;
+        }
 
-/* CRÉDITOS MUSICAIS */
-.credito-linha .credito-musica-ligacao {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    margin-top: 16px;
-    padding: 10px 16px;
-    border: 1px solid currentColor;
-    border-radius: 999px;
-    text-decoration: none;
-    transition: transform .2s ease, background-color .2s ease;
-}
+        .imagem-projeto-principal img {
+            display: block;
+            width: 100%;
+            max-height: 460px;
+            object-fit: contain;
+            object-position: center;
+            margin: auto;
+            border-radius: 14px;
+        }
 
-.credito-linha .credito-musica-ligacao:hover {
-    transform: translateY(-2px);
-    background: rgba(127, 169, 208, .10);
-}
+        /* CRÉDITOS MUSICAIS */
 
-.credito-musica-icone {
-    font-size: 21px;
-    line-height: 1;
-}
+        .credito-linha .credito-musica-ligacao {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 44px;
+            margin-top: 16px;
+            padding: 10px 16px;
+            border: 1px solid currentColor;
+            border-radius: 999px;
+            text-decoration: none;
+            transition:
+                transform .2s ease,
+                background-color .2s ease;
+        }
 
-@media (max-width: 700px) {
-    .imagem-destaque.imagem-projeto-principal {
-        min-height: 290px;
-        padding: 12px;
-    }
+        .credito-linha .credito-musica-ligacao:hover {
+            transform: translateY(-2px);
+            background: rgba(127, 169, 208, .10);
+        }
 
-    .imagem-projeto-principal img {
-        max-height: 390px;
-    }
+        .credito-musica-icone {
+            font-size: 21px;
+            line-height: 1;
+        }
 
-    .credito-linha .credito-musica-ligacao {
-        max-width: 100%;
-        white-space: normal;
-    }
-}
-</style>
+        @media (max-width: 700px) {
+            .imagem-destaque.imagem-projeto-principal {
+                min-height: 290px;
+                padding: 12px;
+            }
+
+            .imagem-projeto-principal img {
+                max-height: 390px;
+            }
+
+            .credito-linha .credito-musica-ligacao {
+                max-width: 100%;
+                white-space: normal;
+            }
+        }
+    </style>
 </head>
 
 <body class="pagina-estrela">
 
-<!-- MENU FIXO -->
-<header class="cabecalho" id="topo">
-    <nav class="menu menu-compacto"
-         aria-label="Navegação da Estrela Viva">
+    <!-- MENU FIXO -->
 
-        <a class="menu-principal"
-           href="../Portefolio/index.html#experiencias-ar">
-            Portefólio
-        </a>
+    <header class="cabecalho" id="topo">
+        <nav class="menu menu-compacto"
+             aria-label="Navegação da Estrela Viva">
 
-        <details class="menu-grupo">
-            <summary>
-                Experiência
-                <span class="seta-menu" aria-hidden="true">⌄</span>
-            </summary>
-            <div class="submenu">
-                <a href="#conceito">Conceito</a>
-                <a href="#demonstracao">Demonstração</a>
-                <a href="#instrucoes">Instruções</a>
-                <a href="#marcador">Marcador</a>
-                <a href="#sem-camara">Animação original</a>
-            </div>
-        </details>
+            <a class="menu-principal"
+               href="../Portefolio/index.html#experiencias-ar">
+                Portefólio
+            </a>
 
-        <details class="menu-grupo">
-            <summary>
-                Desenvolvimento
-                <span class="seta-menu" aria-hidden="true">⌄</span>
-            </summary>
-            <div class="submenu">
-                <a href="#processo">Processo criativo</a>
-                <a href="#ficha-tecnica">Ficha técnica</a>
-                <a href="#testes">Testes e desempenho</a>
-            </div>
-        </details>
+            <details class="menu-grupo">
+                <summary>
+                    Experiência
+                    <span class="seta-menu" aria-hidden="true">⌄</span>
+                </summary>
 
-        <details class="menu-grupo">
-            <summary>
-                Sobre
-                <span class="seta-menu" aria-hidden="true">⌄</span>
-            </summary>
-            <div class="submenu">
-                <a href="#reflexao">Reflexão</a>
-                <a href="#creditos">Créditos</a>
-                <a href="../AR-Espa%C3%A7o/projeto.html">
-                    Conhecer AR Espaço
-                </a>
-            </div>
-        </details>
-
-    </nav>
-</header>
-
-<main>
-
-    <!-- APRESENTAÇÃO -->
-    <section class="hero" id="inicio">
-        <div class="estrelas-decorativas" aria-hidden="true">
-            <span>✦</span>
-            <span>✧</span>
-            <span>✦</span>
-            <span>✧</span>
-        </div>
-
-        <div class="hero-conteudo">
-            <p class="sobretitulo">✦ EVA GUEDELHA ✦</p>
-            <p class="identificacao">
-                01 / REALIDADE AUMENTADA DIGITAL
-            </p>
-
-            <h1>Estrela <span>Viva</span></h1>
-
-            <p class="hero-descricao">
-                Uma ilustração, uma animação e uma nova forma
-                de explorar o meu universo criativo.
-            </p>
-
-            <div class="acoes-hero">
-                <a class="botao botao-claro" href="./ar.html">
-                    ✦ Iniciar experiência
-                </a>
-
-                <a class="botao botao-contorno" href="#conceito">
-                    Descobrir o projeto ↓
-                </a>
-            </div>
-        </div>
-
-        <div class="esfera" aria-hidden="true"></div>
-    </section>
-
-    <!-- 01 — CONCEITO -->
-    <section class="secao" id="conceito">
-        <div class="secao-topo">
-            <span class="numero">01 / CONCEITO</span>
-            <h2>Uma estrela que ganha vida</h2>
-        </div>
-
-        <div class="grelha-duas">
-            <div class="imagem-destaque imagem-projeto-principal">
-                <img
-                    src="../Portefolio/imagens/Eva%20Desenho.png"
-                    alt="Ilustração original de uma personagem numa estrela azul"
-                    loading="lazy"
-                >
-            </div>
-
-            <div class="texto-conceito">
-                <p>
-                    A <strong>Estrela Viva</strong> é uma experiência
-                    de realidade aumentada integrada no meu portefólio,
-                    criada a partir de uma ilustração original
-                    da minha autoria.
-                </p>
-
-                <p>
-                    Ao apontar a câmara do telemóvel para a estrela
-                    apresentada no ecrã, o visitante descobre uma
-                    animação que dá movimento à ilustração.
-                </p>
-
-                <p>
-                    O projeto combina desenho, animação e tecnologia,
-                    transformando uma imagem estática numa experiência
-                    interativa e numa forma diferente de conhecer
-                    o meu trabalho.
-                </p>
-
-                <a class="botao botao-azul" href="./ar.html">
-                    ✦ Explorar Estrela Viva
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- 02 — DEMONSTRAÇÃO -->
-    <section class="secao secao-suave" id="demonstracao">
-        <div class="secao-topo">
-            <span class="numero">02 / DEMONSTRAÇÃO</span>
-            <h2>A experiência em funcionamento</h2>
-
-            <p>
-                Descobre como a estrela ganha vida através
-                da realidade aumentada. Este vídeo mostra
-                a experiência real a funcionar no telemóvel,
-                desde o reconhecimento da imagem até à animação.
-            </p>
-        </div>
-
-        <div class="video-cartao video-demonstracao">
-            <video
-                controls
-                playsinline
-                preload="metadata"
-                aria-label="Demonstração da Estrela Viva no telemóvel">
-                <source
-                    src="./material%20do%20processo/video%20da%20ar%20a%20dar.mp4"
-                    type="video/mp4"
-                >
-                O teu navegador não suporta este vídeo.
-            </video>
-        </div>
-
-        <p class="legenda-simples">
-            Demonstração de aproximadamente 28 segundos,
-            gravada durante a utilização da Estrela Viva.
-        </p>
-    </section>
-
-    <!-- 03 — INSTRUÇÕES -->
-    <section class="secao" id="instrucoes">
-        <div class="secao-topo">
-            <span class="numero">03 / INSTRUÇÕES</span>
-            <h2>Como utilizar</h2>
-        </div>
-
-        <ol class="passos">
-            <li>
-                <span class="passo-numero">01</span>
-                <div>
-                    <h3>Abre o portefólio</h3>
-                    <p>
-                        No computador, abre o meu portefólio
-                        e encontra a estrela.
-                    </p>
+                <div class="submenu">
+                    <a href="#conceito">Conceito</a>
+                    <a href="#demonstracao">Demonstração</a>
+                    <a href="#instrucoes">Instruções</a>
+                    <a href="#marcador">Marcador</a>
+                    <a href="#sem-camara">Animação original</a>
                 </div>
-            </li>
+            </details>
 
-            <li>
-                <span class="passo-numero">02</span>
-                <div>
-                    <h3>Inicia a experiência</h3>
-                    <p>
-                        No telemóvel, abre a página Estrela Viva
-                        e clica em «Iniciar experiência».
-                    </p>
+            <details class="menu-grupo">
+                <summary>
+                    Desenvolvimento
+                    <span class="seta-menu" aria-hidden="true">⌄</span>
+                </summary>
+
+                <div class="submenu">
+                    <a href="#processo">Processo criativo</a>
+                    <a href="#ficha-tecnica">Ficha técnica</a>
+                    <a href="#testes">Testes e desempenho</a>
                 </div>
-            </li>
+            </details>
 
-            <li>
-                <span class="passo-numero">03</span>
-                <div>
-                    <h3>Autoriza a câmara</h3>
-                    <p>
-                        Quando o navegador pedir, permite
-                        o acesso à câmara do telemóvel.
-                    </p>
+            <details class="menu-grupo">
+                <summary>
+                    Sobre
+                    <span class="seta-menu" aria-hidden="true">⌄</span>
+                </summary>
+
+                <div class="submenu">
+                    <a href="#reflexao">Reflexão</a>
+                    <a href="#creditos">Créditos</a>
+                    <a href="../AR-Espa%C3%A7o/projeto.html">
+                        Conhecer AR Espaço
+                    </a>
                 </div>
-            </li>
+            </details>
 
-            <li>
-                <span class="passo-numero">04</span>
-                <div>
-                    <h3>Aponta para a estrela</h3>
-                    <p>
-                        Aponta a câmara para a estrela apresentada
-                        no ecrã do computador.
-                    </p>
-                </div>
-            </li>
+        </nav>
+    </header>
 
-            <li>
-                <span class="passo-numero">05</span>
-                <div>
-                    <h3>Descobre a animação</h3>
-                    <p>
-                        Mantém a câmara estável, aguarda pelo
-                        reconhecimento e observa a estrela ganhar vida.
-                    </p>
-                </div>
-            </li>
-        </ol>
+    <main>
 
-        <div class="nota">
-            <strong>✦ Uma pequena dica</strong>
-            <p>
-                Para um melhor resultado, mantém a estrela totalmente
-                visível, evita reflexos no ecrã e utiliza uma boa iluminação.
-            </p>
-        </div>
-    </section>
+        <!-- APRESENTAÇÃO -->
 
-    <!-- 04 — MARCADOR -->
-    <section class="secao secao-suave" id="marcador">
-        <div class="secao-topo">
-            <span class="numero">04 / MARCADOR</span>
-            <h2>A imagem que ativa a experiência</h2>
-        </div>
+        <section class="hero" id="inicio">
 
-        <div class="grelha-duas">
-            <div class="imagem-destaque">
-                <img
-                    src="../Portefolio/imagens/Eva%20Desenho.png"
-                    alt="Marcador visual da Estrela Viva"
-                    loading="lazy"
-                >
+            <div class="estrelas-decorativas" aria-hidden="true">
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
             </div>
 
-            <div class="texto-conceito">
-                <p>
-                    A experiência utiliza a tecnologia MindAR para
-                    reconhecer uma imagem através da câmara.
+            <div class="hero-conteudo">
+
+                <p class="sobretitulo">✦ EVA GUEDELHA ✦</p>
+
+                <p class="identificacao">
+                    01 / REALIDADE AUMENTADA DIGITAL
                 </p>
 
-                <p>
-                    A estrela funciona como o elemento que ativa a
-                    experiência, estabelecendo uma ligação entre a
-                    ilustração e a animação digital.
+                <h1>Estrela <span>Viva</span></h1>
+
+                <p class="hero-descricao">
+                    Uma ilustração, uma animação e uma nova forma
+                    de explorar o meu universo criativo.
                 </p>
 
-                <p>
-                    Podes visualizar ou descarregar a imagem em
-                    formato PDF para experimentar a realidade aumentada.
-                </p>
+                <div class="acoes-hero">
 
-                <a class="botao botao-azul"
-                   href="./material%20do%20processo/Imagem%20da%20estrela%20.pdf"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    ✦ Ver ou descarregar PDF
-                </a>
+                    <a class="botao botao-claro"
+                       href="./ar.html">
+                        ✦ Iniciar experiência
+                    </a>
+
+                    <a class="botao botao-contorno"
+                       href="#conceito">
+                        Descobrir o projeto ↓
+                    </a>
+
+                </div>
             </div>
-        </div>
-    </section>
 
-    <!-- 05 — ANIMAÇÃO ORIGINAL -->
-    <section class="secao" id="sem-camara">
-        <div class="secao-topo">
-            <span class="numero">05 / ANIMAÇÃO ORIGINAL</span>
-            <h2>Experiência sem câmara</h2>
-            <p>
-                Queres conhecer a animação sem utilizar a câmara?
-                Aqui podes assistir ao vídeo original da Estrela Viva,
-                acompanhado de música.
-            </p>
-        </div>
+            <div class="esfera" aria-hidden="true"></div>
+        </section>
 
-        <div class="video-cartao">
-            <video
-                class="video-projeto"
-                controls
-                playsinline
-                preload="metadata"
-                aria-label="Animação original da Estrela Viva">
-                <source
-                    src="./material%20do%20processo/AR_Estrela_animacao_com_musica.mp4"
-                    type="video/mp4"
-                >
-                O teu navegador não suporta este vídeo.
-            </video>
-        </div>
+        <!-- 01 — CONCEITO -->
 
-        <div class="legenda-video">
-            <div>
-                <strong>Estrela Viva — Animação original</strong>
-                <p>Ilustração e animação de Eva Guedelha.</p>
+        <section class="secao" id="conceito">
+
+            <div class="secao-topo">
+                <span class="numero">01 / CONCEITO</span>
+                <h2>Uma estrela que ganha vida</h2>
             </div>
-            <span>00:10 · 25 FPS · Full HD</span>
-        </div>
-    </section>
 
-    <!-- 06 — PROCESSO CRIATIVO -->
-    <section class="secao secao-suave" id="processo">
-        <div class="secao-topo">
-            <span class="numero">06 / PROCESSO CRIATIVO</span>
-            <h2>Do desenho à realidade aumentada</h2>
-            <p>
-                Conhece as etapas que deram forma à Estrela Viva,
-                desde o planeamento inicial até à animação e à sua
-                integração em realidade aumentada.
-            </p>
-        </div>
+            <div class="grelha-duas">
 
-        <div class="grelha-etapas">
-            <article class="etapa">
-                <div class="imagem-processo">
+                <div class="imagem-destaque imagem-projeto-principal">
+
                     <img
-                        src="./material%20do%20processo/storyboard%20ar%20estrela.png"
-                        alt="Storyboard da animação"
+                        src="../Portefolio/imagens/Eva%20Desenho.png"
+                        alt="Ilustração original de uma personagem numa estrela azul"
                         loading="lazy"
                     >
+
                 </div>
 
-                <div class="etapa-conteudo">
-                    <span class="numero">ETAPA 01</span>
-                    <h3>Conceito e storyboard</h3>
+                <div class="texto-conceito">
+
                     <p>
-                        O storyboard permitiu organizar os principais
-                        momentos da animação, definindo como a estrela
-                        e os elementos gráficos iriam ganhar movimento.
+                        A <strong>Estrela Viva</strong>
+                        é uma experiência de realidade aumentada
+                        integrada no meu portefólio,
+                        criada a partir de uma ilustração original
+                        da minha autoria.
                     </p>
-                </div>
-            </article>
 
-            <article class="etapa">
-                <div class="imagem-processo">
-                    <img
-                        src="./material%20do%20processo/processo%20animacao%20estrela.png"
-                        alt="Processo de animação no After Effects"
-                        loading="lazy"
-                    >
-                </div>
-
-                <div class="etapa-conteudo">
-                    <span class="numero">ETAPA 02</span>
-                    <h3>Criação e animação</h3>
                     <p>
-                        No Adobe After Effects, organizei as ilustrações
-                        em camadas e trabalhei o movimento dos elementos
-                        para dar vida à composição.
+                        Ao apontar a câmara do telemóvel para a estrela
+                        apresentada no ecrã, o visitante descobre uma
+                        animação que dá movimento à ilustração.
                     </p>
-                </div>
-            </article>
-        </div>
 
-        <article class="etapa etapa-ar">
-            <div class="etapa-conteudo etapa-ar-intro">
-                <span class="numero">ETAPA 03</span>
-                <h3>Integração em realidade aumentada</h3>
+                    <p>
+                        O projeto combina desenho, animação e tecnologia,
+                        transformando uma imagem estática numa experiência
+                        interativa e numa forma diferente de conhecer
+                        o meu trabalho.
+                    </p>
+
+                    <a class="botao botao-azul"
+                       href="./ar.html">
+                        ✦ Explorar Estrela Viva
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 — DEMONSTRAÇÃO -->
+
+        <section class="secao secao-suave"
+                 id="demonstracao">
+
+            <div class="secao-topo">
+
+                <span class="numero">
+                    02 / DEMONSTRAÇÃO
+                </span>
+
+                <h2>A experiência em funcionamento</h2>
+
                 <p>
-                    Depois de finalizar a animação, integrei o vídeo
-                    no MindAR e associei-o ao marcador da estrela.
-                    Durante os testes, ajustei o tamanho, a estabilidade
-                    e o reconhecimento da imagem para melhorar a
-                    experiência no telemóvel.
+                    Descobre como a estrela ganha vida através da
+                    realidade aumentada. Este vídeo mostra a experiência
+                    real a funcionar no telemóvel, desde o reconhecimento
+                    da imagem até à animação.
+                </p>
+
+            </div>
+
+            <div class="video-cartao video-demonstracao">
+
+                <video
+                    controls
+                    playsinline
+                    preload="metadata"
+                    aria-label="Demonstração da Estrela Viva no telemóvel"
+                >
+
+                    <source
+                        src="./material%20do%20processo/video%20da%20ar%20a%20dar.mp4"
+                        type="video/mp4"
+                    >
+
+                    O teu navegador não suporta este vídeo.
+
+                </video>
+            </div>
+
+            <p class="legenda-simples">
+                Demonstração de aproximadamente 28 segundos,
+                gravada durante a utilização da Estrela Viva.
+            </p>
+
+        </section>
+
+        <!-- 03 — INSTRUÇÕES -->
+
+        <section class="secao" id="instrucoes">
+
+            <div class="secao-topo">
+                <span class="numero">03 / INSTRUÇÕES</span>
+                <h2>Como utilizar</h2>
+            </div>
+
+            <ol class="passos">
+
+                <li>
+                    <span class="passo-numero">01</span>
+
+                    <div>
+                        <h3>Abre o portefólio</h3>
+
+                        <p>
+                            No computador, abre o meu portefólio
+                            e encontra a estrela.
+                        </p>
+                    </div>
+                </li>
+
+                <li>
+                    <span class="passo-numero">02</span>
+
+                    <div>
+                        <h3>Inicia a experiência</h3>
+
+                        <p>
+                            No telemóvel, abre a página Estrela Viva
+                            e clica em «Iniciar experiência».
+                        </p>
+                    </div>
+                </li>
+
+                <li>
+                    <span class="passo-numero">03</span>
+
+                    <div>
+                        <h3>Autoriza a câmara</h3>
+
+                        <p>
+                            Quando o navegador pedir, permite
+                            o acesso à câmara do telemóvel.
+                        </p>
+                    </div>
+                </li>
+
+                <li>
+                    <span class="passo-numero">04</span>
+
+                    <div>
+                        <h3>Aponta para a estrela</h3>
+
+                        <p>
+                            Aponta a câmara para a estrela apresentada
+                            no ecrã do computador.
+                        </p>
+                    </div>
+                </li>
+
+                <li>
+                    <span class="passo-numero">05</span>
+
+                    <div>
+                        <h3>Descobre a animação</h3>
+
+                        <p>
+                            Mantém a câmara estável, aguarda pelo
+                            reconhecimento e observa a estrela ganhar vida.
+                        </p>
+                    </div>
+                </li>
+
+            </ol>
+
+            <div class="nota">
+                <strong>✦ Uma pequena dica</strong>
+
+                <p>
+                    Para um melhor resultado, mantém a estrela
+                    totalmente visível, evita reflexos no ecrã
+                    e utiliza uma boa iluminação.
                 </p>
             </div>
 
-            <div class="ar-showcase-grid">
-                <div class="ar-showcase-card">
-                    <div class="ar-showcase-media">
+        </section>
+
+        <!-- 04 — MARCADOR -->
+
+        <section class="secao secao-suave"
+                 id="marcador">
+
+            <div class="secao-topo">
+                <span class="numero">04 / MARCADOR</span>
+                <h2>A imagem que ativa a experiência</h2>
+            </div>
+
+            <div class="grelha-duas">
+
+                <div class="imagem-destaque">
+
+                    <img
+                        src="../Portefolio/imagens/Eva%20Desenho.png"
+                        alt="Marcador visual da Estrela Viva"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="texto-conceito">
+
+                    <p>
+                        A experiência utiliza a tecnologia MindAR para
+                        reconhecer uma imagem através da câmara.
+                    </p>
+
+                    <p>
+                        A estrela funciona como o elemento que ativa a
+                        experiência, estabelecendo uma ligação entre a
+                        ilustração e a animação digital.
+                    </p>
+
+                    <p>
+                        Podes visualizar ou descarregar a imagem em
+                        formato PDF para experimentar a realidade aumentada.
+                    </p>
+
+                    <a
+                        class="botao botao-azul"
+                        href="./material%20do%20processo/Imagem%20da%20estrela%20.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        ✦ Ver ou descarregar PDF
+                    </a>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 05 — ANIMAÇÃO ORIGINAL -->
+
+        <section class="secao" id="sem-camara">
+
+            <div class="secao-topo">
+
+                <span class="numero">
+                    05 / ANIMAÇÃO ORIGINAL
+                </span>
+
+                <h2>Experiência sem câmara</h2>
+
+                <p>
+                    Queres conhecer a animação sem utilizar a câmara?
+                    Aqui podes assistir ao vídeo original da Estrela Viva,
+                    acompanhado de música.
+                </p>
+
+            </div>
+
+            <div class="video-cartao">
+
+                <video
+                    class="video-projeto"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    aria-label="Animação original da Estrela Viva"
+                >
+
+                    <source
+                        src="./material%20do%20processo/AR_Estrela_animacao_com_musica.mp4"
+                        type="video/mp4"
+                    >
+
+                    O teu navegador não suporta este vídeo.
+
+                </video>
+            </div>
+
+            <div class="legenda-video">
+
+                <div>
+                    <strong>
+                        Estrela Viva — Animação original
+                    </strong>
+
+                    <p>
+                        Ilustração e animação de Eva Guedelha.
+                    </p>
+                </div>
+
+                <span>00:10 · 25 FPS · Full HD</span>
+
+            </div>
+
+        </section>
+
+        <!-- 06 — PROCESSO CRIATIVO -->
+
+        <section class="secao secao-suave"
+                 id="processo">
+
+            <div class="secao-topo">
+
+                <span class="numero">
+                    06 / PROCESSO CRIATIVO
+                </span>
+
+                <h2>Do desenho à realidade aumentada</h2>
+
+                <p>
+                    Conhece as etapas que deram forma à Estrela Viva,
+                    desde o planeamento inicial até à animação e à sua
+                    integração em realidade aumentada.
+                </p>
+
+            </div>
+
+            <div class="grelha-etapas">
+
+                <!-- ETAPA 01 -->
+
+                <article class="etapa">
+
+                    <div class="imagem-processo">
+
                         <img
-                            src="./material%20do%20processo/Ar%20a%20funcionar%20.jpeg"
-                            alt="Estrela Viva em funcionamento no telemóvel"
+                            src="./material%20do%20processo/storyboard%20ar%20estrela.png"
+                            alt="Storyboard da animação"
                             loading="lazy"
                         >
+
                     </div>
 
-                    <div class="ar-showcase-content">
-                        <span class="numero">REGISTO 01</span>
-                        <h4>A experiência no telemóvel</h4>
+                    <div class="etapa-conteudo">
+
+                        <span class="numero">ETAPA 01</span>
+
+                        <h3>Conceito e storyboard</h3>
+
                         <p>
-                            Captura da estrela reconhecida pela câmara,
-                            com a animação integrada sobre o marcador.
+                            O storyboard permitiu organizar os principais
+                            momentos da animação, definindo como a estrela
+                            e os elementos gráficos iriam ganhar movimento.
                         </p>
+
                     </div>
+
+                </article>
+
+                <!-- ETAPA 02 -->
+
+                <article class="etapa">
+
+                    <div class="imagem-processo">
+
+                        <img
+                            src="./material%20do%20processo/processo%20animacao%20estrela.png"
+                            alt="Processo de animação no After Effects"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="etapa-conteudo">
+
+                        <span class="numero">ETAPA 02</span>
+
+                        <h3>Criação e animação</h3>
+
+                        <p>
+                            No Adobe After Effects, organizei as
+                            ilustrações em camadas e trabalhei o movimento
+                            dos elementos para dar vida à composição.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- ETAPA 03 -->
+
+            <article class="etapa etapa-ar">
+
+                <div class="etapa-conteudo etapa-ar-intro">
+
+                    <span class="numero">ETAPA 03</span>
+
+                    <h3>Integração em realidade aumentada</h3>
+
+                    <p>
+                        Depois de finalizar a animação, integrei o vídeo
+                        no MindAR e associei-o ao marcador da estrela.
+                        Durante os testes, ajustei o tamanho, a estabilidade
+                        e o reconhecimento da imagem para melhorar a
+                        experiência no telemóvel.
+                    </p>
+
                 </div>
 
-                <div class="ar-showcase-card">
-                    <div class="ar-showcase-media">
-                        <video
-                            controls
-                            playsinline
-                            preload="metadata"
-                            aria-label="Vídeo real da experiência AR">
-                            <source
-                                src="./material%20do%20processo/video%20da%20ar%20a%20dar.mp4"
-                                type="video/mp4"
+                <div class="ar-showcase-grid">
+
+                    <!-- REGISTO 01 -->
+
+                    <div class="ar-showcase-card">
+
+                        <div class="ar-showcase-media">
+
+                            <img
+                                src="./material%20do%20processo/Ar%20a%20funcionar%20.jpeg"
+                                alt="Estrela Viva em funcionamento no telemóvel"
+                                loading="lazy"
                             >
-                            O teu navegador não suporta este vídeo.
-                        </video>
+
+                        </div>
+
+                        <div class="ar-showcase-content">
+
+                            <span class="numero">
+                                REGISTO 01
+                            </span>
+
+                            <h4>A experiência no telemóvel</h4>
+
+                            <p>
+                                Captura da estrela reconhecida pela câmara,
+                                com a animação integrada sobre o marcador.
+                            </p>
+
+                        </div>
                     </div>
 
-                    <div class="ar-showcase-content">
-                        <span class="numero">REGISTO 02</span>
-                        <h4>A animação em funcionamento</h4>
+                    <!-- REGISTO 02 -->
+
+                    <div class="ar-showcase-card">
+
+                        <div class="ar-showcase-media">
+
+                            <video
+                                controls
+                                playsinline
+                                preload="metadata"
+                                aria-label="Vídeo real da experiência AR"
+                            >
+
+                                <source
+                                    src="./material%20do%20processo/video%20da%20ar%20a%20dar.mp4"
+                                    type="video/mp4"
+                                >
+
+                                O teu navegador não suporta este vídeo.
+
+                            </video>
+
+                        </div>
+
+                        <div class="ar-showcase-content">
+
+                            <span class="numero">
+                                REGISTO 02
+                            </span>
+
+                            <h4>A animação em funcionamento</h4>
+
+                            <p>
+                                Gravação real do reconhecimento do marcador
+                                e da reprodução da animação no telemóvel.
+                            </p>
+
+                        </div>
+                    </div>
+
+                </div>
+            </article>
+        </section>
+
+        <!-- 07 — FICHA TÉCNICA -->
+
+        <section class="secao" id="ficha-tecnica">
+
+            <div class="secao-topo">
+
+                <span class="numero">
+                    07 / FICHA TÉCNICA
+                </span>
+
+                <h2>Informação técnica</h2>
+
+                <p>
+                    Características da experiência e resultados
+                    dos testes realizados em 6 de dezembro de 2026.
+                </p>
+
+            </div>
+
+            <div class="ficha-tecnica">
+
+                <dl>
+                    <div><dt>Projeto</dt><dd>Estrela Viva</dd></div>
+                    <div><dt>Autora</dt><dd>Eva Guedelha</dd></div>
+                    <div><dt>Unidade curricular</dt><dd>Produção Multimédia</dd></div>
+                    <div><dt>Ano letivo</dt><dd>2026/2027</dd></div>
+                    <div><dt>Tecnologias de AR</dt><dd>MindAR e A-Frame</dd></div>
+                    <div><dt>Linguagens</dt><dd>HTML, CSS e JavaScript</dd></div>
+                    <div><dt>Reconhecimento</dt><dd>Image tracking</dd></div>
+                    <div><dt>Marcador</dt><dd>Ilustração original da estrela</dd></div>
+                    <div><dt>Software de animação</dt><dd>Adobe After Effects</dd></div>
+                    <div><dt>Formato utilizado na AR</dt><dd>MP4 como textura 3D</dd></div>
+                    <div><dt>Versão sem câmara</dt><dd>MP4 com áudio incorporado</dd></div>
+                    <div><dt>Resolução da versão sem câmara</dt><dd>1920 × 1080 píxeis</dd></div>
+                    <div><dt>Duração da animação</dt><dd>10 segundos</dd></div>
+                    <div><dt>FPS nominais do vídeo</dt><dd>25 FPS</dd></div>
+                    <div><dt>Sincronização musical</dt><dd>3 segundos antes e depois do vídeo</dd></div>
+                    <div><dt>Dispositivo principal</dt><dd>Telemóvel com câmara</dd></div>
+                    <div><dt>Dispositivo testado</dt><dd>Android; modelo a confirmar</dd></div>
+                    <div><dt>Navegador testado</dt><dd>Chrome 158 para Android</dd></div>
+                    <div><dt>Resolução CSS</dt><dd>360 × 780 píxeis</dd></div>
+                    <div><dt>Arranque da câmara</dt><dd>3,60 s / 7,98 s / 4,85 s</dd></div>
+                    <div><dt>Primeiro fotograma após reconhecimento</dt><dd>3,05 s / 3,19 s / 3,39 s</dd></div>
+                    <div><dt>FPS aproximados do navegador</dt><dd>33,4 / 28,2 / 16,3 FPS</dd></div>
+                    <div><dt>FPS medidos do MP4 no compositor</dt><dd>4,7 e 2,4 FPS — preliminares</dd></div>
+                    <div><dt>FPS efetivos na textura 3D</dt><dd>Não medidos diretamente</dd></div>
+                    <div><dt>Reconhecimento do marcador</dt><dd>1 reconhecimento e 1 perda por teste</dd></div>
+                    <div><dt>MP4 no terceiro teste</dt><dd>15,90 MB — vídeo original</dd></div>
+                    <div><dt>Recursos locais contabilizados</dt><dd>17,31 MB</dd></div>
+                    <div><dt>Transferência observável no terceiro teste</dt><dd>11,64 MB — valor parcial</dd></div>
+                    <div><dt>Peso total exato da página</dt><dd>Não determinado</dd></div>
+                    <div><dt>Erros registados</dt><dd>Nenhum nos três testes</dd></div>
+
+                    <div>
+                        <dt>Estado da otimização</dt>
+                        <dd>
+                            Vídeo otimizado preparado;
+                            desempenho ainda por confirmar
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+
+            <p class="legenda-simples">
+                Os FPS do compositor não medem diretamente a textura 3D.
+                Os valores de transferência não representam
+                necessariamente o peso total da página.
+            </p>
+
+        </section>
+
+        <!-- 08 — TESTES E DESEMPENHO -->
+
+        <section class="secao secao-suave" id="testes">
+
+            <div class="secao-topo">
+
+                <span class="numero">
+                    08 / TESTES E DESEMPENHO
+                </span>
+
+                <h2>A experiência em teste</h2>
+
+                <p>
+                    Realizei três sessões de diagnóstico num telemóvel
+                    Android com Chrome 158 para analisar os tempos
+                    de resposta, o reconhecimento e a reprodução
+                    da animação.
+                </p>
+
+            </div>
+
+            <div class="grelha-etapas">
+
+                <article class="etapa">
+
+                    <div class="etapa-conteudo">
+
+                        <span class="numero">
+                            ARRANQUE DA CÂMARA
+                        </span>
+
+                        <h3>3,60 a 7,98 segundos</h3>
+
                         <p>
-                            Gravação real do reconhecimento do marcador
-                            e da reprodução da animação no telemóvel.
+                            Os tempos variaram entre as três
+                            sessões de teste.
                         </p>
+
                     </div>
-                </div>
+                </article>
+
+                <article class="etapa">
+
+                    <div class="etapa-conteudo">
+
+                        <span class="numero">
+                            PRIMEIRO FOTOGRAMA
+                        </span>
+
+                        <h3>3,05 a 3,39 segundos</h3>
+
+                        <p>
+                            Tempo após o reconhecimento,
+                            incluindo a espera inicial de três
+                            segundos configurada.
+                        </p>
+
+                    </div>
+                </article>
+
+                <article class="etapa">
+
+                    <div class="etapa-conteudo">
+
+                        <span class="numero">
+                            REPRODUÇÃO DO MP4
+                        </span>
+
+                        <h3>4,7 e 2,4 FPS</h3>
+
+                        <p>
+                            Valores preliminares do compositor.
+                            No terceiro teste, a animação apresentou
+                            lentidão e saltos.
+                        </p>
+
+                    </div>
+                </article>
+
+                <article class="etapa">
+
+                    <div class="etapa-conteudo">
+
+                        <span class="numero">
+                            RECURSOS LOCAIS
+                        </span>
+
+                        <h3>17,31 MB</h3>
+
+                        <p>
+                            Soma dos recursos locais contabilizados
+                            no terceiro teste, ainda com o vídeo original.
+                        </p>
+
+                    </div>
+                </article>
+
             </div>
-        </article>
-    </section>
 
-    <!-- 07 — FICHA TÉCNICA -->
-    <section class="secao" id="ficha-tecnica">
-        <div class="secao-topo">
-            <span class="numero">07 / FICHA TÉCNICA</span>
-            <h2>Informação técnica</h2>
-            <p>
-                Configuração atual e resultados do diagnóstico
-                de 8 de dezembro de 2026, após a otimização do vídeo.
-            </p>
-        </div>
+            <div class="nota">
 
-        <div class="ficha-tecnica">
-            <dl>
-                <div><dt>Projeto</dt><dd>Estrela Viva</dd></div>
-                <div><dt>Autora</dt><dd>Eva Guedelha</dd></div>
-                <div><dt>Unidade curricular</dt><dd>Produção Multimédia</dd></div>
-                <div><dt>Ano letivo</dt><dd>2026/2027</dd></div>
-                <div><dt>Tipo</dt><dd>Realidade aumentada digital</dd></div>
-                <div><dt>Dispositivo principal</dt><dd>Telemóvel com câmara</dd></div>
-                <div><dt>Marcador</dt><dd>Ilustração da estrela no ecrã</dd></div>
-                <div><dt>Bibliotecas AR</dt><dd>MindAR 1.2.5 / A-Frame 1.5.0</dd></div>
-                <div><dt>Seguimento</dt><dd>Image tracking</dd></div>
-                <div><dt>Linguagens</dt><dd>HTML, CSS e JavaScript</dd></div>
-                <div><dt>Software de animação</dt><dd>Adobe After Effects</dd></div>
-                <div><dt>Formato</dt><dd>MP4 como textura 3D + MP3 separado</dd></div>
-                <div><dt>Versão sem câmara</dt><dd>MP4 com música incorporada</dd></div>
-                <div><dt>Resolução do vídeo sem câmara</dt><dd>1920 × 1080 píxeis</dd></div>
-                <div><dt>Duração nominal da animação</dt><dd>10 segundos</dd></div>
-                <div><dt>FPS nominais do vídeo</dt><dd>25 FPS</dd></div>
-                <div><dt>Contagem antes do vídeo</dt><dd>3 segundos</dd></div>
-                <div><dt>Música depois do vídeo</dt><dd>3 segundos</dd></div>
-                <div><dt>Largura AR</dt><dd>0,95</dd></div>
-                <div><dt>Volume</dt><dd>0,85</dd></div>
-                <div><dt>filterMinCF</dt><dd>0,001</dd></div>
-                <div><dt>filterBeta</dt><dd>0,09</dd></div>
-                <div><dt>warmupTolerance</dt><dd>8</dd></div>
-                <div><dt>missTolerance</dt><dd>18</dd></div>
-                <div><dt>maxTrack</dt><dd>1</dd></div>
-                <div><dt>Ambiente do diagnóstico mais recente</dt><dd>Android / Chrome 158 / 360 × 780 píxeis</dd></div>
-                <div><dt>Data do diagnóstico</dt><dd>08/12/2026, 09h14</dd></div>
-                <div><dt>Arranque da câmara</dt><dd>6,71 s — sessão medida</dd></div>
-                <div><dt>Primeiro fotograma após reconhecimento</dt><dd>3,07 s — inclui contagem de 3 s</dd></div>
-                <div><dt>FPS do navegador</dt><dd>31,0</dd></div>
-                <div><dt>FPS do vídeo no compositor</dt><dd>12,1 — não são FPS da textura 3D</dd></div>
-                <div><dt>Reconhecimentos / perdas</dt><dd>1 / 1</dd></div>
-                <div><dt>Tamanho do MP4 otimizado</dt><dd>1,30 MB</dd></div>
-                <div><dt>Música MP3</dt><dd>1,32 MB</dd></div>
-                <div><dt>Marcador MindAR</dt><dd>0,08 MB</dd></div>
-                <div><dt>Recursos locais conhecidos</dt><dd>2,70 MB</dd></div>
-                <div><dt>Transferência observável</dt><dd>2,97 MB</dd></div>
-                <div><dt>Peso total exato da página</dt><dd>Não determinado</dd></div>
-                <div><dt>Erros registados</dt><dd>0</dd></div>
-                <div><dt>Resultado funcional</dt><dd>Reconhecimento, perda, reinício e reprodução visual verificados</dd></div>
-            </dl>
-        </div>
+                <strong>✦ Avaliação e melhoria</strong>
 
-        <p class="legenda-simples">
-            Os FPS do compositor não medem diretamente a textura 3D.
-            A transferência observada não representa necessariamente
-            o peso total da página na primeira visita.
+                <p>
+                    Os testes confirmaram o reconhecimento e a perda
+                    do marcador, mas identificaram dificuldades de fluidez.
+                    Foi preparada uma versão mais leve do MP4,
+                    cuja eficácia necessita de validação
+                    na experiência publicada.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- 09 — REFLEXÃO CONCEPTUAL -->
+
+        <section class="secao" id="reflexao">
+
+            <div class="secao-topo">
+
+                <span class="numero">
+                    09 / REFLEXÃO CONCEPTUAL
+                </span>
+
+                <h2>Mais do que uma ilustração</h2>
+
+            </div>
+
+            <blockquote class="citacao">
+                Quando a imagem deixa de ser apenas imagem.
+            </blockquote>
+
+            <div class="texto-reflexao">
+
+                <p>
+                    A Estrela Viva nasceu da vontade de dar uma nova
+                    dimensão às minhas ilustrações. Em vez de apresentar
+                    apenas uma imagem ou um vídeo, quis criar uma
+                    experiência que convidasse o visitante a descobrir
+                    algo por si próprio.
+                </p>
+
+                <p>
+                    A realidade aumentada torna essa descoberta possível.
+                    Ao reconhecer a estrela através da câmara,
+                    a animação surge associada ao desenho, criando
+                    uma ligação entre o mundo real e o conteúdo digital.
+                </p>
+
+                <p>
+                    O mais interessante desta experiência é a participação
+                    do visitante: é a sua ação que permite revelar a
+                    animação. A estrela deixa de ser apenas um elemento
+                    decorativo e passa a ser o ponto de partida
+                    para uma descoberta visual.
+                </p>
+
+                <p>
+                    Este projeto permitiu-me explorar novas possibilidades
+                    para o meu trabalho, aproximando a ilustração da
+                    animação e da interação. Os testes também me mostraram
+                    a importância de equilibrar a qualidade visual
+                    com o desempenho nos dispositivos móveis.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- 10 — CRÉDITOS -->
+
+        <section class="secao secao-suave" id="creditos">
+
+            <div class="secao-topo">
+
+                <span class="numero">
+                    10 / CRÉDITOS E REFERÊNCIAS
+                </span>
+
+                <h2>Ferramentas e referências</h2>
+
+            </div>
+
+            <div class="creditos">
+
+                <div class="credito-linha">
+
+                    <h3>Autoria do projeto</h3>
+
+                    <p>
+                        Eva Guedelha — conceção, ilustração,
+                        animação e integração da experiência.
+                    </p>
+
+                </div>
+
+                <div class="credito-linha">
+
+                    <h3>Ilustrações e elementos gráficos</h3>
+
+                    <p>
+                        As ilustrações e os elementos gráficos originais
+                        deste projeto foram desenhados por mim.
+                    </p>
+
+                </div>
+
+                <div class="credito-linha">
+
+                    <h3>Software de animação</h3>
+
+                    <p>Adobe After Effects.</p>
+
+                </div>
+
+                <div class="credito-linha">
+
+                    <h3>Realidade aumentada</h3>
+
+                    <p>MindAR e A-Frame.</p>
+
+                    <a
+                        href="https://hiukim.github.io/mind-ar-js-doc/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Documentação MindAR
+                    </a>
+
+                    <a
+                        href="https://aframe.io/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Documentação A-Frame
+                    </a>
+
+                </div>
+
+                <div class="credito-linha">
+
+                    <h3>Tipografia</h3>
+
+                    <p>Shrikhand e Arial.</p>
+
+                </div>
+
+                <div class="credito-linha">
+
+                    <h3>Música</h3>
+
+                    <p>
+                        Música de fundo de
+                        <strong>Aerygarden</strong>,
+                        utilizada com atribuição, conforme
+                        autorização publicada pelo autor
+                        na descrição do vídeo.
+                    </p>
+
+                    <a
+                        class="credito-musica-ligacao"
+                        href="https://www.youtube.com/watch?v=HvQa5tolWro"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <span
+                            class="credito-musica-icone"
+                            aria-hidden="true"
+                        >♪</span>
+
+                        Ouvir a música original — Aerygarden
+                    </a>
+
+                    <p class="observacao">
+                        A autorização é para música de fundo com créditos;
+                        o autor não permite a republicação independente
+                        da sua música noutros serviços ou canais.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer class="rodape">
+
+        <p class="rodape-assinatura">
+            ✦ EVA GUEDELHA ✦
         </p>
-    </section>
 
-    <!-- 08 — TESTES E DESEMPENHO -->
-    <section class="secao secao-suave" id="testes">
-        <div class="secao-topo">
-            <span class="numero">08 / TESTES E DESEMPENHO</span>
-            <h2>A experiência em teste</h2>
-            <p>
-                Comparação entre o diagnóstico anterior e a versão
-                otimizada, testada em Android no dia 8 de dezembro de 2026.
-            </p>
+        <p>
+            Estrela Viva · Produção Multimédia · 2026/2027
+        </p>
+
+        <div class="rodape-acoes">
+
+            <a href="../Portefolio/index.html">
+                Voltar ao portefólio
+            </a>
+
+            <a href="../AR-Espa%C3%A7o/projeto.html">
+                Conhecer Universo em Movimento
+            </a>
+
+            <a href="#inicio">
+                Voltar ao início ↑
+            </a>
+
         </div>
 
-        <div class="grelha-etapas">
-            <article class="etapa">
-                <div class="etapa-conteudo">
-                    <span class="numero">ARRANQUE DA CÂMARA</span>
-                    <h3>36,11 s → 6,71 s</h3>
-                    <p>
-                        Valores observados em sessões diferentes,
-                        antes e depois da otimização.
-                    </p>
-                </div>
-            </article>
+    </footer>
 
-            <article class="etapa">
-                <div class="etapa-conteudo">
-                    <span class="numero">PRIMEIRO FOTOGRAMA</span>
-                    <h3>3,57 s → 3,07 s</h3>
-                    <p>
-                        Após reconhecimento; inclui contagem inicial
-                        de três segundos.
-                    </p>
-                </div>
-            </article>
+    <!-- JAVASCRIPT DO MENU -->
 
-            <article class="etapa">
-                <div class="etapa-conteudo">
-                    <span class="numero">FLUIDEZ</span>
-                    <h3>1,2 → 12,1 FPS</h3>
-                    <p>
-                        Valores do compositor antes/depois;
-                        não medem diretamente os FPS da textura 3D.
-                    </p>
-                </div>
-            </article>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
 
-            <article class="etapa">
-                <div class="etapa-conteudo">
-                    <span class="numero">RECURSOS</span>
-                    <h3>15,90 → 1,30 MB</h3>
-                    <p>
-                        Tamanho do vídeo original e do vídeo otimizado.
-                        Recursos locais conhecidos: 2,70 MB
-                        na sessão posterior.
-                    </p>
-                </div>
-            </article>
-        </div>
+            const grupos = [
+                ...document.querySelectorAll(".menu-grupo")
+            ];
 
-        <div class="nota">
-            <strong>✦ Avaliação e melhoria</strong>
-            <p>
-                O diagnóstico mais recente registou 31,0 FPS
-                no navegador, transferência observável de 2,97 MB
-                e zero erros. Reconhecimento, perda, recuperação
-                e reprodução visual foram confirmados.
-                Os resultados variam conforme o dispositivo
-                e as condições de teste.
-            </p>
-        </div>
-    </section>
+            const rato = window.matchMedia(
+                "(hover: hover) and (pointer: fine)"
+            );
 
-    <!-- 09 — REFLEXÃO CONCEPTUAL -->
-    <section class="secao" id="reflexao">
-        <div class="secao-topo">
-            <span class="numero">09 / REFLEXÃO CONCEPTUAL</span>
-            <h2>Mais do que uma ilustração</h2>
-        </div>
+            function fecharOutros(ativo) {
+                grupos.forEach(grupo => {
+                    if (grupo !== ativo) {
+                        grupo.open = false;
+                    }
+                });
+            }
 
-        <blockquote class="citacao">
-            Quando a imagem deixa de ser apenas imagem.
-        </blockquote>
+            grupos.forEach(grupo => {
 
-        <div class="texto-reflexao">
-            <p>
-                A Estrela Viva nasceu da vontade de dar uma nova
-                dimensão às minhas ilustrações. Em vez de apresentar
-                apenas uma imagem ou um vídeo, quis criar uma
-                experiência que convidasse o visitante a descobrir
-                algo por si próprio.
-            </p>
+                grupo.addEventListener("pointerenter", () => {
+                    if (!rato.matches) return;
+                    fecharOutros(grupo);
+                    grupo.open = true;
+                });
 
-            <p>
-                A realidade aumentada torna essa descoberta possível.
-                Ao reconhecer a estrela através da câmara,
-                a animação surge associada ao desenho, criando
-                uma ligação entre o mundo real e o conteúdo digital.
-            </p>
+                grupo.addEventListener("pointerleave", () => {
+                    if (rato.matches) {
+                        grupo.open = false;
+                    }
+                });
 
-            <p>
-                O mais interessante desta experiência é a participação
-                do visitante: é a sua ação que permite revelar a
-                animação. A estrela deixa de ser apenas um elemento
-                decorativo e passa a ser o ponto de partida
-                para uma descoberta visual.
-            </p>
+                grupo.addEventListener("toggle", () => {
+                    if (grupo.open) {
+                        fecharOutros(grupo);
+                    }
+                });
 
-            <p>
-                Este projeto permitiu-me explorar novas possibilidades
-                para o meu trabalho, aproximando a ilustração da
-                animação e da interação. Os testes também me mostraram
-                a importância de equilibrar a qualidade visual
-                com o desempenho nos dispositivos móveis.
-            </p>
-        </div>
-    </section>
+                grupo.querySelectorAll("a").forEach(ligacao => {
+                    ligacao.addEventListener("click", () => {
+                        grupo.open = false;
+                    });
+                });
 
-    <!-- 10 — CRÉDITOS -->
-    <section class="secao secao-suave" id="creditos">
-        <div class="secao-topo">
-            <span class="numero">10 / CRÉDITOS E REFERÊNCIAS</span>
-            <h2>Ferramentas e referências</h2>
-        </div>
-
-        <div class="creditos">
-            <div class="credito-linha">
-                <h3>Autoria do projeto</h3>
-                <p>
-                    Eva Guedelha — conceção, ilustração,
-                    animação e integração da experiência.
-                </p>
-            </div>
-
-            <div class="credito-linha">
-                <h3>Ilustrações e elementos gráficos</h3>
-                <p>
-                    As ilustrações e os elementos gráficos originais
-                    deste projeto foram desenhados por mim.
-                </p>
-            </div>
-
-            <div class="credito-linha">
-                <h3>Software de animação</h3>
-                <p>Adobe After Effects.</p>
-            </div>
-
-            <div class="credito-linha">
-                <h3>Realidade aumentada</h3>
-                <p>MindAR e A-Frame.</p>
-
-                <a href="https://hiukim.github.io/mind-ar-js-doc/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Documentação MindAR
-                </a>
-
-                <a href="https://aframe.io/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Documentação A-Frame
-                </a>
-            </div>
-
-            <div class="credito-linha">
-                <h3>Tipografia</h3>
-                <p>Shrikhand e Arial.</p>
-            </div>
-
-            <div class="credito-linha">
-                <h3>Música</h3>
-                <p>
-                    Música disponibilizada no YouTube e utilizada
-                    no acompanhamento da animação.
-                </p>
-
-                <a class="credito-musica-ligacao"
-                   href="https://www.youtube.com/watch?v=xNXhix9rrLE"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    <span class="credito-musica-icone"
-                          aria-hidden="true">♪</span>
-                    Consultar música original no YouTube
-                </a>
-
-                <p class="observacao">
-                    Autor e condições de utilização ainda por confirmar.
-                </p>
-            </div>
-        </div>
-    </section>
-
-</main>
-
-<!-- RODAPÉ -->
-<footer class="rodape">
-    <p class="rodape-assinatura">✦ EVA GUEDELHA ✦</p>
-    <p>
-        Estrela Viva · Produção Multimédia · 2026/2027
-    </p>
-
-    <div class="rodape-acoes">
-        <a href="../Portefolio/index.html">
-            Voltar ao portefólio
-        </a>
-        <a href="../AR-Espa%C3%A7o/projeto.html">
-            Conhecer Universo em Movimento
-        </a>
-        <a href="#inicio">Voltar ao início ↑</a>
-    </div>
-</footer>
-
-<!-- COMPORTAMENTO DO MENU -->
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    const grupos = [
-        ...document.querySelectorAll(".menu-grupo")
-    ];
-
-    const rato = window.matchMedia(
-        "(hover: hover) and (pointer: fine)"
-    );
-
-    function fecharOutros(ativo) {
-        grupos.forEach(grupo => {
-            if (grupo !== ativo) grupo.open = false;
-        });
-    }
-
-    grupos.forEach(grupo => {
-        grupo.addEventListener("pointerenter", () => {
-            if (!rato.matches) return;
-            fecharOutros(grupo);
-            grupo.open = true;
-        });
-
-        grupo.addEventListener("pointerleave", () => {
-            if (rato.matches) grupo.open = false;
-        });
-
-        grupo.addEventListener("toggle", () => {
-            if (grupo.open) fecharOutros(grupo);
-        });
-
-        grupo.querySelectorAll("a").forEach(ligacao => {
-            ligacao.addEventListener("click", () => {
-                grupo.open = false;
             });
+
+            document.addEventListener("click", evento => {
+
+                if (!evento.target.closest(".menu-compacto")) {
+                    grupos.forEach(grupo => {
+                        grupo.open = false;
+                    });
+                }
+
+            });
+
+            document.addEventListener("keydown", evento => {
+
+                if (evento.key === "Escape") {
+                    grupos.forEach(grupo => {
+                        grupo.open = false;
+                    });
+                }
+
+            });
+
         });
-    });
-
-    document.addEventListener("click", evento => {
-        if (!evento.target.closest(".menu-compacto")) {
-            grupos.forEach(grupo => grupo.open = false);
-        }
-    });
-
-    document.addEventListener("keydown", evento => {
-        if (evento.key === "Escape") {
-            grupos.forEach(grupo => grupo.open = false);
-        }
-    });
-});
-</script>
+    </script>
 
 </body>
 </html>

@@ -1,4 +1,4 @@
-«
+
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -10,19 +10,113 @@
 
     <title>Portefólio | Eva Guedelha</title>
 
-    <link rel="stylesheet" href="./style.css?v=68">
+    <link rel="stylesheet" href="./style.css?v=69">
+
+    <style>
+        /*
+         * ÍCONES DOS PROGRAMAS
+         * Todos com a mesma área visual.
+         * Mantém os restantes estilos do style.css.
+         */
+
+        .apresentacao .programas {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .apresentacao .programa-icone {
+            display: block;
+            flex: 0 0 60px;
+            width: 60px;
+            height: 60px;
+            max-width: 60px;
+            max-height: 60px;
+            object-fit: contain;
+            object-position: center;
+            padding: 0;
+            margin: 0;
+            border: 0;
+            background: transparent;
+            transition:
+                transform 0.3s ease,
+                filter 0.3s ease;
+        }
+
+        .apresentacao .programa-icone:hover {
+            transform: translateY(-5px) scale(1.06);
+            filter: drop-shadow(
+                0 6px 8px rgba(32, 58, 88, 0.18)
+            );
+        }
+
+        @media (max-width: 900px) {
+            .apresentacao .programas {
+                gap: 13px;
+                margin-top: 22px;
+            }
+
+            .apresentacao .programa-icone {
+                flex-basis: 50px;
+                width: 50px;
+                height: 50px;
+                max-width: 50px;
+                max-height: 50px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .apresentacao .programas {
+                gap: 12px;
+                margin-top: 20px;
+            }
+
+            .apresentacao .programa-icone {
+                flex-basis: 45px;
+                width: 45px;
+                height: 45px;
+                max-width: 45px;
+                max-height: 45px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .apresentacao .programas {
+                gap: 10px;
+            }
+
+            .apresentacao .programa-icone {
+                flex-basis: 42px;
+                width: 42px;
+                height: 42px;
+                max-width: 42px;
+                max-height: 42px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .apresentacao .programa-icone {
+                transition: none;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
     <!-- MENU PRINCIPAL -->
     <header class="cabecalho">
+
         <nav class="menu" aria-label="Menu principal">
             <a href="#sobre">Sobre mim</a>
             <a href="#contactos">Contactos</a>
             <a href="#experiencias-ar">Experiências AR</a>
             <a href="#galeria">Galeria</a>
         </nav>
+
     </header>
 
     <main>
@@ -40,10 +134,13 @@
             </div>
 
             <div class="boas-vindas">
+
                 <h1>Bem-vindo!</h1>
 
-                <div class="linha-boas-vindas"
-                     aria-hidden="true"></div>
+                <div
+                    class="linha-boas-vindas"
+                    aria-hidden="true">
+                </div>
 
                 <p>
                     Aqui apresento alguns dos meus
@@ -51,6 +148,7 @@
                     e aprendizagens em multimédia
                     e realidade aumentada.
                 </p>
+
             </div>
 
         </section>
@@ -67,6 +165,7 @@
             </div>
 
             <div class="apresentacao">
+
                 <h2>HELLO!</h2>
 
                 <p>
@@ -75,28 +174,72 @@
                     Trabalho principalmente com o Krita,
                     que utilizo há cerca de 6 anos,
                     e mais recentemente comecei a explorar
-                    o Adobe Illustrator e Photoshop.
+                    o Adobe Illustrator, Photoshop,
+                    After Effects, Figma e VS Code.
                 </p>
 
-                <div class="programas">
+                <!-- OS SEIS PROGRAMAS -->
+                <div
+                    class="programas"
+                    aria-label="Ferramentas e programas utilizados"
+                >
+
+                    <!-- KRITA -->
                     <img
                         src="./imagens/Krita.png"
                         alt="Krita"
+                        title="Krita"
                         class="programa-icone"
+                        loading="lazy"
                     >
 
+                    <!-- ILLUSTRATOR -->
                     <img
                         src="./imagens/illustrator.png"
                         alt="Adobe Illustrator"
+                        title="Adobe Illustrator"
                         class="programa-icone"
+                        loading="lazy"
                     >
 
+                    <!-- PHOTOSHOP -->
                     <img
                         src="./imagens/Photoshop.png"
                         alt="Adobe Photoshop"
+                        title="Adobe Photoshop"
                         class="programa-icone"
+                        loading="lazy"
                     >
+
+                    <!-- AFTER EFFECTS -->
+                    <img
+                        src="./imagens/Adobe_After_Effects.log.png"
+                        alt="Adobe After Effects"
+                        title="Adobe After Effects"
+                        class="programa-icone"
+                        loading="lazy"
+                    >
+
+                    <!-- FIGMA -->
+                    <img
+                        src="./imagens/Logótipo Colorido do Figma-1.png"
+                        alt="Figma"
+                        title="Figma"
+                        class="programa-icone"
+                        loading="lazy"
+                    >
+
+                    <!-- VISUAL STUDIO CODE -->
+                    <img
+                        src="./imagens/Logótipo do Visual Studio Code em Azul-2.png"
+                        alt="Visual Studio Code"
+                        title="Visual Studio Code"
+                        class="programa-icone"
+                        loading="lazy"
+                    >
+
                 </div>
+
             </div>
 
         </section>
@@ -112,46 +255,57 @@
 
                 <div class="lista-contactos">
 
+                    <!-- INSTAGRAM -->
                     <a
                         class="contacto"
                         href="https://www.instagram.com/e.sanha_/"
                         target="_blank"
                         rel="noopener noreferrer"
                     >
+
                         <img
                             src="./imagens/insta.png"
                             alt=""
                             class="icone-contacto"
                         >
+
                         <span>e.sanha_</span>
                     </a>
 
+                    <!-- TELEMÓVEL -->
                     <a
                         class="contacto"
                         href="tel:+351962900535"
                     >
+
                         <img
                             src="./imagens/telemovel.png"
                             alt=""
                             class="icone-contacto"
                         >
+
                         <span>962900535</span>
                     </a>
 
+                    <!-- EMAIL -->
                     <a
                         class="contacto"
                         href="mailto:evaguedelha@gmail.com"
                     >
+
                         <img
                             src="./imagens/email.png"
                             alt=""
                             class="icone-contacto"
                         >
+
                         <span>evaguedelha@gmail.com</span>
                     </a>
 
                 </div>
+
             </div>
+
         </section>
 
         <!-- EXPERIÊNCIAS AR -->
@@ -165,11 +319,13 @@
             <div class="experiencia-ar experiencia-estrela">
 
                 <div class="zona-trigger">
+
                     <img
                         src="./imagens/Eva Desenho.png"
                         alt="Estrela com a personagem Eva"
                         class="imagem-trigger"
                     >
+
                 </div>
 
                 <div class="conteudo-ar">
@@ -180,8 +336,10 @@
 
                     <h2>ESTRELA VIVA</h2>
 
-                    <div class="linha-ar"
-                         aria-hidden="true"></div>
+                    <div
+                        class="linha-ar"
+                        aria-hidden="true">
+                    </div>
 
                     <p>
                         Aponta a câmara do telemóvel
@@ -196,8 +354,11 @@
                             target="_blank"
                             rel="noopener noreferrer"
                         >
+
                             <span aria-hidden="true">✦</span>
+
                             Iniciar experiência AR
+
                             <span aria-hidden="true">→</span>
                         </a>
 
@@ -205,13 +366,16 @@
                             href="../AR-%20Estrela/projeto.html"
                             class="botao-projeto"
                         >
+
                             Ver projeto
+
                             <span aria-hidden="true">↗</span>
                         </a>
 
                     </div>
 
                 </div>
+
             </div>
 
             <!-- SEPARADOR -->
@@ -222,7 +386,7 @@
                 <span>✦</span>
             </div>
 
-            <!-- UNIVERSO EM MOVIMENTO -->
+            <!-- UNIVERSO VIVO -->
             <div class="experiencia-ar experiencia-espaco">
 
                 <div class="conteudo-ar">
@@ -231,10 +395,12 @@
                         02 · REALIDADE AUMENTADA FÍSICA
                     </span>
 
-                    <h2>UNIVERSO EM MOVIMENTO</h2>
+                    <h2>UNIVERSO VIVO</h2>
 
-                    <div class="linha-ar"
-                         aria-hidden="true"></div>
+                    <div
+                        class="linha-ar"
+                        aria-hidden="true">
+                    </div>
 
                     <p class="descricao-espaco">
                         Mostra o planeta impresso
@@ -247,7 +413,8 @@
                         e coloca-a numa superfície plana
                         e bem iluminada.
 
-                        Depois, no computador, abre a experiência AR
+                        Depois, no computador,
+                        abre a experiência AR
                         e apresenta a imagem impressa
                         à webcam.
                     </p>
@@ -260,8 +427,11 @@
                             target="_blank"
                             rel="noopener noreferrer"
                         >
+
                             <span aria-hidden="true">✦</span>
+
                             Iniciar experiência AR
+
                             <span aria-hidden="true">→</span>
                         </a>
 
@@ -269,7 +439,9 @@
                             href="../AR-Espa%C3%A7o/projeto.html"
                             class="botao-projeto"
                         >
+
                             Ver projeto
+
                             <span aria-hidden="true">↗</span>
                         </a>
 
@@ -278,15 +450,18 @@
                 </div>
 
                 <div class="zona-imagem-espaco">
+
                     <img
                         src="./imagens/ar targuet fisico.png"
-                        alt="Marcador AR Espaço com um planeta colorido"
+                        alt="Marcador AR Universo Vivo com um planeta colorido"
                         class="imagem-marcador-espaco"
                         loading="lazy"
                     >
+
                 </div>
 
             </div>
+
         </section>
 
         <!-- GALERIA DE ILUSTRAÇÕES -->
@@ -297,57 +472,69 @@
         >
 
             <div class="imagem-galeria imagem-1">
+
                 <img
                     src="./imagens/ilustracao 3.png"
                     alt="Ilustração digital 1 da galeria de Eva Guedelha"
                     loading="lazy"
                 >
+
             </div>
 
             <div class="linha-duas">
 
                 <div class="imagem-galeria imagem-2">
+
                     <img
                         src="./imagens/ilustracao 5.png"
                         alt="Ilustração digital 2 da galeria de Eva Guedelha"
                         loading="lazy"
                     >
+
                 </div>
 
                 <div class="imagem-galeria imagem-3">
+
                     <img
                         src="./imagens/ilustracao 4.png"
                         alt="Ilustração digital 3 da galeria de Eva Guedelha"
                         loading="lazy"
                     >
+
                 </div>
 
             </div>
 
             <div class="imagem-galeria imagem-4">
+
                 <img
                     src="./imagens/ilustracao 6.jpg"
                     alt="Ilustração digital 4 da galeria de Eva Guedelha"
                     loading="lazy"
                 >
+
             </div>
 
             <div class="linha-duas">
 
                 <div class="imagem-galeria imagem-5">
+
                     <img
                         src="./imagens/ilustracao 2.png"
                         alt="Ilustração digital 5 da galeria de Eva Guedelha"
                         loading="lazy"
                     >
+
                 </div>
 
                 <div class="imagem-galeria imagem-6">
+
                     <img
                         src="./imagens/ilustracao 1.png"
                         alt="Ilustração digital 6 da galeria de Eva Guedelha"
                         loading="lazy"
                     >
+
                 </div>
 
             </div>

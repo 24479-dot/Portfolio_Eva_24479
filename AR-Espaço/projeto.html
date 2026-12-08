@@ -1,955 +1,1236 @@
 
 <!DOCTYPE html>
 <html lang="pt-PT">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#091C2D">
-  <meta name="description" content="Universo em Movimento — experiência de realidade aumentada física de Eva Guedelha.">
-  <title>Universo em Movimento | Eva Guedelha</title>
-  <link rel="stylesheet" href="./projeto.css?v=15">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#091C2D">
 
-  <style>
-    /* Imagem principal */
-    .imagem-destaque.imagem-projeto-principal {
-      position: relative;
-      height: 440px;
-      min-height: 440px;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      isolation: isolate;
-    }
+    <meta name="description"
+          content="Universo em Movimento — experiência de realidade aumentada física de Eva Guedelha.">
 
-    .imagem-projeto-principal img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      max-height: none;
-      object-fit: cover;
-      object-position: center;
-      margin: 0;
-      border-radius: 0;
-    }
+    <title>Universo em Movimento | Eva Guedelha</title>
 
-    /* Demonstração */
-    .video-demonstracao video {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 75vh;
-      object-fit: contain;
-      background: #091C2D;
-      border-radius: inherit;
-    }
+    <link rel="stylesheet" href="./projeto.css?v=15">
 
-    /* Créditos */
-    .credito-linha .credito-musica-ligacao {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 44px;
-      margin-top: 16px;
-      padding: 10px 16px;
-      border: 1px solid currentColor;
-      border-radius: 999px;
-      text-decoration: none;
-      transition: transform .2s ease, background-color .2s ease;
-    }
+    <style>
+        /* IMAGEM PRINCIPAL */
 
-    .credito-linha .credito-musica-ligacao:hover {
-      transform: translateY(-2px);
-      background: rgba(127, 169, 208, .10);
-    }
+        .imagem-destaque.imagem-projeto-principal {
+            position: relative;
+            width: 100%;
+            height: 440px;
+            min-height: 440px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            isolation: isolate;
+        }
 
-    .credito-musica-icone {
-      font-size: 21px;
-      line-height: 1;
-    }
+        .imagem-projeto-principal img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-height: none;
+            object-fit: cover;
+            object-position: center center;
+            margin: 0;
+            border-radius: 0;
+        }
 
-    @media (max-width: 700px) {
-      .imagem-destaque.imagem-projeto-principal {
-        height: 320px;
-        min-height: 320px;
-      }
+        /* VÍDEO DE DEMONSTRAÇÃO */
 
-      .credito-linha .credito-musica-ligacao {
-        max-width: 100%;
-        white-space: normal;
-      }
+        .video-demonstracao video {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 75vh;
+            object-fit: contain;
+            background: #091C2D;
+            border-radius: inherit;
+        }
 
-      .video-demonstracao video {
-        max-height: none;
-      }
-    }
-  </style>
+        /* CRÉDITOS MUSICAIS */
+
+        .credito-linha .credito-musica-ligacao {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 44px;
+            margin-top: 16px;
+            padding: 10px 16px;
+            border: 1px solid currentColor;
+            border-radius: 999px;
+            text-decoration: none;
+            transition:
+                transform .2s ease,
+                background-color .2s ease;
+        }
+
+        .credito-linha .credito-musica-ligacao:hover {
+            transform: translateY(-2px);
+            background: rgba(127, 169, 208, .10);
+        }
+
+        .credito-musica-icone {
+            font-size: 21px;
+            line-height: 1;
+        }
+
+        @media (max-width: 700px) {
+            .imagem-destaque.imagem-projeto-principal {
+                height: 320px;
+                min-height: 320px;
+                padding: 0;
+            }
+
+            .imagem-projeto-principal img {
+                height: 100%;
+                max-height: none;
+            }
+
+            .video-demonstracao video {
+                max-height: none;
+            }
+
+            .credito-linha .credito-musica-ligacao {
+                max-width: 100%;
+                white-space: normal;
+            }
+        }
+    </style>
 </head>
 
 <body class="pagina-espaco">
 
-  <!-- MENU FIXO -->
-  <header class="cabecalho" id="topo">
-    <nav class="menu menu-compacto"
-         aria-label="Navegação do Universo em Movimento">
+    <!-- MENU FIXO -->
 
-      <a class="menu-principal"
-         href="../Portefolio/index.html#experiencias-ar">
-        Portefólio
-      </a>
+    <header class="cabecalho" id="topo">
 
-      <details class="menu-grupo">
-        <summary>
-          Experiência
-          <span class="seta-menu" aria-hidden="true">⌄</span>
-        </summary>
-        <div class="submenu">
-          <a href="#conceito">Conceito</a>
-          <a href="#demonstracao">Demonstração</a>
-          <a href="#instrucoes">Instruções</a>
-          <a href="#marcador">Marcador</a>
-          <a href="#sem-camara">Animação original</a>
-        </div>
-      </details>
+        <nav class="menu menu-compacto"
+             aria-label="Navegação do Universo em Movimento">
 
-      <details class="menu-grupo">
-        <summary>
-          Desenvolvimento
-          <span class="seta-menu" aria-hidden="true">⌄</span>
-        </summary>
-        <div class="submenu">
-          <a href="#processo">Processo criativo</a>
-          <a href="#ficha-tecnica">Ficha técnica</a>
-          <a href="#testes">Testes e desempenho</a>
-        </div>
-      </details>
+            <a class="menu-principal"
+               href="../Portefolio/index.html#experiencias-ar">
+                Portefólio
+            </a>
 
-      <details class="menu-grupo">
-        <summary>
-          Sobre
-          <span class="seta-menu" aria-hidden="true">⌄</span>
-        </summary>
-        <div class="submenu">
-          <a href="#reflexao">Reflexão</a>
-          <a href="#creditos">Créditos</a>
-          <a href="../AR-%20Estrela/projeto.html">
-            Conhecer Estrela Viva
-          </a>
-        </div>
-      </details>
+            <details class="menu-grupo">
+                <summary>
+                    Experiência
+                    <span class="seta-menu" aria-hidden="true">⌄</span>
+                </summary>
 
-    </nav>
-  </header>
+                <div class="submenu">
+                    <a href="#conceito">Conceito</a>
+                    <a href="#demonstracao">Demonstração</a>
+                    <a href="#instrucoes">Instruções</a>
+                    <a href="#marcador">Marcador</a>
+                    <a href="#sem-camara">Animação original</a>
+                </div>
+            </details>
 
-  <main>
+            <details class="menu-grupo">
+                <summary>
+                    Desenvolvimento
+                    <span class="seta-menu" aria-hidden="true">⌄</span>
+                </summary>
 
-    <!-- APRESENTAÇÃO -->
-    <section class="hero" id="inicio">
+                <div class="submenu">
+                    <a href="#processo">Processo criativo</a>
+                    <a href="#ficha-tecnica">Ficha técnica</a>
+                    <a href="#testes">Testes e desempenho</a>
+                </div>
+            </details>
 
-      <div class="estrelas-decorativas" aria-hidden="true">
-        <span>✦</span>
-        <span>✧</span>
-        <span>✦</span>
-        <span>✧</span>
-      </div>
+            <details class="menu-grupo">
+                <summary>
+                    Sobre
+                    <span class="seta-menu" aria-hidden="true">⌄</span>
+                </summary>
 
-      <div class="hero-conteudo">
-        <p class="sobretitulo">✦ EVA GUEDELHA ✦</p>
-        <p class="identificacao">
-          02 / REALIDADE AUMENTADA FÍSICA
-        </p>
+                <div class="submenu">
+                    <a href="#reflexao">Reflexão</a>
+                    <a href="#creditos">Créditos</a>
+                    <a href="../AR-%20Estrela/projeto.html">
+                        Conhecer Estrela Viva
+                    </a>
+                </div>
+            </details>
 
-        <h1>Universo <span>em Movimento</span></h1>
+        </nav>
 
-        <p class="hero-descricao">
-          Uma viagem pelo espaço onde uma imagem
-          impressa ganha vida através da
-          realidade aumentada.
-        </p>
+    </header>
 
-        <div class="acoes-hero">
-          <a class="botao botao-claro"
-             href="./index.html">
-            ✦ Iniciar experiência
-          </a>
+    <main>
 
-          <a class="botao botao-contorno"
-             href="#conceito">
-            Descobrir o projeto ↓
-          </a>
-        </div>
-      </div>
+        <!-- APRESENTAÇÃO -->
 
-      <div class="esfera" aria-hidden="true"></div>
-    </section>
+        <section class="hero" id="inicio">
 
-    <!-- 01 — CONCEITO -->
-    <section class="secao" id="conceito">
-      <div class="secao-topo">
-        <span class="numero">01 / CONCEITO</span>
-        <h2>Um universo que ganha vida</h2>
-      </div>
-
-      <div class="grelha-duas">
-        <div class="imagem-destaque imagem-espacial imagem-projeto-principal">
-          <img
-            src="./material%20do%20processo/imagem%20da%20ar.png"
-            alt="Imagem da experiência Universo em Movimento"
-            loading="lazy"
-          >
-        </div>
-
-        <div class="texto-conceito">
-          <p>
-            <strong>Universo em Movimento</strong>
-            é uma experiência de realidade aumentada
-            integrada no meu portefólio,
-            desenvolvida a partir de uma
-            animação com temática espacial.
-          </p>
-
-          <p>
-            Ao apresentar um planeta impresso à
-            webcam do computador, o visitante
-            descobre uma composição digital
-            com elementos do universo espacial.
-          </p>
-
-          <p>
-            O projeto combina animação,
-            música e tecnologia, transformando
-            uma imagem física numa experiência
-            interativa e numa forma diferente
-            de conhecer o meu trabalho.
-          </p>
-
-          <a class="botao botao-azul"
-             href="./index.html">
-            ✦ Explorar a experiência
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 — DEMONSTRAÇÃO -->
-    <section class="secao secao-suave"
-             id="demonstracao">
-
-      <div class="secao-topo">
-        <span class="numero">02 / DEMONSTRAÇÃO</span>
-        <h2>A experiência em funcionamento</h2>
-        <p>
-          Gravação real da experiência Universo em Movimento,
-          com o reconhecimento do planeta impresso pela webcam
-          e a animação em realidade aumentada.
-        </p>
-      </div>
-
-      <div class="video-cartao video-demonstracao">
-        <video
-          controls
-          playsinline
-          preload="metadata"
-          aria-label="Demonstração real do Universo em Movimento com a webcam"
-        >
-          <source
-            src="./material%20do%20processo/video%20da%20ar%20do%20espa%C3%A7o.mp4"
-            type="video/mp4"
-          >
-          O teu navegador não suporta este vídeo.
-        </video>
-      </div>
-
-      <p class="legenda-simples">
-        Demonstração real da experiência AR através
-        da webcam do computador.
-      </p>
-    </section>
-
-    <!-- 03 — INSTRUÇÕES -->
-    <section class="secao" id="instrucoes">
-      <div class="secao-topo">
-        <span class="numero">03 / INSTRUÇÕES</span>
-        <h2>Como utilizar</h2>
-      </div>
-
-      <ol class="passos">
-        <li>
-          <span class="passo-numero">01</span>
-          <div>
-            <h3>Prepara o planeta</h3>
-            <p>
-              Imprime o marcador físico
-              utilizado na experiência.
-            </p>
-          </div>
-        </li>
-
-        <li>
-          <span class="passo-numero">02</span>
-          <div>
-            <h3>Inicia a experiência</h3>
-            <p>
-              No computador, abre a página
-              da experiência e clica em
-              «Iniciar experiência».
-            </p>
-          </div>
-        </li>
-
-        <li>
-          <span class="passo-numero">03</span>
-          <div>
-            <h3>Autoriza a webcam</h3>
-            <p>
-              Permite o acesso à webcam
-              quando o navegador solicitar autorização.
-            </p>
-          </div>
-        </li>
-
-        <li>
-          <span class="passo-numero">04</span>
-          <div>
-            <h3>Mostra o marcador</h3>
-            <p>
-              Aponta o planeta impresso
-              para a webcam e mantém
-              a imagem bem visível.
-            </p>
-          </div>
-        </li>
-
-        <li>
-          <span class="passo-numero">05</span>
-          <div>
-            <h3>Descobre a animação</h3>
-            <p>
-              Aguarda pelo reconhecimento.
-              A música acompanha a contagem 3, 2, 1
-              e o vídeo surge após três segundos.
-            </p>
-          </div>
-        </li>
-
-        <li>
-          <span class="passo-numero">06</span>
-          <div>
-            <h3>Experimenta novamente</h3>
-            <p>
-              Retira o planeta do campo de visão
-              para interromper a animação.
-              Volta a mostrá-lo para reiniciar.
-            </p>
-          </div>
-        </li>
-      </ol>
-
-      <div class="nota">
-        <strong>✦ Uma pequena dica</strong>
-        <p>
-          Para um melhor reconhecimento,
-          mantém o planeta estável,
-          evita reflexos no papel
-          e utiliza boa iluminação.
-        </p>
-      </div>
-    </section>
-
-    <!-- 04 — MARCADOR -->
-    <section class="secao secao-suave" id="marcador">
-      <div class="secao-topo">
-        <span class="numero">04 / MARCADOR</span>
-        <h2>A imagem que ativa a experiência</h2>
-      </div>
-
-      <div class="grelha-duas">
-        <div class="imagem-destaque">
-          <img
-            src="../Portefolio/imagens/ar%20targuet%20fisico.png"
-            alt="Imagem do planeta utilizado como marcador físico"
-            loading="lazy"
-            class="imagem-marcador"
-          >
-        </div>
-
-        <div class="texto-conceito">
-          <p>
-            A experiência utiliza a tecnologia
-            MindAR para reconhecer uma imagem
-            através da webcam do computador.
-          </p>
-
-          <p>
-            O planeta funciona como o elemento
-            que ativa a animação, estabelecendo
-            uma ligação entre a imagem física
-            e o conteúdo digital.
-          </p>
-
-          <p>
-            O marcador deve corresponder
-            à imagem utilizada para criar
-            o ficheiro <code>target.mind</code>.
-          </p>
-
-          <a
-            href="./AR%20FISICO.pdf"
-            class="botao botao-azul"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            ✦ Consultar PDF do projeto
-          </a>
-
-          <p class="nota-pequena">
-            Confirma que o PDF contém o mesmo
-            planeta do marcador utilizado
-            na experiência.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 — ANIMAÇÃO SEM CÂMARA -->
-    <section class="secao" id="sem-camara">
-      <div class="secao-topo">
-        <span class="numero">05 / ANIMAÇÃO ORIGINAL</span>
-        <h2>Experiência sem câmara</h2>
-        <p>
-          Queres conhecer a animação
-          sem utilizar a webcam?
-          Aqui podes assistir ao vídeo
-          original do Universo em Movimento.
-        </p>
-      </div>
-
-      <div class="video-cartao">
-        <video
-          class="video-projeto"
-          controls
-          playsinline
-          preload="metadata"
-          aria-label="Animação original do Universo em Movimento"
-        >
-          <source
-            src="./animacao-espaco/espaco%20animado.mp4"
-            type="video/mp4"
-          >
-          O teu navegador não suporta este vídeo.
-        </video>
-      </div>
-
-      <div class="legenda-video">
-        <div>
-          <strong>Universo em Movimento — Animação</strong>
-          <p>Animação utilizada na experiência AR.</p>
-        </div>
-        <span>Formato MP4</span>
-      </div>
-
-      <p class="legenda-simples">
-        Na experiência AR, a música é reproduzida
-        separadamente. A versão sem câmara com
-        banda sonora incorporada ainda está por confirmar.
-      </p>
-    </section>
-
-    <!-- 06 — PROCESSO CRIATIVO -->
-    <section class="secao secao-suave" id="processo">
-
-      <div class="secao-topo">
-        <span class="numero">06 / PROCESSO CRIATIVO</span>
-        <h2>Da animação à realidade aumentada</h2>
-        <p>
-          Conhece o desenvolvimento do Universo
-          em Movimento, desde os estudos iniciais
-          até à animação e à sua integração
-          com o marcador físico.
-        </p>
-      </div>
-
-      <div class="grelha-etapas">
-
-        <!-- ETAPA 01 -->
-        <article class="etapa">
-          <div class="imagem-processo">
-            <img
-              src="./material%20do%20processo/storyboard%20espa%C3%A7o.png"
-              alt="Storyboard da animação espacial"
-              loading="lazy"
-            >
-          </div>
-
-          <div class="etapa-conteudo">
-            <span class="numero">ETAPA 01</span>
-            <h3>Conceito e storyboard</h3>
-            <p>
-              O storyboard permitiu planear
-              os movimentos e organizar
-              a sequência visual dos elementos
-              da animação espacial.
-            </p>
-          </div>
-        </article>
-
-        <!-- ETAPA 02 -->
-        <article class="etapa">
-          <div class="imagem-processo">
-            <img
-              src="./material%20do%20processo/processo%20animacao%20espa%C3%A7o.png"
-              alt="Processo de animação espacial no Adobe After Effects"
-              loading="lazy"
-            >
-          </div>
-
-          <div class="etapa-conteudo">
-            <span class="numero">ETAPA 02</span>
-            <h3>Criação e animação</h3>
-            <p>
-              No Adobe After Effects,
-              trabalhei o movimento dos
-              elementos gráficos para
-              criar uma composição animada
-              com temática espacial.
-            </p>
-          </div>
-        </article>
-
-      </div>
-
-      <!-- ETAPA 03 — IGUAL À ESTRELA VIVA -->
-      <article class="etapa etapa-ar">
-
-        <div class="etapa-conteudo etapa-ar-intro">
-          <span class="numero">ETAPA 03</span>
-          <h3>Integração em realidade aumentada</h3>
-
-          <p>
-            Depois de desenvolver a animação,
-            integrei o vídeo no MindAR com A-Frame
-            e associei-o ao marcador físico do planeta.
-          </p>
-
-          <p>
-            Durante os testes, ajustei o tamanho
-            da animação, a estabilidade do reconhecimento,
-            a moldura e a sincronização musical.
-            Retirei o efeito de crescimento para que
-            a animação apareça no tamanho definitivo.
-          </p>
-        </div>
-
-        <!-- DOIS CARTÕES, COMO NA ESTRELA -->
-        <div class="ar-showcase-grid">
-
-          <!-- REGISTO 01 — IMAGEM -->
-          <div class="ar-showcase-card">
-
-            <div class="ar-showcase-media">
-              <img
-                src="./material%20do%20processo/imagem%20da%20ar.png"
-                alt="Imagem da experiência de realidade aumentada Universo em Movimento"
-                loading="lazy"
-              >
+            <div class="estrelas-decorativas" aria-hidden="true">
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
             </div>
 
-            <div class="ar-showcase-content">
-              <span class="numero">REGISTO 01</span>
-              <h4>A experiência em AR</h4>
-              <p>
-                Registo visual da animação espacial
-                associada ao planeta.
-              </p>
+            <div class="hero-conteudo">
+
+                <p class="sobretitulo">
+                    ✦ EVA GUEDELHA ✦
+                </p>
+
+                <p class="identificacao">
+                    02 / REALIDADE AUMENTADA FÍSICA
+                </p>
+
+                <h1>
+                    Universo <span>em Movimento</span>
+                </h1>
+
+                <p class="hero-descricao">
+                    Uma viagem pelo espaço onde uma imagem
+                    impressa ganha vida através da
+                    realidade aumentada.
+                </p>
+
+                <div class="acoes-hero">
+
+                    <a class="botao botao-claro"
+                       href="./index.html">
+                        ✦ Iniciar experiência
+                    </a>
+
+                    <a class="botao botao-contorno"
+                       href="#conceito">
+                        Descobrir o projeto ↓
+                    </a>
+
+                </div>
+
             </div>
 
-          </div>
+            <div class="esfera" aria-hidden="true"></div>
 
-          <!-- REGISTO 02 — VÍDEO -->
-          <div class="ar-showcase-card">
+        </section>
 
-            <div class="ar-showcase-media">
-              <video
-                controls
-                playsinline
-                preload="metadata"
-                aria-label="Vídeo real da experiência Universo em Movimento"
-              >
-                <source
-                  src="./material%20do%20processo/video%20da%20ar%20do%20espa%C3%A7o.mp4"
-                  type="video/mp4"
+        <!-- 01 — CONCEITO -->
+
+        <section class="secao" id="conceito">
+
+            <div class="secao-topo">
+                <span class="numero">01 / CONCEITO</span>
+                <h2>Um universo que ganha vida</h2>
+            </div>
+
+            <div class="grelha-duas">
+
+                <div class="imagem-destaque imagem-espacial imagem-projeto-principal">
+
+                    <img
+                        src="./material%20do%20processo/imagem%20da%20ar.png"
+                        alt="Registo visual da experiência AR Universo em Movimento, com o planeta em destaque"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="texto-conceito">
+
+                    <p>
+                        <strong>Universo em Movimento</strong>
+                        é uma experiência de realidade aumentada
+                        integrada no meu portefólio,
+                        desenvolvida a partir de uma
+                        animação com temática espacial.
+                    </p>
+
+                    <p>
+                        Ao apresentar um planeta impresso à
+                        webcam do computador, o visitante
+                        descobre uma composição digital
+                        com elementos do universo espacial.
+                    </p>
+
+                    <p>
+                        O projeto combina animação,
+                        música e tecnologia, transformando
+                        uma imagem física numa experiência
+                        interativa e numa forma diferente
+                        de conhecer o meu trabalho.
+                    </p>
+
+                    <a class="botao botao-azul"
+                       href="./index.html">
+                        ✦ Explorar a experiência
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 02 — DEMONSTRAÇÃO -->
+
+        <section class="secao secao-suave"
+                 id="demonstracao">
+
+            <div class="secao-topo">
+
+                <span class="numero">
+                    02 / DEMONSTRAÇÃO
+                </span>
+
+                <h2>A experiência em funcionamento</h2>
+
+                <p>
+                    Gravação real da experiência
+                    Universo em Movimento, com o
+                    reconhecimento do planeta impresso
+                    pela webcam e a animação em
+                    realidade aumentada.
+                </p>
+
+            </div>
+
+            <div class="video-cartao video-demonstracao">
+
+                <video
+                    controls
+                    playsinline
+                    preload="metadata"
+                    aria-label="Demonstração real do Universo em Movimento com a webcam"
                 >
-                O teu navegador não suporta este vídeo.
-              </video>
+
+                    <source
+                        src="./material%20do%20processo/video%20da%20ar%20do%20espa%C3%A7o.mp4"
+                        type="video/mp4"
+                    >
+
+                    O teu navegador não suporta este vídeo.
+
+                </video>
+
             </div>
 
-            <div class="ar-showcase-content">
-              <span class="numero">REGISTO 02</span>
-              <h4>A animação em funcionamento</h4>
-              <p>
-                Gravação real do reconhecimento do planeta
-                e da reprodução da animação
+            <p class="legenda-simples">
+                Demonstração real da experiência AR
                 através da webcam do computador.
-              </p>
+            </p>
+
+        </section>
+
+        <!-- 03 — INSTRUÇÕES -->
+
+        <section class="secao" id="instrucoes">
+
+            <div class="secao-topo">
+
+                <span class="numero">
+                    03 / INSTRUÇÕES
+                </span>
+
+                <h2>Como utilizar</h2>
+
             </div>
 
-          </div>
+            <ol class="passos">
 
-        </div>
-      </article>
-    </section>
+                <li>
+                    <span class="passo-numero">01</span>
 
-    <!-- 07 — FICHA TÉCNICA -->
-    <section class="secao" id="ficha-tecnica">
-      <div class="secao-topo">
-        <span class="numero">07 / FICHA TÉCNICA</span>
-        <h2>Informação técnica</h2>
-        <p>
-          Configuração atual e resultados do diagnóstico
-          no computador de 8 de dezembro de 2026.
-        </p>
-      </div>
+                    <div>
+                        <h3>Prepara o planeta</h3>
 
-      <div class="ficha-tecnica">
-        <dl>
-          <div><dt>Projeto</dt><dd>Universo em Movimento</dd></div>
-          <div><dt>Autora</dt><dd>Eva Guedelha</dd></div>
-          <div><dt>Unidade curricular</dt><dd>Produção Multimédia</dd></div>
-          <div><dt>Ano letivo</dt><dd>2026/2027</dd></div>
-          <div><dt>Tipo</dt><dd>Realidade aumentada física</dd></div>
-          <div><dt>Dispositivo principal</dt><dd>Computador com webcam</dd></div>
-          <div><dt>Marcador</dt><dd>Planeta impresso</dd></div>
-          <div><dt>Bibliotecas AR</dt><dd>MindAR 1.2.5 / A-Frame 1.5.0</dd></div>
-          <div><dt>Seguimento</dt><dd>Image tracking</dd></div>
-          <div><dt>Linguagens</dt><dd>HTML, CSS e JavaScript</dd></div>
-          <div><dt>Software de animação</dt><dd>Adobe After Effects</dd></div>
-          <div><dt>Formato</dt><dd>MP4 como textura 3D + MP3 separado</dd></div>
-          <div><dt>Resolução do MP4</dt><dd>1920 × 1080 píxeis</dd></div>
-          <div><dt>FPS nominais do MP4</dt><dd>25 FPS</dd></div>
-          <div><dt>Duração original do vídeo</dt><dd>5 segundos</dd></div>
-          <div><dt>Velocidade final</dt><dd>1,00</dd></div>
-          <div><dt>Repetição do vídeo</dt><dd>Ativa (loop)</dd></div>
-          <div><dt>Duração visual final programada</dt><dd>10 segundos</dd></div>
-          <div><dt>Contagem inicial e música</dt><dd>3 segundos</dd></div>
-          <div><dt>Música depois do vídeo</dt><dd>2 segundos</dd></div>
-          <div><dt>Entrada gradual</dt><dd>Removida</dd></div>
-          <div><dt>Largura da composição</dt><dd>0,85 unidades</dd></div>
-          <div><dt>Escala</dt><dd>1 1 1</dd></div>
-          <div><dt>Volume</dt><dd>0,85</dd></div>
-          <div><dt>Cor da moldura</dt><dd>#153E54</dd></div>
-          <div><dt>Espessura da moldura</dt><dd>0,025</dd></div>
-          <div><dt>filterMinCF</dt><dd>0,003</dd></div>
-          <div><dt>filterBeta</dt><dd>0,05</dd></div>
-          <div><dt>warmupTolerance</dt><dd>8</dd></div>
-          <div><dt>missTolerance</dt><dd>12</dd></div>
-          <div><dt>maxTrack</dt><dd>1</dd></div>
-          <div><dt>Ambiente do diagnóstico</dt><dd>Windows 10 / Chrome 158</dd></div>
-          <div><dt>Experiência pronta no diagnóstico</dt><dd>0,93 s — medição por etapas; não equivale ao arranque físico da webcam</dd></div>
-          <div><dt>Primeiro fotograma no diagnóstico</dt><dd>1,55 s após reconhecimento</dd></div>
-          <div><dt>FPS do navegador no diagnóstico</dt><dd>112,3</dd></div>
-          <div><dt>FPS do vídeo no compositor</dt><dd>17,5 — não são FPS da textura 3D</dd></div>
-          <div><dt>Velocidade utilizada nesse diagnóstico</dt><dd>0,70 — versão anterior</dd></div>
-          <div><dt>Reconhecimentos / perdas</dt><dd>2 / 2</dd></div>
-          <div><dt>Vídeo MP4 medido</dt><dd>3,37 MB</dd></div>
-          <div><dt>Música MP3 medida</dt><dd>1,30 MB</dd></div>
-          <div><dt>Marcador MindAR medido</dt><dd>0,09 MB</dd></div>
-          <div><dt>Recursos locais conhecidos</dt><dd>4,78 MB</dd></div>
-          <div><dt>Transferência observável</dt><dd>4,79 MB</dd></div>
-          <div><dt>Peso total exato da página</dt><dd>Não determinado</dd></div>
-          <div><dt>Erros registados</dt><dd>0</dd></div>
-          <div><dt>Medição da versão final de 10 s</dt><dd>Ainda não realizada quantitativamente</dd></div>
-        </dl>
-      </div>
+                        <p>
+                            Imprime o marcador físico
+                            utilizado na experiência.
+                        </p>
+                    </div>
+                </li>
 
-      <p class="legenda-simples">
-        Os valores de 0,93 s e 17,5 FPS são do diagnóstico
-        de uma versão anterior com vídeo a 0,70×, não da
-        configuração final. A medição do arranque físico
-        da webcam e o peso total da primeira visita
-        não estão estabelecidos.
-      </p>
-    </section>
+                <li>
+                    <span class="passo-numero">02</span>
 
-    <!-- 08 — TESTES E DESEMPENHO -->
-    <section class="secao secao-suave" id="testes">
-      <div class="secao-topo">
-        <span class="numero">08 / TESTES E DESEMPENHO</span>
-        <h2>A experiência em teste</h2>
-        <p>
-          Resultados do diagnóstico de 8 de dezembro de 2026
-          e validação funcional posterior da experiência com webcam.
-        </p>
-      </div>
+                    <div>
+                        <h3>Inicia a experiência</h3>
 
-      <div class="grelha-etapas">
-        <article class="etapa">
-          <div class="etapa-conteudo">
-            <span class="numero">CARREGAMENTO</span>
-            <h3>0,93 s registados</h3>
-            <p>
-              Tempo global medido por etapas, sem comprovar
-              que a webcam estivesse fisicamente pronta
-              nesse intervalo.
+                        <p>
+                            No computador, abre a página
+                            da experiência e clica em
+                            «Iniciar experiência».
+                        </p>
+                    </div>
+                </li>
+
+                <li>
+                    <span class="passo-numero">03</span>
+
+                    <div>
+                        <h3>Autoriza a webcam</h3>
+
+                        <p>
+                            Permite o acesso à webcam
+                            quando o navegador solicitar autorização.
+                        </p>
+                    </div>
+                </li>
+
+                <li>
+                    <span class="passo-numero">04</span>
+
+                    <div>
+                        <h3>Mostra o marcador</h3>
+
+                        <p>
+                            Aponta o planeta impresso
+                            para a webcam e mantém
+                            a imagem bem visível.
+                        </p>
+                    </div>
+                </li>
+
+                <li>
+                    <span class="passo-numero">05</span>
+
+                    <div>
+                        <h3>Descobre a animação</h3>
+
+                        <p>
+                            Aguarda pelo reconhecimento.
+                            A música acompanha a contagem 3, 2, 1
+                            e o vídeo surge após três segundos.
+                        </p>
+                    </div>
+                </li>
+
+                <li>
+                    <span class="passo-numero">06</span>
+
+                    <div>
+                        <h3>Experimenta novamente</h3>
+
+                        <p>
+                            Retira o planeta do campo
+                            de visão para interromper
+                            a animação. Volta a mostrá-lo
+                            para reiniciar.
+                        </p>
+                    </div>
+                </li>
+
+            </ol>
+
+            <div class="nota">
+
+                <strong>✦ Uma pequena dica</strong>
+
+                <p>
+                    Para um melhor reconhecimento,
+                    mantém o planeta estável,
+                    evita reflexos no papel
+                    e utiliza boa iluminação.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- 04 — MARCADOR -->
+
+        <section class="secao secao-suave" id="marcador">
+
+            <div class="secao-topo">
+                <span class="numero">04 / MARCADOR</span>
+                <h2>A imagem que ativa a experiência</h2>
+            </div>
+
+            <div class="grelha-duas">
+
+                <div class="imagem-destaque">
+
+                    <img
+                        src="../Portefolio/imagens/ar%20targuet%20fisico.png"
+                        alt="Imagem do planeta utilizada como marcador físico"
+                        loading="lazy"
+                        class="imagem-marcador"
+                    >
+
+                </div>
+
+                <div class="texto-conceito">
+
+                    <p>
+                        A experiência utiliza a tecnologia
+                        MindAR para reconhecer uma imagem
+                        através da webcam do computador.
+                    </p>
+
+                    <p>
+                        O planeta funciona como o elemento
+                        que ativa a animação, estabelecendo
+                        uma ligação entre a imagem física
+                        e o conteúdo digital.
+                    </p>
+
+                    <p>
+                        O marcador deve corresponder
+                        à imagem utilizada para criar
+                        o ficheiro <code>target.mind</code>.
+                    </p>
+
+                    <a
+                        href="./AR%20FISICO.pdf"
+                        class="botao botao-azul"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        ✦ Consultar PDF do projeto
+                    </a>
+
+                    <p class="nota-pequena">
+                        Confirma que o PDF contém o mesmo
+                        planeta do marcador utilizado
+                        na experiência.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 05 — ANIMAÇÃO SEM CÂMARA -->
+
+        <section class="secao" id="sem-camara">
+
+            <div class="secao-topo">
+
+                <span class="numero">
+                    05 / ANIMAÇÃO ORIGINAL
+                </span>
+
+                <h2>Experiência sem câmara</h2>
+
+                <p>
+                    Queres conhecer a animação
+                    sem utilizar a webcam?
+                    Aqui podes assistir ao vídeo
+                    original do Universo em Movimento.
+                </p>
+
+            </div>
+
+            <div class="video-cartao">
+
+                <video
+                    class="video-projeto"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    aria-label="Animação original do Universo em Movimento"
+                >
+
+                    <source
+                        src="./animacao-espaco/espaco%20animado.mp4"
+                        type="video/mp4"
+                    >
+
+                    O teu navegador não suporta este vídeo.
+
+                </video>
+
+            </div>
+
+            <div class="legenda-video">
+
+                <div>
+                    <strong>
+                        Universo em Movimento — Animação
+                    </strong>
+
+                    <p>
+                        Animação utilizada na experiência AR.
+                    </p>
+                </div>
+
+                <span>Formato MP4</span>
+
+            </div>
+
+            <p class="legenda-simples">
+                Na experiência AR, a música é reproduzida
+                separadamente. A versão sem câmara com
+                banda sonora incorporada ainda está por confirmar.
             </p>
-          </div>
-        </article>
 
-        <article class="etapa">
-          <div class="etapa-conteudo">
-            <span class="numero">RECONHECIMENTO</span>
-            <h3>2 deteções / 2 perdas</h3>
-            <p>
-              Primeiro fotograma aos 1,55 s após reconhecimento;
-              resultado de uma versão anterior.
+        </section>
+
+        <!-- 06 — PROCESSO CRIATIVO -->
+
+        <section class="secao secao-suave" id="processo">
+
+            <div class="secao-topo">
+
+                <span class="numero">
+                    06 / PROCESSO CRIATIVO
+                </span>
+
+                <h2>Da animação à realidade aumentada</h2>
+
+                <p>
+                    Conhece o desenvolvimento do Universo
+                    em Movimento, desde os estudos iniciais
+                    até à animação e à sua integração
+                    com o marcador físico.
+                </p>
+
+            </div>
+
+            <div class="grelha-etapas">
+
+                <!-- ETAPA 01 -->
+
+                <article class="etapa">
+
+                    <div class="imagem-processo">
+
+                        <img
+                            src="./material%20do%20processo/storyboard%20espa%C3%A7o.png"
+                            alt="Storyboard da animação espacial"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="etapa-conteudo">
+
+                        <span class="numero">ETAPA 01</span>
+
+                        <h3>Conceito e storyboard</h3>
+
+                        <p>
+                            O storyboard permitiu planear
+                            os movimentos e organizar
+                            a sequência visual dos elementos
+                            da animação espacial.
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <!-- ETAPA 02 -->
+
+                <article class="etapa">
+
+                    <div class="imagem-processo">
+
+                        <img
+                            src="./material%20do%20processo/processo%20animacao%20espa%C3%A7o.png"
+                            alt="Processo de animação espacial no Adobe After Effects"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="etapa-conteudo">
+
+                        <span class="numero">ETAPA 02</span>
+
+                        <h3>Criação e animação</h3>
+
+                        <p>
+                            No Adobe After Effects,
+                            trabalhei o movimento dos
+                            elementos gráficos para
+                            criar uma composição animada
+                            com temática espacial.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- ETAPA 03 — INTEGRAÇÃO AR -->
+
+            <article class="etapa etapa-ar">
+
+                <div class="etapa-conteudo etapa-ar-intro">
+
+                    <span class="numero">ETAPA 03</span>
+
+                    <h3>Integração em realidade aumentada</h3>
+
+                    <p>
+                        Depois de desenvolver a animação,
+                        integrei o vídeo no MindAR com A-Frame
+                        e associei-o ao marcador físico do planeta.
+                    </p>
+
+                    <p>
+                        Durante os testes, ajustei o tamanho
+                        da animação, a estabilidade do reconhecimento,
+                        a moldura e a sincronização musical.
+                        Retirei o efeito de crescimento para que
+                        a animação apareça no tamanho definitivo.
+                    </p>
+
+                </div>
+
+                <!-- REGISTOS COMO NA ESTRELA VIVA -->
+
+                <div class="ar-showcase-grid">
+
+                    <!-- REGISTO 01 -->
+
+                    <div class="ar-showcase-card">
+
+                        <div class="ar-showcase-media">
+
+                            <img
+                                src="./material%20do%20processo/imagem%20da%20ar.png"
+                                alt="Imagem da experiência em realidade aumentada"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="ar-showcase-content">
+
+                            <span class="numero">
+                                REGISTO 01
+                            </span>
+
+                            <h4>A experiência em AR</h4>
+
+                            <p>
+                                Registo visual da animação
+                                espacial associada ao planeta.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- REGISTO 02 -->
+
+                    <div class="ar-showcase-card">
+
+                        <div class="ar-showcase-media">
+
+                            <video
+                                controls
+                                playsinline
+                                preload="metadata"
+                                aria-label="Vídeo real da experiência Universo em Movimento"
+                            >
+
+                                <source
+                                    src="./material%20do%20processo/video%20da%20ar%20do%20espa%C3%A7o.mp4"
+                                    type="video/mp4"
+                                >
+
+                                O teu navegador não suporta este vídeo.
+
+                            </video>
+
+                        </div>
+
+                        <div class="ar-showcase-content">
+
+                            <span class="numero">
+                                REGISTO 02
+                            </span>
+
+                            <h4>A animação em funcionamento</h4>
+
+                            <p>
+                                Gravação real do reconhecimento
+                                do planeta e da animação
+                                através da webcam.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- 07 — FICHA TÉCNICA -->
+
+        <section class="secao" id="ficha-tecnica">
+
+            <div class="secao-topo">
+
+                <span class="numero">
+                    07 / FICHA TÉCNICA
+                </span>
+
+                <h2>Informação técnica</h2>
+
+                <p>
+                    Configuração atual e resultados do diagnóstico
+                    no computador de 8 de dezembro de 2026.
+                </p>
+
+            </div>
+
+            <div class="ficha-tecnica">
+
+                <dl>
+                    <div><dt>Projeto</dt><dd>Universo em Movimento</dd></div>
+                    <div><dt>Autora</dt><dd>Eva Guedelha</dd></div>
+                    <div><dt>Unidade curricular</dt><dd>Produção Multimédia</dd></div>
+                    <div><dt>Ano letivo</dt><dd>2026/2027</dd></div>
+                    <div><dt>Tipo</dt><dd>Realidade aumentada física</dd></div>
+                    <div><dt>Dispositivo principal</dt><dd>Computador com webcam</dd></div>
+                    <div><dt>Marcador</dt><dd>Planeta impresso</dd></div>
+                    <div><dt>Bibliotecas AR</dt><dd>MindAR 1.2.5 / A-Frame 1.5.0</dd></div>
+                    <div><dt>Seguimento</dt><dd>Image tracking</dd></div>
+                    <div><dt>Linguagens</dt><dd>HTML, CSS e JavaScript</dd></div>
+                    <div><dt>Software de animação</dt><dd>Adobe After Effects</dd></div>
+                    <div><dt>Formato</dt><dd>MP4 como textura 3D + MP3 separado</dd></div>
+                    <div><dt>Resolução do MP4</dt><dd>1920 × 1080 píxeis</dd></div>
+                    <div><dt>FPS nominais do MP4</dt><dd>25 FPS</dd></div>
+                    <div><dt>Duração original do vídeo</dt><dd>5 segundos</dd></div>
+                    <div><dt>Velocidade final</dt><dd>1,00</dd></div>
+                    <div><dt>Repetição do vídeo</dt><dd>Ativa (loop)</dd></div>
+                    <div><dt>Duração visual final programada</dt><dd>10 segundos</dd></div>
+                    <div><dt>Contagem inicial e música</dt><dd>3 segundos</dd></div>
+                    <div><dt>Música depois do vídeo</dt><dd>2 segundos</dd></div>
+                    <div><dt>Entrada gradual</dt><dd>Removida</dd></div>
+                    <div><dt>Largura da composição</dt><dd>0,85 unidades</dd></div>
+                    <div><dt>Escala</dt><dd>1 1 1</dd></div>
+                    <div><dt>Volume</dt><dd>0,85</dd></div>
+                    <div><dt>Cor da moldura</dt><dd>#153E54</dd></div>
+                    <div><dt>Espessura da moldura</dt><dd>0,025</dd></div>
+                    <div><dt>filterMinCF</dt><dd>0,003</dd></div>
+                    <div><dt>filterBeta</dt><dd>0,05</dd></div>
+                    <div><dt>warmupTolerance</dt><dd>8</dd></div>
+                    <div><dt>missTolerance</dt><dd>12</dd></div>
+                    <div><dt>maxTrack</dt><dd>1</dd></div>
+                    <div><dt>Ambiente do diagnóstico</dt><dd>Windows 10 / Chrome 158</dd></div>
+                    <div><dt>Experiência pronta no diagnóstico</dt><dd>0,93 s — medição por etapas; não equivale ao arranque físico da webcam</dd></div>
+                    <div><dt>Primeiro fotograma no diagnóstico</dt><dd>1,55 s após reconhecimento</dd></div>
+                    <div><dt>FPS do navegador no diagnóstico</dt><dd>112,3</dd></div>
+                    <div><dt>FPS do vídeo no compositor</dt><dd>17,5 — não são FPS da textura 3D</dd></div>
+                    <div><dt>Velocidade utilizada nesse diagnóstico</dt><dd>0,70 — versão anterior</dd></div>
+                    <div><dt>Reconhecimentos / perdas</dt><dd>2 / 2</dd></div>
+                    <div><dt>Vídeo MP4 medido</dt><dd>3,37 MB</dd></div>
+                    <div><dt>Música MP3 medida</dt><dd>1,30 MB</dd></div>
+                    <div><dt>Marcador MindAR medido</dt><dd>0,09 MB</dd></div>
+                    <div><dt>Recursos locais conhecidos</dt><dd>4,78 MB</dd></div>
+                    <div><dt>Transferência observável</dt><dd>4,79 MB</dd></div>
+                    <div><dt>Peso total exato da página</dt><dd>Não determinado</dd></div>
+                    <div><dt>Erros registados</dt><dd>0</dd></div>
+                    <div><dt>Medição da versão final de 10 s</dt><dd>Ainda não realizada quantitativamente</dd></div>
+                </dl>
+
+            </div>
+
+            <p class="legenda-simples">
+                Os valores de 0,93 s e 17,5 FPS são do diagnóstico
+                de uma versão anterior com vídeo a 0,70×, não da
+                configuração final. A medição do arranque físico
+                da webcam e o peso total da primeira visita
+                não estão estabelecidos.
             </p>
-          </div>
-        </article>
 
-        <article class="etapa">
-          <div class="etapa-conteudo">
-            <span class="numero">REPRODUÇÃO</span>
-            <h3>112,3 / 17,5 FPS</h3>
-            <p>
-              Navegador e compositor, respetivamente.
-              A medição foi feita com vídeo a 0,70×;
-              não são FPS da textura 3D.
-            </p>
-          </div>
-        </article>
+        </section>
 
-        <article class="etapa">
-          <div class="etapa-conteudo">
-            <span class="numero">RECURSOS</span>
-            <h3>4,78 MB conhecidos</h3>
-            <p>
-              Transferência observada de 4,79 MB;
-              peso total da primeira visita não determinado.
-            </p>
-          </div>
-        </article>
-      </div>
+        <!-- 08 — TESTES E DESEMPENHO -->
 
-      <div class="nota">
-        <strong>✦ Avaliação e melhoria</strong>
-        <p>
-          Foi confirmado visualmente o funcionamento da versão
-          com contagem 3, 2, 1, repetição do MP4 durante dez
-          segundos e entrada direta no tamanho definitivo.
-          Ainda não existe diagnóstico quantitativo desta
-          última configuração.
+        <section class="secao secao-suave" id="testes">
+
+            <div class="secao-topo">
+
+                <span class="numero">
+                    08 / TESTES E DESEMPENHO
+                </span>
+
+                <h2>A experiência em teste</h2>
+
+                <p>
+                    Resultados do diagnóstico de 8 de dezembro de 2026
+                    e validação funcional posterior da experiência com webcam.
+                </p>
+
+            </div>
+
+            <div class="grelha-etapas">
+
+                <article class="etapa">
+
+                    <div class="etapa-conteudo">
+
+                        <span class="numero">CARREGAMENTO</span>
+
+                        <h3>0,93 s registados</h3>
+
+                        <p>
+                            Tempo global medido por etapas, sem comprovar
+                            que a webcam estivesse fisicamente pronta
+                            nesse intervalo.
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <article class="etapa">
+
+                    <div class="etapa-conteudo">
+
+                        <span class="numero">RECONHECIMENTO</span>
+
+                        <h3>2 deteções / 2 perdas</h3>
+
+                        <p>
+                            Primeiro fotograma aos 1,55 s
+                            após reconhecimento;
+                            resultado de uma versão anterior.
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <article class="etapa">
+
+                    <div class="etapa-conteudo">
+
+                        <span class="numero">REPRODUÇÃO</span>
+
+                        <h3>112,3 / 17,5 FPS</h3>
+
+                        <p>
+                            Navegador e compositor, respetivamente.
+                            A medição foi feita com vídeo a 0,70×;
+                            não são FPS da textura 3D.
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <article class="etapa">
+
+                    <div class="etapa-conteudo">
+
+                        <span class="numero">RECURSOS</span>
+
+                        <h3>4,78 MB conhecidos</h3>
+
+                        <p>
+                            Transferência observada de 4,79 MB;
+                            peso total da primeira visita não determinado.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="nota">
+
+                <strong>✦ Avaliação e melhoria</strong>
+
+                <p>
+                    Foi confirmado visualmente o funcionamento da versão
+                    com contagem 3, 2, 1, repetição do MP4 durante dez
+                    segundos e entrada direta no tamanho definitivo.
+                    Ainda não existe diagnóstico quantitativo desta
+                    última configuração.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- 09 — REFLEXÃO CONCEPTUAL -->
+
+        <section class="secao" id="reflexao">
+
+            <div class="secao-topo">
+
+                <span class="numero">
+                    09 / REFLEXÃO CONCEPTUAL
+                </span>
+
+                <h2>Mais do que uma animação</h2>
+
+            </div>
+
+            <blockquote class="citacao">
+                Uma imagem física pode ser
+                o início de uma viagem digital.
+            </blockquote>
+
+            <div class="texto-reflexao">
+
+                <p>
+                    Universo em Movimento nasceu da vontade
+                    de explorar novas formas de apresentar
+                    uma animação através da realidade aumentada.
+                </p>
+
+                <p>
+                    Em vez de mostrar apenas um vídeo,
+                    quis criar uma experiência que convidasse
+                    o visitante a descobrir a animação
+                    através de uma ação física.
+                </p>
+
+                <p>
+                    Ao apresentar o planeta à webcam,
+                    o marcador deixa de ser apenas uma imagem
+                    impressa e passa a funcionar como
+                    elemento de ligação entre o espaço físico
+                    e o conteúdo digital.
+                </p>
+
+                <p>
+                    Este projeto permitiu-me trabalhar
+                    a integração entre animação, música
+                    e interação, explorando o potencial
+                    da realidade aumentada na apresentação
+                    de conteúdos multimédia.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- 10 — CRÉDITOS -->
+
+        <section class="secao secao-suave" id="creditos">
+
+            <div class="secao-topo">
+
+                <span class="numero">
+                    10 / CRÉDITOS E REFERÊNCIAS
+                </span>
+
+                <h2>Ferramentas e referências</h2>
+
+            </div>
+
+            <div class="creditos">
+
+                <div class="credito-linha">
+
+                    <h3>Autoria do projeto</h3>
+
+                    <p>
+                        Eva Guedelha — conceção, animação
+                        e integração da experiência.
+                    </p>
+
+                </div>
+
+                <div class="credito-linha">
+
+                    <h3>Ilustrações e elementos gráficos</h3>
+
+                    <p>
+                        Animação e composição gráfica desenvolvidas
+                        para esta experiência.
+                    </p>
+
+                </div>
+
+                <div class="credito-linha">
+
+                    <h3>Software de animação</h3>
+
+                    <p>Adobe After Effects.</p>
+
+                </div>
+
+                <div class="credito-linha">
+
+                    <h3>Realidade aumentada</h3>
+
+                    <p>MindAR e A-Frame.</p>
+
+                    <a
+                        href="https://hiukim.github.io/mind-ar-js-doc/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Documentação MindAR
+                    </a>
+
+                    <a
+                        href="https://aframe.io/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Documentação A-Frame
+                    </a>
+
+                </div>
+
+                <div class="credito-linha">
+
+                    <h3>Tipografia</h3>
+
+                    <p>Shrikhand e Arial.</p>
+
+                </div>
+
+                <div class="credito-linha">
+
+                    <h3>Música</h3>
+
+                    <p>
+                        Música de fundo de
+                        <strong>Aerygarden</strong>,
+                        utilizada com atribuição,
+                        conforme autorização publicada
+                        pelo autor na descrição do vídeo.
+                    </p>
+
+                    <a
+                        class="credito-musica-ligacao"
+                        href="https://www.youtube.com/watch?v=bXeyQ7klvk4"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <span
+                            class="credito-musica-icone"
+                            aria-hidden="true"
+                        >♪</span>
+
+                        Ouvir a música original — Aerygarden
+                    </a>
+
+                    <p class="observacao">
+                        A autorização é para música de fundo
+                        com créditos. O autor não permite
+                        a republicação independente da sua música
+                        noutros serviços ou canais.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer class="rodape">
+
+        <p class="rodape-assinatura">
+            ✦ EVA GUEDELHA ✦
         </p>
-      </div>
-    </section>
-
-    <!-- 09 — REFLEXÃO CONCEPTUAL -->
-    <section class="secao" id="reflexao">
-      <div class="secao-topo">
-        <span class="numero">09 / REFLEXÃO CONCEPTUAL</span>
-        <h2>Mais do que uma animação</h2>
-      </div>
-
-      <blockquote class="citacao">
-        Uma imagem física pode ser
-        o início de uma viagem digital.
-      </blockquote>
-
-      <div class="texto-reflexao">
-        <p>
-          Universo em Movimento nasceu da vontade
-          de explorar novas formas de apresentar
-          uma animação através da realidade aumentada.
-        </p>
 
         <p>
-          Em vez de mostrar apenas um vídeo,
-          quis criar uma experiência que convidasse
-          o visitante a descobrir a animação
-          através de uma ação física.
+            Universo em Movimento · Produção Multimédia · 2026/2027
         </p>
 
-        <p>
-          Ao apresentar o planeta à webcam,
-          o marcador deixa de ser apenas uma imagem
-          impressa e passa a funcionar como
-          elemento de ligação entre o espaço físico
-          e o conteúdo digital.
-        </p>
+        <div class="rodape-acoes">
 
-        <p>
-          Este projeto permitiu-me trabalhar
-          a integração entre animação, música
-          e interação, explorando o potencial
-          da realidade aumentada na apresentação
-          de conteúdos multimédia.
-        </p>
-      </div>
-    </section>
+            <a href="../Portefolio/index.html">
+                Voltar ao portefólio
+            </a>
 
-    <!-- 10 — CRÉDITOS -->
-    <section class="secao secao-suave" id="creditos">
-      <div class="secao-topo">
-        <span class="numero">10 / CRÉDITOS E REFERÊNCIAS</span>
-        <h2>Ferramentas e referências</h2>
-      </div>
+            <a href="../AR-%20Estrela/projeto.html">
+                Conhecer Estrela Viva
+            </a>
 
-      <div class="creditos">
-        <div class="credito-linha">
-          <h3>Autoria do projeto</h3>
-          <p>
-            Eva Guedelha — conceção, animação
-            e integração da experiência.
-          </p>
+            <a href="#inicio">
+                Voltar ao início ↑
+            </a>
+
         </div>
 
-        <div class="credito-linha">
-          <h3>Ilustrações e elementos gráficos</h3>
-          <p>
-            Animação e composição gráfica desenvolvidas
-            para esta experiência.
-          </p>
-        </div>
+    </footer>
 
-        <div class="credito-linha">
-          <h3>Software de animação</h3>
-          <p>Adobe After Effects.</p>
-        </div>
+    <!-- JAVASCRIPT DO MENU -->
 
-        <div class="credito-linha">
-          <h3>Realidade aumentada</h3>
-          <p>MindAR e A-Frame.</p>
-          <a
-            href="https://hiukim.github.io/mind-ar-js-doc/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentação MindAR
-          </a>
-          <a
-            href="https://aframe.io/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentação A-Frame
-          </a>
-        </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
 
-        <div class="credito-linha">
-          <h3>Tipografia</h3>
-          <p>Shrikhand e Arial.</p>
-        </div>
+            const grupos = [
+                ...document.querySelectorAll(".menu-grupo")
+            ];
 
-        <div class="credito-linha">
-          <h3>Música</h3>
-          <p>
-            Música disponibilizada no YouTube e utilizada
-            no acompanhamento da animação.
-          </p>
-          <a
-            class="credito-musica-ligacao"
-            href="https://www.youtube.com/watch?v=bXeyQ7klvk4"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span class="credito-musica-icone" aria-hidden="true">♪</span>
-            Consultar música original no YouTube
-          </a>
-          <p class="observacao">
-            Autor e condições de utilização ainda por confirmar.
-          </p>
-        </div>
-      </div>
-    </section>
+            const rato = window.matchMedia(
+                "(hover: hover) and (pointer: fine)"
+            );
 
-  </main>
+            function fecharOutros(ativo) {
+                grupos.forEach(grupo => {
+                    if (grupo !== ativo) {
+                        grupo.open = false;
+                    }
+                });
+            }
 
-  <!-- RODAPÉ -->
-  <footer class="rodape">
-    <p class="rodape-assinatura">
-      ✦ EVA GUEDELHA ✦
-    </p>
+            grupos.forEach(grupo => {
 
-    <p>
-      Universo em Movimento · Produção Multimédia · 2026/2027
-    </p>
+                grupo.addEventListener("pointerenter", () => {
+                    if (!rato.matches) return;
 
-    <div class="rodape-acoes">
-      <a href="../Portefolio/index.html">
-        Voltar ao portefólio
-      </a>
+                    fecharOutros(grupo);
+                    grupo.open = true;
+                });
 
-      <a href="../AR-%20Estrela/projeto.html">
-        Conhecer Estrela Viva
-      </a>
+                grupo.addEventListener("pointerleave", () => {
+                    if (rato.matches) {
+                        grupo.open = false;
+                    }
+                });
 
-      <a href="#inicio">
-        Voltar ao início ↑
-      </a>
-    </div>
-  </footer>
+                grupo.addEventListener("toggle", () => {
+                    if (grupo.open) {
+                        fecharOutros(grupo);
+                    }
+                });
 
-  <!-- JAVASCRIPT DO MENU -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const grupos = [
-        ...document.querySelectorAll(".menu-grupo")
-      ];
+                grupo.querySelectorAll("a").forEach(ligacao => {
+                    ligacao.addEventListener("click", () => {
+                        grupo.open = false;
+                    });
+                });
 
-      const rato = window.matchMedia(
-        "(hover: hover) and (pointer: fine)"
-      );
+            });
 
-      function fecharOutros(ativo) {
-        grupos.forEach(grupo => {
-          if (grupo !== ativo) {
-            grupo.open = false;
-          }
+            document.addEventListener("click", evento => {
+                if (!evento.target.closest(".menu-compacto")) {
+                    grupos.forEach(grupo => {
+                        grupo.open = false;
+                    });
+                }
+            });
+
+            document.addEventListener("keydown", evento => {
+                if (evento.key === "Escape") {
+                    grupos.forEach(grupo => {
+                        grupo.open = false;
+                    });
+                }
+            });
+
         });
-      }
-
-      grupos.forEach(grupo => {
-        grupo.addEventListener("pointerenter", () => {
-          if (!rato.matches) return;
-          fecharOutros(grupo);
-          grupo.open = true;
-        });
-
-        grupo.addEventListener("pointerleave", () => {
-          if (rato.matches) {
-            grupo.open = false;
-          }
-        });
-
-        grupo.addEventListener("toggle", () => {
-          if (grupo.open) {
-            fecharOutros(grupo);
-          }
-        });
-
-        grupo.querySelectorAll("a").forEach(ligacao => {
-          ligacao.addEventListener("click", () => {
-            grupo.open = false;
-          });
-        });
-      });
-
-      document.addEventListener("click", evento => {
-        if (!evento.target.closest(".menu-compacto")) {
-          grupos.forEach(grupo => {
-            grupo.open = false;
-          });
-        }
-      });
-
-      document.addEventListener("keydown", evento => {
-        if (evento.key === "Escape") {
-          grupos.forEach(grupo => {
-            grupo.open = false;
-          });
-        }
-      });
-    });
-  </script>
+    </script>
 
 </body>
 </html>
