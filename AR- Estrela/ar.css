@@ -1,3 +1,4 @@
+
 /* =========================================
    1. TIPOGRAFIA
 ========================================= */
@@ -167,7 +168,6 @@ a {
 
 .estrela {
     position: absolute;
-
     color: #E8F7FF;
     line-height: 1;
 
@@ -233,7 +233,7 @@ a {
 }
 
 /* =========================================
-   7. ESFERA NO CANTO INFERIOR DIREITO
+   7. ESFERA DECORATIVA
 ========================================= */
 
 .esfera-decorativa {
@@ -305,65 +305,139 @@ a {
 }
 
 /* =========================================
-   9B. AJUDA DO ECRÃ DE ERRO
+   10. AJUDA INTERATIVA DA CÂMARA
 ========================================= */
+
+/* Permitir deslocamento do conteúdo no erro */
+
+#erro {
+    align-items: flex-start;
+}
+
+#erro .conteudo-ecra {
+    margin: auto;
+}
+
+/* Aba recolhível */
 
 .caixa-ajuda-camera {
     width: 100%;
     max-width: 540px;
 
     margin-top: -6px;
-    padding: 20px 22px;
 
-    text-align: left;
-
+    border: 1px solid rgba(255,255,255,0.40);
     border-radius: 24px;
-    border: 1px solid rgba(255,255,255,0.34);
 
     background: rgba(255,255,255,0.14);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
 
-    box-shadow: 0 10px 30px rgba(16,44,73,0.16);
+    box-shadow:
+        0 10px 30px rgba(16,44,73,0.16);
+
+    overflow: hidden;
+    text-align: left;
 }
 
-.titulo-ajuda-camera {
-    margin-bottom: 12px;
+/* Título clicável */
 
-    color: #FFFFFF;
+.titulo-ajuda-camera {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 18px 22px;
 
     font-family: Georgia, serif;
     font-size: 19px;
-    font-weight: 700;
-    line-height: 1.25;
+    font-weight: bold;
+    line-height: 1.35;
+
+    color: white;
+
+    cursor: pointer;
+    list-style: none;
 }
 
-.lista-ajuda-camera {
-    margin-left: 20px;
+.titulo-ajuda-camera::-webkit-details-marker {
+    display: none;
+}
 
-    color: rgba(255,255,255,0.96);
+/* Símbolo + e - */
+
+.titulo-ajuda-camera::after {
+    content: "+";
+
+    margin-left: auto;
+
+    font-family: Arial, sans-serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1;
+
+    color: #E4F4FC;
+}
+
+.caixa-ajuda-camera[open] .titulo-ajuda-camera {
+    border-bottom:
+        1px solid rgba(255,255,255,0.22);
+}
+
+.caixa-ajuda-camera[open] .titulo-ajuda-camera::after {
+    content: "−";
+}
+
+.titulo-ajuda-camera:focus-visible {
+    outline: 3px solid white;
+    outline-offset: -4px;
+}
+
+.ajuda-icone {
+    color: #E4F4FC;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+/* Conteúdo expansível */
+
+.ajuda-conteudo {
+    padding: 18px 23px 23px;
 
     font-family: Arial, sans-serif;
     font-size: 15px;
-    line-height: 1.7;
+    line-height: 1.65;
+}
+
+.ajuda-introducao {
+    margin-bottom: 13px;
+}
+
+.lista-ajuda-camera {
+    padding-left: 22px;
 }
 
 .lista-ajuda-camera li + li {
-    margin-top: 5px;
+    margin-top: 9px;
+}
+
+.lista-ajuda-camera li::marker {
+    color: #E4F4FC;
+    font-weight: bold;
 }
 
 .nota-ajuda-camera {
-    margin-top: 14px;
+    margin-top: 16px;
+    padding: 13px 15px;
 
-    color: rgba(228,244,252,0.96);
+    border-left: 3px solid #E4F4FC;
 
-    font-family: Arial, sans-serif;
+    background: rgba(16,44,73,0.20);
+    border-radius: 0 12px 12px 0;
+
     font-size: 14px;
-    line-height: 1.6;
 }
 
 /* =========================================
-   10. TÍTULO PRINCIPAL
+   11. TÍTULO PRINCIPAL
 ========================================= */
 
 .titulo-principal {
@@ -387,7 +461,7 @@ a {
 }
 
 /* =========================================
-   11. TEXTO PRINCIPAL
+   12. TEXTO PRINCIPAL
 ========================================= */
 
 .texto-principal {
@@ -401,7 +475,7 @@ a {
 }
 
 /* =========================================
-   12. BOTÃO INICIAR
+   13. BOTÃO PRINCIPAL
 ========================================= */
 
 .botao-principal {
@@ -449,7 +523,7 @@ a {
 }
 
 /* =========================================
-   13. TEXTO SECUNDÁRIO E VOLTAR
+   14. TEXTO SECUNDÁRIO E VOLTAR
 ========================================= */
 
 .texto-secundario {
@@ -484,7 +558,7 @@ a {
 }
 
 /* =========================================
-   14. ECRÃ DE CARREGAMENTO
+   15. ECRÃ DE CARREGAMENTO
 ========================================= */
 
 #circulo-progresso {
@@ -562,7 +636,7 @@ a {
 }
 
 /* =========================================
-   15. ECRÃ DE ERRO
+   16. ECRÃ DE ERRO
 ========================================= */
 
 .icone-erro {
@@ -590,7 +664,7 @@ a {
 }
 
 /* =========================================
-   16. CÂMARA MINDAR
+   17. CÂMARA MINDAR
 ========================================= */
 
 #scanner {
@@ -632,7 +706,7 @@ a {
 }
 
 /* =========================================
-   17. CONTROLOS DA CÂMARA
+   18. CONTROLOS DA CÂMARA
 ========================================= */
 
 .barra-scanner {
@@ -674,13 +748,16 @@ a {
 }
 
 /* =========================================
-   18. MENSAGEM NO SCANNER
+   19. MENSAGEM NO SCANNER
 ========================================= */
 
 .mensagem-scanner {
     position: absolute;
 
-    bottom: max(30px, env(safe-area-inset-bottom));
+    bottom: max(
+        30px,
+        env(safe-area-inset-bottom)
+    );
 
     left: 50%;
     transform: translateX(-50%);
@@ -706,7 +783,7 @@ a {
 }
 
 /* =========================================
-   19. CONTAGEM DECRESCENTE
+   20. CONTAGEM DECRESCENTE
 ========================================= */
 
 #contagem {
@@ -731,7 +808,7 @@ a {
 }
 
 /* =========================================
-   20. TABLETS
+   21. TABLETS
 ========================================= */
 
 @media (max-width: 800px) {
@@ -753,7 +830,7 @@ a {
 }
 
 /* =========================================
-   21. TELEMÓVEIS
+   22. TELEMÓVEIS
 ========================================= */
 
 @media (max-width: 500px) {
@@ -824,7 +901,7 @@ a {
 }
 
 /* =========================================
-   22. ACESSIBILIDADE
+   23. ACESSIBILIDADE
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -837,25 +914,31 @@ a {
 }
 
 /* =========================================
-   AJUSTES DA AJUDA EM ECRÃS PEQUENOS
+   24. AJUSTES DO TUTORIAL NO TELEMÓVEL
 ========================================= */
 
 @media (max-width: 520px) {
-    .caixa-ajuda-camera {
-        padding: 18px 18px;
-        border-radius: 20px;
-    }
-
     .titulo-ajuda-camera {
+        padding: 16px;
         font-size: 17px;
     }
 
-    .lista-ajuda-camera {
+    .ajuda-conteudo {
+        padding: 16px;
         font-size: 14px;
-        line-height: 1.65;
     }
 
     .nota-ajuda-camera {
         font-size: 13px;
+    }
+
+    #erro .conteudo-ecra {
+        gap: 16px;
+    }
+
+    #erro .icone-erro {
+        width: 95px;
+        height: 95px;
+        font-size: 54px;
     }
 }

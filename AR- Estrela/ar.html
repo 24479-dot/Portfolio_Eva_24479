@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-PT">
 
@@ -13,10 +14,11 @@
 
     <title>Estrela Viva | Eva Guedelha</title>
 
-    <link rel="stylesheet" href="./ar.css?v=65">
+    <link rel="stylesheet" href="./ar.css?v=66">
 
     <script src="./ar.js?v=61" defer></script>
     <script src="./diagnostico.js?v=3" defer></script>
+
 </head>
 
 <body>
@@ -149,28 +151,70 @@
                 a experiência AR.
             </p>
 
-            <div
+            <!-- TUTORIAL INTERATIVO -->
+
+            <details
                 id="ajuda-camera"
                 class="caixa-ajuda-camera"
                 hidden
             >
-                <h3 class="titulo-ajuda-camera">
-                    Verifica o acesso à câmara
-                </h3>
 
-                <ol class="lista-ajuda-camera">
-                    <li>Abre as definições do navegador.</li>
-                    <li>Vai a <strong>Definições do site</strong> ou <strong>Permissões</strong>.</li>
-                    <li>Entra em <strong>Câmara</strong>.</li>
-                    <li>Procura <strong>24479-dot.github.io</strong> e seleciona <strong>Permitir</strong>.</li>
-                    <li>Volta a esta página e toca em <strong>Tentar novamente</strong>.</li>
-                </ol>
+                <summary class="titulo-ajuda-camera">
+                    <span
+                        class="ajuda-icone"
+                        aria-hidden="true"
+                    >
+                        ✦
+                    </span>
 
-                <p class="nota-ajuda-camera">
-                    Se estiveres noutro navegador ou dispositivo,
-                    verifica as permissões da câmara nas definições do site.
-                </p>
-            </div>
+                    <span>
+                        Como permitir o acesso à câmara?
+                    </span>
+                </summary>
+
+                <div class="ajuda-conteudo">
+
+                    <p class="ajuda-introducao">
+                        Se o Chrome não conseguir aceder à câmara,
+                        segue estes passos no telemóvel:
+                    </p>
+
+                    <ol class="lista-ajuda-camera">
+
+                        <li>
+                            Toca no ícone das
+                            <strong>definições do site</strong>,
+                            ao lado do endereço.
+                        </li>
+
+                        <li>
+                            Abre
+                            <strong>Permissões</strong>
+                            ou
+                            <strong>Definições do site</strong>.
+                        </li>
+
+                        <li>
+                            Em <strong>Câmara</strong>,
+                            seleciona <strong>Permitir</strong>.
+                        </li>
+
+                        <li>
+                            Volta à página e toca em
+                            <strong>Tentar novamente</strong>.
+                        </li>
+
+                    </ol>
+
+                    <p class="nota-ajuda-camera">
+                        Se não encontrares a opção, abre as definições
+                        do Chrome → Definições de sites → Câmara
+                        e verifica a autorização para este site.
+                    </p>
+
+                </div>
+
+            </details>
 
             <button
                 id="botao-tentar"
