@@ -3,16 +3,83 @@
 <html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#091C2D">
-
-    <meta name="description"
-          content="Universo em Movimento — experiência de realidade aumentada física de Eva Guedelha.">
+    <meta name="description" content="Universo em Movimento — experiência de realidade aumentada física de Eva Guedelha.">
 
     <title>Universo em Movimento | Eva Guedelha</title>
-
     <link rel="stylesheet" href="./projeto.css?v=14">
+
+    <style>
+        /* IMAGEM PRINCIPAL — PREENCHIMENTO TOTAL */
+
+        .imagem-destaque.imagem-projeto-principal {
+            position: relative;
+            width: 100%;
+            height: 440px;
+            min-height: 440px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .imagem-projeto-principal img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-height: none;
+            object-fit: cover;
+            object-position: center center;
+            margin: 0;
+            border-radius: 0;
+        }
+
+        /* CRÉDITOS MUSICAIS */
+
+        .credito-linha .credito-musica-ligacao {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 44px;
+            margin-top: 16px;
+            padding: 10px 16px;
+            border: 1px solid currentColor;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: transform .2s ease, background-color .2s ease;
+        }
+
+        .credito-linha .credito-musica-ligacao:hover {
+            transform: translateY(-2px);
+            background: rgba(127, 169, 208, .10);
+        }
+
+        .credito-musica-icone {
+            font-size: 21px;
+            line-height: 1;
+        }
+
+        @media (max-width: 700px) {
+            .imagem-destaque.imagem-projeto-principal {
+                height: 320px;
+                min-height: 320px;
+                padding: 0;
+            }
+
+            .imagem-projeto-principal img {
+                height: 100%;
+                max-height: none;
+            }
+
+            .credito-linha .credito-musica-ligacao {
+                max-width: 100%;
+                white-space: normal;
+            }
+        }
+    </style>
 </head>
 
 <body class="pagina-espaco">
@@ -20,7 +87,6 @@
     <!-- MENU FIXO -->
 
     <header class="cabecalho" id="topo">
-
         <nav class="menu menu-compacto"
              aria-label="Navegação do Universo em Movimento">
 
@@ -73,7 +139,6 @@
             </details>
 
         </nav>
-
     </header>
 
     <main>
@@ -91,43 +156,32 @@
 
             <div class="hero-conteudo">
 
-                <p class="sobretitulo">
-                    ✦ EVA GUEDELHA ✦
-                </p>
+                <p class="sobretitulo">✦ EVA GUEDELHA ✦</p>
 
                 <p class="identificacao">
                     02 / REALIDADE AUMENTADA FÍSICA
                 </p>
 
-                <h1>
-                    Universo
-                    <span>em Movimento</span>
-                </h1>
+                <h1>Universo <span>em Movimento</span></h1>
 
                 <p class="hero-descricao">
                     Uma viagem pelo espaço onde uma imagem
-                    impressa ganha vida através da
-                    realidade aumentada.
+                    impressa ganha vida através da realidade aumentada.
                 </p>
 
                 <div class="acoes-hero">
-
-                    <a class="botao botao-claro"
-                       href="./index.html">
+                    <a class="botao botao-claro" href="./index.html">
                         ✦ Iniciar experiência
                     </a>
 
-                    <a class="botao botao-contorno"
-                       href="#conceito">
+                    <a class="botao botao-contorno" href="#conceito">
                         Descobrir o projeto ↓
                     </a>
-
                 </div>
 
             </div>
 
             <div class="esfera" aria-hidden="true"></div>
-
         </section>
 
         <!-- 01 — CONCEITO -->
@@ -141,18 +195,12 @@
 
             <div class="grelha-duas">
 
-                <div class="imagem-destaque imagem-espacial">
-
-                    <div class="planeta-decorativo"
-                         aria-hidden="true">
-                        <span class="anel"></span>
-                        <span class="corpo"></span>
-                    </div>
-
-                    <p class="legenda-ilustracao">
-                        UNIVERSO EM MOVIMENTO
-                    </p>
-
+                <div class="imagem-destaque imagem-espacial imagem-projeto-principal">
+                    <img
+                        src="./material%20do%20processo/imagem%20da%20ar.png"
+                        alt="Registo visual da experiência AR Universo em Movimento, com o planeta em destaque"
+                        loading="lazy"
+                    >
                 </div>
 
                 <div class="texto-conceito">
@@ -180,8 +228,7 @@
                         de conhecer o meu trabalho.
                     </p>
 
-                    <a class="botao botao-azul"
-                       href="./index.html">
+                    <a class="botao botao-azul" href="./index.html">
                         ✦ Explorar a experiência
                     </a>
 
@@ -193,15 +240,10 @@
 
         <!-- 02 — DEMONSTRAÇÃO -->
 
-        <section class="secao secao-suave"
-                 id="demonstracao">
+        <section class="secao secao-suave" id="demonstracao">
 
             <div class="secao-topo">
-
-                <span class="numero">
-                    02 / DEMONSTRAÇÃO
-                </span>
-
+                <span class="numero">02 / DEMONSTRAÇÃO</span>
                 <h2>A experiência em funcionamento</h2>
 
                 <p>
@@ -212,15 +254,12 @@
                     a reprodução da animação
                     e a perda do marcador.
                 </p>
-
             </div>
 
             <div class="video-cartao video-demonstracao">
-
                 <div class="media-pendente">
 
                     <span aria-hidden="true">▶</span>
-
                     <h3>Demonstração com webcam</h3>
 
                     <p>
@@ -234,7 +273,6 @@
                     </small>
 
                 </div>
-
             </div>
 
             <p class="legenda-simples">
@@ -249,9 +287,7 @@
         <section class="secao" id="instrucoes">
 
             <div class="secao-topo">
-                <span class="numero">
-                    03 / INSTRUÇÕES
-                </span>
+                <span class="numero">03 / INSTRUÇÕES</span>
                 <h2>Como utilizar</h2>
             </div>
 
@@ -286,8 +322,7 @@
                         <h3>Autoriza a webcam</h3>
                         <p>
                             Permite o acesso à webcam
-                            quando o navegador solicitar
-                            autorização.
+                            quando o navegador solicitar autorização.
                         </p>
                     </div>
                 </li>
@@ -311,8 +346,7 @@
                         <p>
                             Aguarda pelo reconhecimento.
                             A música começa primeiro
-                            e o vídeo surge dois
-                            segundos depois.
+                            e o vídeo surge dois segundos depois.
                         </p>
                     </div>
                 </li>
@@ -323,9 +357,8 @@
                         <h3>Experimenta novamente</h3>
                         <p>
                             Retira o planeta do campo
-                            de visão para interromper
-                            a animação. Volta a mostrá-lo
-                            para reiniciar.
+                            de visão para interromper a animação.
+                            Volta a mostrá-lo para reiniciar.
                         </p>
                     </div>
                 </li>
@@ -334,7 +367,6 @@
 
             <div class="nota">
                 <strong>✦ Uma pequena dica</strong>
-
                 <p>
                     Para um melhor reconhecimento,
                     mantém o planeta estável,
@@ -357,14 +389,12 @@
             <div class="grelha-duas">
 
                 <div class="imagem-destaque">
-
                     <img
                         src="../Portefolio/imagens/ar%20targuet%20fisico.png"
                         alt="Imagem do planeta utilizada como marcador físico"
                         loading="lazy"
                         class="imagem-marcador"
                     >
-
                 </div>
 
                 <div class="texto-conceito">
@@ -397,8 +427,7 @@
 
                     <p class="nota-pequena">
                         Confirma que o PDF contém o mesmo
-                        planeta do marcador utilizado
-                        na experiência.
+                        planeta do marcador utilizado na experiência.
                     </p>
 
                 </div>
@@ -412,11 +441,7 @@
         <section class="secao" id="sem-camara">
 
             <div class="secao-topo">
-
-                <span class="numero">
-                    05 / ANIMAÇÃO ORIGINAL
-                </span>
-
+                <span class="numero">05 / ANIMAÇÃO ORIGINAL</span>
                 <h2>Experiência sem câmara</h2>
 
                 <p>
@@ -425,11 +450,9 @@
                     Aqui podes assistir ao vídeo
                     original do Universo em Movimento.
                 </p>
-
             </div>
 
             <div class="video-cartao">
-
                 <video
                     class="video-projeto"
                     controls
@@ -444,22 +467,14 @@
 
                     O teu navegador não suporta este vídeo.
                 </video>
-
             </div>
 
             <div class="legenda-video">
-
                 <div>
-                    <strong>
-                        Universo em Movimento — Animação
-                    </strong>
-                    <p>
-                        Animação utilizada na experiência AR.
-                    </p>
+                    <strong>Universo em Movimento — Animação</strong>
+                    <p>Animação utilizada na experiência AR.</p>
                 </div>
-
                 <span>Formato MP4</span>
-
             </div>
 
             <p class="legenda-simples">
@@ -475,11 +490,7 @@
         <section class="secao secao-suave" id="processo">
 
             <div class="secao-topo">
-
-                <span class="numero">
-                    06 / PROCESSO CRIATIVO
-                </span>
-
+                <span class="numero">06 / PROCESSO CRIATIVO</span>
                 <h2>Da animação à realidade aumentada</h2>
 
                 <p>
@@ -488,7 +499,6 @@
                     até à animação e à sua integração
                     com o marcador físico.
                 </p>
-
             </div>
 
             <div class="grelha-etapas">
@@ -506,18 +516,14 @@
                     </div>
 
                     <div class="etapa-conteudo">
-
                         <span class="numero">ETAPA 01</span>
-
                         <h3>Conceito e storyboard</h3>
-
                         <p>
                             O storyboard permitiu planear
                             os movimentos e organizar
                             a sequência visual dos elementos
                             da animação espacial.
                         </p>
-
                     </div>
 
                 </article>
@@ -535,11 +541,8 @@
                     </div>
 
                     <div class="etapa-conteudo">
-
                         <span class="numero">ETAPA 02</span>
-
                         <h3>Criação e animação</h3>
-
                         <p>
                             No Adobe After Effects,
                             trabalhei o movimento dos
@@ -547,7 +550,6 @@
                             criar uma composição animada
                             com temática espacial.
                         </p>
-
                     </div>
 
                 </article>
@@ -561,7 +563,6 @@
                 <div class="etapa-conteudo etapa-ar-intro">
 
                     <span class="numero">ETAPA 03</span>
-
                     <h3>Integração em realidade aumentada</h3>
 
                     <p>
@@ -579,68 +580,6 @@
 
                 </div>
 
-                <div class="ar-showcase-grid">
-
-                    <!-- IMAGEM DA AR -->
-
-                    <div class="ar-showcase-card">
-
-                        <div class="ar-showcase-media">
-                            <img
-                                src="./material%20do%20processo/imagem%20da%20ar.png"
-                                alt="Imagem da experiência de realidade aumentada"
-                                loading="lazy"
-                            >
-                        </div>
-
-                        <div class="ar-showcase-content">
-
-                            <span class="numero">REGISTO 01</span>
-
-                            <h4>A experiência em AR</h4>
-
-                            <p>
-                                Registo visual da experiência
-                                de realidade aumentada
-                                com temática espacial.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <!-- FOTOGRAFIA AR COM RECORTE -->
-
-                    <div class="ar-showcase-card">
-
-                        <div class="ar-showcase-media foto-ar-container">
-
-                            <img
-                                src="./material%20do%20processo/espa%C3%A7o%20ar.jpeg"
-                                alt="Experiência de realidade aumentada em funcionamento"
-                                class="foto-ar-recortada"
-                                loading="lazy"
-                            >
-
-                        </div>
-
-                        <div class="ar-showcase-content">
-
-                            <span class="numero">REGISTO 02</span>
-
-                            <h4>A experiência em funcionamento</h4>
-
-                            <p>
-                                Fotografia da experiência real
-                                com a webcam e o marcador físico.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
             </article>
 
         </section>
@@ -652,7 +591,6 @@
             <div class="secao-topo">
                 <span class="numero">07 / FICHA TÉCNICA</span>
                 <h2>Informação técnica</h2>
-
                 <p>
                     Características da experiência
                     e configurações utilizadas no projeto.
@@ -660,7 +598,6 @@
             </div>
 
             <div class="ficha-tecnica">
-
                 <dl>
                     <div><dt>Projeto</dt><dd>Universo em Movimento</dd></div>
                     <div><dt>Autora</dt><dd>Eva Guedelha</dd></div>
@@ -695,7 +632,6 @@
                     <div><dt>Recursos locais</dt><dd>A medir</dd></div>
                     <div><dt>Peso total exato da página</dt><dd>Não determinado</dd></div>
                 </dl>
-
             </div>
 
             <p class="legenda-simples">
@@ -775,9 +711,7 @@
             </div>
 
             <div class="nota">
-
                 <strong>✦ Avaliação e melhoria</strong>
-
                 <p>
                     Os testes funcionais confirmaram
                     a deteção do marcador, a reprodução
@@ -785,7 +719,6 @@
                     FPS e tamanhos dos ficheiros
                     permanecem pendentes.
                 </p>
-
             </div>
 
         </section>
@@ -795,9 +728,7 @@
         <section class="secao" id="reflexao">
 
             <div class="secao-topo">
-                <span class="numero">
-                    09 / REFLEXÃO CONCEPTUAL
-                </span>
+                <span class="numero">09 / REFLEXÃO CONCEPTUAL</span>
                 <h2>Mais do que uma animação</h2>
             </div>
 
@@ -846,9 +777,7 @@
         <section class="secao secao-suave" id="creditos">
 
             <div class="secao-topo">
-                <span class="numero">
-                    10 / CRÉDITOS E REFERÊNCIAS
-                </span>
+                <span class="numero">10 / CRÉDITOS E REFERÊNCIAS</span>
                 <h2>Ferramentas e referências</h2>
             </div>
 
@@ -863,13 +792,20 @@
                 </div>
 
                 <div class="credito-linha">
+                    <h3>Ilustrações e elementos gráficos</h3>
+                    <p>
+                        Animação e composição gráfica desenvolvidas
+                        para esta experiência.
+                    </p>
+                </div>
+
+                <div class="credito-linha">
                     <h3>Software de animação</h3>
                     <p>Adobe After Effects.</p>
                 </div>
 
                 <div class="credito-linha">
                     <h3>Realidade aumentada</h3>
-
                     <p>MindAR e A-Frame.</p>
 
                     <a href="https://hiukim.github.io/mind-ar-js-doc/"
@@ -892,15 +828,21 @@
 
                 <div class="credito-linha">
                     <h3>Música</h3>
-
                     <p>
-                        Ficheiro utilizado:
-                        musica.mp3.
+                        Música disponibilizada no YouTube e utilizada
+                        no acompanhamento da animação.
                     </p>
 
+                    <a class="credito-musica-ligacao"
+                       href="https://www.youtube.com/watch?v=bXeyQ7klvk4"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <span class="credito-musica-icone" aria-hidden="true">♪</span>
+                        Consultar música original no YouTube
+                    </a>
+
                     <p class="observacao">
-                        Autor, origem e condições de utilização
-                        ainda por confirmar.
+                        Autor e condições de utilização ainda por confirmar.
                     </p>
                 </div>
 
@@ -914,16 +856,13 @@
 
     <footer class="rodape">
 
-        <p class="rodape-assinatura">
-            ✦ EVA GUEDELHA ✦
-        </p>
+        <p class="rodape-assinatura">✦ EVA GUEDELHA ✦</p>
 
         <p>
             Universo em Movimento · Produção Multimédia · 2026/2027
         </p>
 
         <div class="rodape-acoes">
-
             <a href="../Portefolio/index.html">
                 Voltar ao portefólio
             </a>
@@ -932,10 +871,7 @@
                 Conhecer Estrela Viva
             </a>
 
-            <a href="#inicio">
-                Voltar ao início ↑
-            </a>
-
+            <a href="#inicio">Voltar ao início ↑</a>
         </div>
 
     </footer>
@@ -980,7 +916,6 @@
                         grupo.open = false;
                     });
                 });
-
             });
 
             document.addEventListener("click", evento => {
@@ -994,7 +929,6 @@
                     grupos.forEach(grupo => grupo.open = false);
                 }
             });
-
         });
     </script>
 

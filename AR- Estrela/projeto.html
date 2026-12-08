@@ -8,16 +8,80 @@
     <meta name="description" content="Estrela Viva — experiência de realidade aumentada digital de Eva Guedelha.">
     <title>Estrela Viva | Eva Guedelha</title>
     <link rel="stylesheet" href="./projeto.css?v=13">
+
+    <!-- Acabamento visual comum às duas páginas AR -->
+    <style>
+        .imagem-destaque.imagem-projeto-principal {
+            position: relative;
+            min-height: 440px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .imagem-projeto-principal img {
+            display: block;
+            width: 100%;
+            max-height: 460px;
+            object-fit: contain;
+            object-position: center;
+            margin: auto;
+            border-radius: 14px;
+        }
+
+        .credito-linha .credito-musica-ligacao {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 44px;
+            margin-top: 16px;
+            padding: 10px 16px;
+            border: 1px solid currentColor;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: transform .2s ease, background-color .2s ease;
+        }
+
+        .credito-linha .credito-musica-ligacao:hover {
+            transform: translateY(-2px);
+            background: rgba(127, 169, 208, .10);
+        }
+
+        .credito-musica-icone {
+            font-size: 21px;
+            line-height: 1;
+        }
+
+        @media (max-width: 700px) {
+            .imagem-destaque.imagem-projeto-principal {
+                min-height: 290px;
+                padding: 12px;
+            }
+
+            .imagem-projeto-principal img {
+                max-height: 390px;
+            }
+
+            .credito-linha .credito-musica-ligacao {
+                max-width: 100%;
+                white-space: normal;
+            }
+        }
+    </style>
 </head>
 
 <body class="pagina-estrela">
 
     <!-- MENU FIXO -->
-
     <header class="cabecalho" id="topo">
-        <nav class="menu menu-compacto" aria-label="Navegação da Estrela Viva">
+        <nav class="menu menu-compacto"
+             aria-label="Navegação da Estrela Viva">
 
-            <a class="menu-principal" href="../Portefolio/index.html#experiencias-ar">
+            <a class="menu-principal"
+               href="../Portefolio/index.html#experiencias-ar">
                 Portefólio
             </a>
 
@@ -58,19 +122,18 @@
                 <div class="submenu">
                     <a href="#reflexao">Reflexão</a>
                     <a href="#creditos">Créditos</a>
-                    <a href="../AR-Espa%C3%A7o/projeto.html">Conhecer AR Espaço</a>
+                    <a href="../AR-Espa%C3%A7o/projeto.html">
+                        Conhecer AR Espaço
+                    </a>
                 </div>
             </details>
-
         </nav>
     </header>
 
     <main>
 
         <!-- APRESENTAÇÃO -->
-
         <section class="hero" id="inicio">
-
             <div class="estrelas-decorativas" aria-hidden="true">
                 <span>✦</span>
                 <span>✧</span>
@@ -79,9 +142,7 @@
             </div>
 
             <div class="hero-conteudo">
-
                 <p class="sobretitulo">✦ EVA GUEDELHA ✦</p>
-
                 <p class="identificacao">
                     01 / REALIDADE AUMENTADA DIGITAL
                 </p>
@@ -102,14 +163,12 @@
                         Descobrir o projeto ↓
                     </a>
                 </div>
-
             </div>
 
             <div class="esfera" aria-hidden="true"></div>
         </section>
 
         <!-- 01 — CONCEITO -->
-
         <section class="secao" id="conceito">
             <div class="secao-topo">
                 <span class="numero">01 / CONCEITO</span>
@@ -117,7 +176,7 @@
             </div>
 
             <div class="grelha-duas">
-                <div class="imagem-destaque">
+                <div class="imagem-destaque imagem-projeto-principal">
                     <img
                         src="../Portefolio/imagens/Eva%20Desenho.png"
                         alt="Ilustração original de uma personagem numa estrela azul"
@@ -154,11 +213,11 @@
         </section>
 
         <!-- 02 — DEMONSTRAÇÃO -->
-
         <section class="secao secao-suave" id="demonstracao">
             <div class="secao-topo">
                 <span class="numero">02 / DEMONSTRAÇÃO</span>
                 <h2>A experiência em funcionamento</h2>
+
                 <p>
                     Descobre como a estrela ganha vida através da realidade
                     aumentada. Este vídeo mostra a experiência real a
@@ -172,8 +231,7 @@
                     controls
                     playsinline
                     preload="metadata"
-                    aria-label="Demonstração da Estrela Viva no telemóvel"
-                >
+                    aria-label="Demonstração da Estrela Viva no telemóvel">
                     <source
                         src="./material%20do%20processo/video%20da%20ar%20a%20dar.mp4"
                         type="video/mp4"
@@ -189,7 +247,6 @@
         </section>
 
         <!-- 03 — INSTRUÇÕES -->
-
         <section class="secao" id="instrucoes">
             <div class="secao-topo">
                 <span class="numero">03 / INSTRUÇÕES</span>
@@ -263,7 +320,6 @@
         </section>
 
         <!-- 04 — MARCADOR -->
-
         <section class="secao secao-suave" id="marcador">
             <div class="secao-topo">
                 <span class="numero">04 / MARCADOR</span>
@@ -296,12 +352,10 @@
                         formato PDF para experimentar a realidade aumentada.
                     </p>
 
-                    <a
-                        class="botao botao-azul"
-                        href="./material%20do%20processo/Imagem%20da%20estrela%20.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
+                    <a class="botao botao-azul"
+                       href="./material%20do%20processo/Imagem%20da%20estrela%20.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer">
                         ✦ Ver ou descarregar PDF
                     </a>
                 </div>
@@ -309,7 +363,6 @@
         </section>
 
         <!-- 05 — ANIMAÇÃO ORIGINAL -->
-
         <section class="secao" id="sem-camara">
             <div class="secao-topo">
                 <span class="numero">05 / ANIMAÇÃO ORIGINAL</span>
@@ -327,8 +380,7 @@
                     controls
                     playsinline
                     preload="metadata"
-                    aria-label="Animação original da Estrela Viva"
-                >
+                    aria-label="Animação original da Estrela Viva">
                     <source
                         src="./material%20do%20processo/AR_Estrela_animacao_com_musica.mp4"
                         type="video/mp4"
@@ -347,7 +399,6 @@
         </section>
 
         <!-- 06 — PROCESSO CRIATIVO -->
-
         <section class="secao secao-suave" id="processo">
             <div class="secao-topo">
                 <span class="numero">06 / PROCESSO CRIATIVO</span>
@@ -440,8 +491,7 @@
                                 controls
                                 playsinline
                                 preload="metadata"
-                                aria-label="Vídeo real da experiência AR"
-                            >
+                                aria-label="Vídeo real da experiência AR">
                                 <source
                                     src="./material%20do%20processo/video%20da%20ar%20a%20dar.mp4"
                                     type="video/mp4"
@@ -464,7 +514,6 @@
         </section>
 
         <!-- 07 — FICHA TÉCNICA -->
-
         <section class="secao" id="ficha-tecnica">
             <div class="secao-topo">
                 <span class="numero">07 / FICHA TÉCNICA</span>
@@ -525,7 +574,6 @@
         </section>
 
         <!-- 08 — TESTES E DESEMPENHO -->
-
         <section class="secao secao-suave" id="testes">
             <div class="secao-topo">
                 <span class="numero">08 / TESTES E DESEMPENHO</span>
@@ -598,7 +646,6 @@
         </section>
 
         <!-- 09 — REFLEXÃO CONCEPTUAL -->
-
         <section class="secao" id="reflexao">
             <div class="secao-topo">
                 <span class="numero">09 / REFLEXÃO CONCEPTUAL</span>
@@ -644,7 +691,6 @@
         </section>
 
         <!-- 10 — CRÉDITOS -->
-
         <section class="secao secao-suave" id="creditos">
             <div class="secao-topo">
                 <span class="numero">10 / CRÉDITOS E REFERÊNCIAS</span>
@@ -676,6 +722,18 @@
                 <div class="credito-linha">
                     <h3>Realidade aumentada</h3>
                     <p>MindAR e A-Frame.</p>
+
+                    <a href="https://hiukim.github.io/mind-ar-js-doc/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Documentação MindAR
+                    </a>
+
+                    <a href="https://aframe.io/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Documentação A-Frame
+                    </a>
                 </div>
 
                 <div class="credito-linha">
@@ -690,12 +748,13 @@
                         no acompanhamento da animação.
                     </p>
 
-                    <a
-                        href="https://www.youtube.com/watch?v=xNXhix9rrLE"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        ♪ Consultar música original no YouTube
+                    <a class="credito-musica-ligacao"
+                       href="https://www.youtube.com/watch?v=xNXhix9rrLE"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <span class="credito-musica-icone"
+                              aria-hidden="true">♪</span>
+                        Consultar música original no YouTube
                     </a>
 
                     <p class="observacao">
@@ -708,7 +767,6 @@
     </main>
 
     <!-- RODAPÉ -->
-
     <footer class="rodape">
         <p class="rodape-assinatura">✦ EVA GUEDELHA ✦</p>
 
@@ -717,13 +775,19 @@
         </p>
 
         <div class="rodape-acoes">
-            <a href="../Portefolio/index.html">Voltar ao portefólio</a>
+            <a href="../Portefolio/index.html">
+                Voltar ao portefólio
+            </a>
+
+            <a href="../AR-Espa%C3%A7o/projeto.html">
+                Conhecer Universo em Movimento
+            </a>
+
             <a href="#inicio">Voltar ao início ↑</a>
         </div>
     </footer>
 
     <!-- COMPORTAMENTO DO MENU -->
-
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             const grupos = [
@@ -775,6 +839,5 @@
             });
         });
     </script>
-
 </body>
 </html>
