@@ -1,4 +1,3 @@
-
 /* =========================================
    1. TIPOGRAFIA
 ========================================= */
@@ -64,7 +63,6 @@ body {
 body {
     color: white;
     background: var(--azul-profundo);
-
     font-family: Georgia, serif;
 }
 
@@ -164,7 +162,6 @@ a {
     inset: 0;
 
     z-index: 1;
-
     pointer-events: none;
 }
 
@@ -184,14 +181,12 @@ a {
 .estrela-1 {
     top: 13%;
     left: 10%;
-
     font-size: 30px;
 }
 
 .estrela-2 {
     top: 26%;
     right: 12%;
-
     font-size: 28px;
     animation-delay: -1s;
 }
@@ -199,7 +194,6 @@ a {
 .estrela-3 {
     bottom: 17%;
     left: 15%;
-
     font-size: 23px;
     animation-delay: -2s;
 }
@@ -207,7 +201,6 @@ a {
 .estrela-4 {
     bottom: 13%;
     right: 11%;
-
     font-size: 29px;
     animation-delay: -3s;
 }
@@ -215,7 +208,6 @@ a {
 .estrela-5 {
     top: 48%;
     left: 6%;
-
     font-size: 18px;
     animation-delay: -1.5s;
 }
@@ -223,7 +215,6 @@ a {
 .estrela-6 {
     top: 64%;
     right: 6%;
-
     font-size: 20px;
     animation-delay: -2.5s;
 }
@@ -310,8 +301,65 @@ a {
     font-weight: 800;
 
     letter-spacing: 3px;
-
     margin-bottom: 5px;
+}
+
+/* =========================================
+   9B. AJUDA DO ECRÃ DE ERRO
+========================================= */
+
+.caixa-ajuda-camera {
+    width: 100%;
+    max-width: 540px;
+
+    margin-top: -6px;
+    padding: 20px 22px;
+
+    text-align: left;
+
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.34);
+
+    background: rgba(255,255,255,0.14);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    box-shadow: 0 10px 30px rgba(16,44,73,0.16);
+}
+
+.titulo-ajuda-camera {
+    margin-bottom: 12px;
+
+    color: #FFFFFF;
+
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.lista-ajuda-camera {
+    margin-left: 20px;
+
+    color: rgba(255,255,255,0.96);
+
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.lista-ajuda-camera li + li {
+    margin-top: 5px;
+}
+
+.nota-ajuda-camera {
+    margin-top: 14px;
+
+    color: rgba(228,244,252,0.96);
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
 }
 
 /* =========================================
@@ -468,7 +516,6 @@ a {
     justify-content: center;
 
     border-radius: 50%;
-
     background: #365E84;
 }
 
@@ -633,10 +680,7 @@ a {
 .mensagem-scanner {
     position: absolute;
 
-    bottom: max(
-        30px,
-        env(safe-area-inset-bottom)
-    );
+    bottom: max(30px, env(safe-area-inset-bottom));
 
     left: 50%;
     transform: translateX(-50%);
@@ -691,7 +735,6 @@ a {
 ========================================= */
 
 @media (max-width: 800px) {
-
     .conteudo-ecra {
         gap: 20px;
     }
@@ -714,7 +757,6 @@ a {
 ========================================= */
 
 @media (max-width: 500px) {
-
     .conteudo-ecra {
         gap: 17px;
         padding: 25px 6px;
@@ -786,11 +828,34 @@ a {
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
         animation: none !important;
         transition: none !important;
+    }
+}
+
+/* =========================================
+   AJUSTES DA AJUDA EM ECRÃS PEQUENOS
+========================================= */
+
+@media (max-width: 520px) {
+    .caixa-ajuda-camera {
+        padding: 18px 18px;
+        border-radius: 20px;
+    }
+
+    .titulo-ajuda-camera {
+        font-size: 17px;
+    }
+
+    .lista-ajuda-camera {
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    .nota-ajuda-camera {
+        font-size: 13px;
     }
 }
