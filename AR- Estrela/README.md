@@ -545,7 +545,14 @@ Shrikhand e Arial.
 
 A experiência utiliza um ficheiro musical separado da animação e uma versão MP4 com áudio incorporado.
 
-A identificação completa da obra musical, a autoria e as condições de utilização ainda precisam de ser confirmadas antes da entrega final.
+**Autor:** Aerygarden.
+
+**Fonte:**  
+https://www.youtube.com/watch?v=HvQa5tolWro
+
+Na descrição do vídeo original, o autor permite o uso como música de fundo desde que lhe seja atribuída a autoria, mas proíbe a republicação independente noutros serviços ou canais.
+
+A permissão não esclarece expressamente o alojamento do MP3 em repositório público.
 
 ## 21. Estado atual do projeto
 
@@ -570,7 +577,7 @@ O comportamento visual e funcional principal foi verificado no dispositivo utili
 
 ### Verificações ainda recomendadas
 
-- Confirmar a identificação e os direitos de utilização da música.
+- Confirmar, se necessário, as condições de alojamento público do MP3.
 - Repetir os testes noutros dispositivos, se disponíveis.
 - Confirmar que todas as ligações e ficheiros continuam acessíveis na versão publicada.
 - Preparar e integrar as evidências finais na entrega académica.

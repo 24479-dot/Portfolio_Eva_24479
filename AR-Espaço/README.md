@@ -1,5 +1,5 @@
 
-# Universo em Movimento
+# Universo Vivo
 ## Experiência de Realidade Aumentada Física
 
 **Autora:** Eva Guedelha  
@@ -13,7 +13,7 @@
 
 ## 1. Apresentação do projeto
 
-Universo em Movimento é uma experiência de realidade aumentada física integrada no meu portefólio artístico.
+Universo Vivo é uma experiência de realidade aumentada física integrada no meu portefólio artístico.
 
 A experiência parte de uma animação de temática espacial e utiliza um planeta impresso como marcador para apresentar conteúdo digital através da webcam do computador.
 
@@ -47,7 +47,7 @@ O visitante participa ativamente na experiência, controlando a presença do con
 
 Um vídeo convencional permite assistir à animação, mas não exige interação com um objeto físico.
 
-No Universo em Movimento, o visitante participa na apresentação do conteúdo ao posicionar o planeta perante a webcam.
+No Universo Vivo, o visitante participa na apresentação do conteúdo ao posicionar o planeta perante a webcam.
 
 A realidade aumentada transforma o impresso numa interface de interação.
 
@@ -137,6 +137,7 @@ Estrutura funcional principal:
         |-- imagem da ar.png
         |-- espaço ar.jpeg
         |-- Universo_em_Movimento_com_musica.mp4
+        |-- video da ar do espaço.mp4
 
 A pasta de imagens do portefólio principal contém também o planeta utilizado na apresentação do projeto.
 
@@ -482,7 +483,7 @@ Não representam necessariamente a taxa de atualização da textura tridimension
 
 ## 16. Teste técnico no computador
 
-Foi realizado um novo diagnóstico do Universo em Movimento em 8 de dezembro de 2026, às 09h30.
+Foi realizado um novo diagnóstico do Universo Vivo em 8 de dezembro de 2026, às 09h30.
 
 ### Ambiente
 
@@ -693,7 +694,7 @@ Não substitui a demonstração da experiência real.
 
 O enunciado solicita uma gravação entre 20 e 50 segundos da experiência AR em funcionamento.
 
-A gravação deverá mostrar:
+A gravação prevista no enunciado deverá mostrar:
 
 - A webcam do computador.
 - O planeta impresso.
@@ -702,9 +703,13 @@ A gravação deverá mostrar:
 - A reprodução da animação.
 - A perda e recuperação do marcador.
 
-A gravação real da experiência com webcam ainda não foi integrada.
+A gravação real com webcam foi integrada na página do projeto, nas secções Demonstração e Processo criativo.
 
-Esta etapa será concluída quando estiver disponível uma câmara adequada para obter uma demonstração de boa qualidade.
+O ficheiro mantém o nome técnico:
+
+`material do processo/video da ar do espaço.mp4`
+
+A duração aproximada de 15 segundos é inferior ao intervalo de 20 a 50 segundos previsto no enunciado.
 
 ## 22. Limitações e melhorias futuras
 
@@ -768,17 +773,19 @@ Ficheiro utilizado:
 
 `animacao-espaco/musica/musica.mp3`
 
-Fonte anteriormente indicada:
+Fonte:
 
 https://www.youtube.com/watch?v=bXeyQ7klvk4
 
-A identificação completa da obra, a autoria e as condições de reutilização ainda precisam de ser confirmadas.
+**Autor:** Aerygarden.
 
-A disponibilidade de uma música no YouTube não constitui autorização automática para reutilização.
+Na descrição do vídeo original, o autor permite a utilização como música de fundo com atribuição, mas proíbe a republicação independente noutros serviços ou canais.
+
+Essa indicação não esclarece expressamente o alojamento do ficheiro MP3 em repositório público.
 
 ## 24. Estado atual do projeto
 
-O Universo em Movimento encontra-se implementado e integrado no portefólio publicado através do GitHub Pages.
+O Universo Vivo encontra-se implementado e integrado no portefólio publicado através do GitHub Pages.
 
 Estão disponíveis:
 
@@ -802,14 +809,14 @@ A apresentação visual pretendida foi confirmada nos testes realizados em 8 de 
 
 ### Verificações finais pendentes
 
-- Gravar a demonstração real de 20 a 50 segundos.
-- Confirmar a identificação e os direitos de utilização da música.
+- Rever, se possível, a demonstração de aproximadamente 15 s para cumprir os 20–50 s do enunciado.
+- Confirmar, se necessário, as condições de alojamento público do MP3.
 - Recolher, se possível, um diagnóstico da versão final de dez segundos.
 - Confirmar o funcionamento noutros computadores, se disponíveis.
 - Verificar todas as ligações e recursos antes da entrega académica.
 - Preparar as evidências para a apresentação oral.
 
-A experiência encontra-se funcional nos testes realizados, permanecendo pendentes a demonstração final e as verificações documentais indicadas.
+A experiência encontra-se funcional nos testes realizados, permanecendo as verificações finais de publicação e entrega indicadas.
 
 ---
 
