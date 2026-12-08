@@ -6,7 +6,7 @@
 **Curso:** CTeSP em Design Multimédia e Audiovisual  
 **Unidade curricular:** Produção Multimédia  
 **Ano letivo:** 2026/2027  
-**Tipo:** Realidade aumentada digital — imagem no ecrã  
+**Tipo:** Realidade aumentada digital — marcador apresentado num ecrã  
 **Tecnologia:** MindAR e A-Frame
 
 ---
@@ -15,19 +15,19 @@
 
 Estrela Viva é uma experiência de realidade aumentada digital integrada no meu portefólio artístico.
 
-O projeto parte de uma ilustração original, composta por uma personagem associada a uma estrela azul, que funciona como marcador visual para ativar uma animação.
+O projeto parte de uma ilustração original, composta por uma personagem associada a uma estrela azul, utilizada como marcador visual para ativar uma animação.
 
-A experiência foi concebida para ser utilizada através de dois dispositivos: o computador, onde é apresentado o portefólio, e o telemóvel, que reconhece a ilustração através da câmara.
+A experiência foi concebida para funcionar com dois dispositivos: um computador, onde é apresentado o portefólio, e um telemóvel, que reconhece a ilustração através da câmara.
 
 Ao apontar o telemóvel para a estrela apresentada no ecrã, o visitante descobre uma animação associada à imagem.
 
-O projeto combina ilustração digital, animação, música e programação web.
+O projeto combina ilustração digital, animação 2D, música e programação web.
 
 ## 2. Conceito e intenção artística
 
 A ideia surgiu da vontade de acrescentar movimento às minhas ilustrações e explorar uma forma diferente de apresentar o meu trabalho artístico.
 
-A estrela representa um elemento visual do meu universo criativo, permitindo estabelecer uma ligação entre a identidade do portefólio e a animação digital.
+A estrela representa um elemento visual do meu universo criativo, estabelecendo uma ligação entre a identidade do portefólio e a animação digital.
 
 A experiência procura despertar a curiosidade do visitante e incentivar a exploração da imagem para além da sua apresentação estática.
 
@@ -35,11 +35,11 @@ A experiência procura despertar a curiosidade do visitante e incentivar a explo
 
 ### O que acrescenta a realidade aumentada?
 
-A utilização da realidade aumentada permite transformar uma ilustração estática num elemento interativo.
+A utilização da realidade aumentada permite associar uma animação digital ao reconhecimento de uma ilustração específica.
 
-O visitante não se limita a reproduzir um vídeo: tem de localizar a estrela no portefólio, abrir a experiência no telemóvel e apontar a câmara para a imagem.
+O visitante não se limita a reproduzir um vídeo: tem de localizar a estrela, abrir a experiência no telemóvel e apontar a câmara para a imagem.
 
-Este processo estabelece uma relação direta entre a ilustração original e a animação apresentada através da câmara.
+Este processo estabelece uma relação direta entre a ilustração original, o marcador e a animação apresentada através da câmara.
 
 O ecrã do computador funciona como suporte visual e o telemóvel revela uma camada digital adicional.
 
@@ -49,13 +49,15 @@ Um vídeo convencional apresenta a animação independentemente da ilustração.
 
 Na Estrela Viva, o conteúdo animado está associado a um elemento específico do portefólio.
 
-Esta associação acrescenta uma dimensão de descoberta e participação, demonstrando como a realidade aumentada pode enriquecer a apresentação de trabalhos de ilustração digital.
+A animação depende do reconhecimento do marcador e reage à sua presença ou ausência.
+
+Esta associação acrescenta uma dimensão de descoberta e participação à apresentação dos trabalhos artísticos.
 
 ## 4. Funcionamento da experiência
 
-A experiência utiliza a câmara do telemóvel para reconhecer uma imagem apresentada no ecrã do computador.
+A experiência utiliza a câmara do telemóvel para reconhecer a estrela apresentada no ecrã do computador.
 
-O funcionamento está organizado da seguinte forma:
+A sequência de utilização é a seguinte:
 
 1. O visitante abre o portefólio no computador.
 2. Localiza a ilustração da estrela.
@@ -64,13 +66,18 @@ O funcionamento está organizado da seguinte forma:
 5. Autoriza o acesso à câmara.
 6. Aponta a câmara para a estrela no ecrã.
 7. O MindAR reconhece a imagem.
-8. É iniciada a sequência musical programada.
-9. Após três segundos, a animação começa.
-10. O sistema acompanha a posição do marcador.
+8. É iniciada a sequência musical.
+9. Surge uma contagem decrescente de 3, 2, 1.
+10. A animação começa após a contagem.
+11. O sistema acompanha a posição estimada do marcador.
 
-A experiência inclui mecanismos para identificar a presença e a perda do marcador.
+Quando o marcador deixa de ser reconhecido, a experiência interrompe a sequência audiovisual.
 
-O navegador pode restringir a reprodução automática do áudio, sendo disponibilizado um controlo para ativar o som quando necessário.
+Ao voltar a reconhecer a estrela, pode iniciar uma nova reprodução.
+
+A música começa antes do vídeo e está programada para continuar durante três segundos após a animação.
+
+O navegador pode restringir a reprodução automática do áudio. Quando necessário, é disponibilizado um controlo para ativar o som.
 
 ## 5. Tecnologias utilizadas
 
@@ -85,6 +92,7 @@ O navegador pode restringir a reprodução automática do áudio, sendo disponib
 - MindAR 1.2.5
 - A-Frame 1.5.0
 - Image tracking
+- Three.js, através do ambiente A-Frame
 
 ### Criação artística
 
@@ -129,27 +137,28 @@ Estrutura funcional principal:
         |-- storyboard ar estrela.png
         |-- Imagem da estrela .pdf
 
-A ilustração utilizada como marcador também é apresentada na pasta de imagens do portefólio principal.
+A ilustração utilizada como marcador também é apresentada no portefólio principal.
 
-A estrutura acima representa os ficheiros identificados nos códigos analisados.
+A estrutura identifica os principais ficheiros de execução, documentação e apresentação do projeto.
 
 ## 7. Marcador digital
 
 O marcador corresponde à ilustração da estrela apresentada no portefólio.
 
-A imagem é reconhecida através de um ficheiro compilado pelo MindAR:
+O reconhecimento é realizado através de um ficheiro compilado pelo MindAR:
 
 `target/target.mind`
 
-O reconhecimento depende da correspondência entre a imagem apresentada no ecrã e a informação visual contida no ficheiro `.mind`.
+O sistema analisa as características visuais da imagem para identificar e acompanhar o marcador.
 
 ### Recomendações de utilização
 
 - Manter a estrela totalmente visível.
 - Evitar reflexos excessivos no ecrã.
 - Utilizar luminosidade suficiente.
-- Manter a câmara estável.
-- Evitar movimentos bruscos durante o reconhecimento.
+- Manter o telemóvel estável.
+- Evitar movimentos bruscos.
+- Ajustar a distância entre o telemóvel e o ecrã quando necessário.
 
 A página de documentação disponibiliza também a imagem do marcador em PDF.
 
@@ -157,34 +166,69 @@ A página de documentação disponibiliza também a imagem do marcador em PDF.
 
 ### Estado 1 — À procura
 
-A experiência apresenta a imagem da câmara enquanto aguarda pelo reconhecimento da estrela.
+A experiência apresenta a imagem captada pela câmara enquanto aguarda pelo reconhecimento da estrela.
 
 É apresentada uma instrução para apontar o telemóvel para o marcador.
 
 ### Estado 2 — Encontrado
 
-Quando o marcador é reconhecido, inicia-se a sequência associada à animação.
+Quando a estrela é reconhecida, inicia-se a sequência musical.
 
-A música é programada para começar antes do vídeo.
+É apresentada uma contagem decrescente de três segundos.
+
+Após a contagem, surge a animação associada ao marcador.
 
 ### Estado 3 — Perdido
 
-O código inclui um evento de perda do marcador e o respetivo tratamento.
+Quando o marcador deixa de ser reconhecido, o JavaScript interrompe o vídeo e a música e oculta a animação.
 
-O comportamento visual durante perdas breves e a recuperação do reconhecimento devem ser confirmados nos testes finais.
+### Estado 4 — Novo reconhecimento
 
-## 9. Configuração técnica
+Quando a estrela volta a ser identificada, a sequência pode recomeçar.
 
-Parâmetros identificados no ficheiro `ar.js`:
+Este comportamento foi testado e confirmado durante a revisão funcional de 8 de dezembro de 2026.
+
+## 9. Ecrãs e gestão de erros
+
+A interface da experiência está organizada em quatro ecrãs principais:
+
+1. Ecrã inicial, com apresentação e botão de entrada.
+2. Ecrã de carregamento, com indicação de progresso.
+3. Ecrã de erro, com possibilidade de tentar novamente.
+4. Ecrã de realidade aumentada, com a imagem da câmara e mensagens de estado.
+
+### Permissões da câmara
+
+Quando o acesso à câmara é recusado, a experiência apresenta uma mensagem de erro.
+
+Foi acrescentado um tutorial interativo para orientar o visitante na resolução do problema.
+
+O tutorial apresenta uma aba com o título:
+
+"Como permitir o acesso à câmara?"
+
+Ao selecionar essa opção, o visitante pode consultar as instruções para verificar as permissões no Google Chrome.
+
+A aba pode ser aberta e recolhida, evitando ocupar permanentemente o ecrã.
+
+O teste de recusa de acesso à câmara foi realizado num telemóvel Android em 8 de dezembro de 2026.
+
+A apresentação do ecrã de erro foi confirmada.
+
+A versão com o tutorial interativo foi posteriormente testada visualmente, mantendo a identidade azul da experiência.
+
+## 10. Configuração técnica
+
+Parâmetros da versão final trabalhada:
 
 | Parâmetro | Configuração |
 |---|---|
 | Biblioteca AR | MindAR 1.2.5 |
 | Motor de cena | A-Frame 1.5.0 |
-| Tipo de seguimento | Image tracking |
+| Seguimento | Image tracking |
 | Largura da animação | 0.95 |
 | Volume configurado | 0.85 |
-| Música antes do vídeo | 3 segundos |
+| Contagem antes do vídeo | 3 segundos |
 | Música após o vídeo | 3 segundos |
 | filterMinCF | 0.001 |
 | filterBeta | 0.09 |
@@ -194,43 +238,49 @@ Parâmetros identificados no ficheiro `ar.js`:
 
 A configuração procura equilibrar reconhecimento, estabilidade e apresentação visual da animação.
 
-Os filtros de seguimento procuram suavizar as oscilações decorrentes das pequenas variações de posição do marcador.
+Os filtros de seguimento procuram suavizar oscilações provocadas por pequenas variações na posição estimada do marcador.
 
-A eficácia destes parâmetros depende das condições reais de utilização.
+O resultado depende também das condições de iluminação, da distância à imagem e do desempenho do dispositivo.
 
-## 10. Processo criativo
+## 11. Processo criativo
 
-### 10.1. Ilustração
+### 11.1. Ilustração
 
 A experiência partiu de uma ilustração original integrada no meu portefólio.
 
-A imagem foi escolhida como marcador por representar o meu trabalho artístico e por permitir estabelecer uma ligação direta entre a peça visual e a animação.
+A imagem foi escolhida como marcador por representar o meu trabalho artístico e por permitir estabelecer uma ligação entre a peça visual e a animação.
 
-### 10.2. Planeamento
+### 11.2. Planeamento
 
 Foi desenvolvido um storyboard para organizar a sequência e o movimento dos elementos.
 
 Esta etapa permitiu definir a estrutura da animação antes da sua integração na experiência AR.
 
-### 10.3. Animação
+### 11.3. Animação
 
-A animação foi desenvolvida no Adobe After Effects, a partir dos elementos gráficos da ilustração.
+A animação foi desenvolvida no Adobe After Effects a partir dos elementos gráficos da ilustração.
 
-### 10.4. Integração AR
+### 11.4. Integração AR
 
 O vídeo foi integrado numa cena criada com A-Frame e associado ao marcador compilado no MindAR.
 
 Foram desenvolvidos os ecrãs de entrada, carregamento, erro e reconhecimento.
 
-### 10.5. Testes e otimização
+### 11.5. Testes e otimização
 
-Foram realizados testes num telemóvel Android para avaliar o reconhecimento, o arranque da câmara e a apresentação da animação.
+Durante os primeiros testes num dispositivo Android, foram identificadas dificuldades de fluidez.
 
-Após identificar dificuldades de fluidez, foi preparada uma versão mais leve do MP4.
+O vídeo original tinha aproximadamente 15,90 MB.
 
-## 11. Testes técnicos
+Foi preparada e publicada uma versão otimizada com aproximadamente 1,30 MB.
 
-### Ambiente de teste
+A alteração permitiu reduzir significativamente o volume de dados associado à animação.
+
+Foram também realizados testes de reconhecimento, perda e recuperação do marcador e gestão das permissões da câmara.
+
+## 12. Testes técnicos iniciais
+
+### Ambiente
 
 **Data:** 6 de dezembro de 2026  
 **Sistema:** Android  
@@ -246,74 +296,166 @@ O modelo exato do telemóvel não foi identificado nos relatórios.
 |---|---:|---:|---:|
 | Arranque da câmara | 3,60 s | 7,98 s | 4,85 s |
 | Primeiro fotograma | 3,05 s | 3,19 s | 3,39 s |
-| FPS do navegador | 33,4 | 28,2 | 16,3 |
-| FPS do vídeo no compositor | Não medido | 4,7 | 2,4 |
+| FPS navegador | 33,4 | 28,2 | 16,3 |
+| FPS vídeo no compositor | Não medido | 4,7 | 2,4 |
 | Reconhecimentos | 1 | 1 | 1 |
 | Perdas do marcador | 1 | 1 | 1 |
 | Erros registados | 0 | 0 | 0 |
 
-O tempo do primeiro fotograma foi medido após o reconhecimento e inclui a espera inicial de três segundos configurada na experiência.
+O primeiro fotograma foi medido após o reconhecimento e inclui a espera inicial de três segundos.
 
 Os FPS do vídeo correspondem a medições no compositor do navegador e não garantem os mesmos valores na textura 3D.
 
-## 12. Análise do desempenho
+## 13. Otimização e comparação de desempenho
 
-### Inicialização da câmara
+### 13.1. Versão anterior
 
-O tempo de arranque variou entre 3,60 e 7,98 segundos.
+No relatório de 7 de dezembro de 2026, às 22h35, foram registados os seguintes valores:
 
-### Reconhecimento
+| Indicador | Resultado |
+|---|---:|
+| Tamanho do vídeo | 15,90 MB |
+| Arranque da câmara | 36,11 s |
+| Primeiro fotograma | 3,57 s |
+| FPS navegador | 17,1 |
+| FPS vídeo no compositor | 1,2 |
+| Recursos locais conhecidos | 17,31 MB |
+| Transferência observável | 17,40 MB |
+| Erros registados | 0 |
 
-Nos três testes, o sistema registou um reconhecimento e uma perda do marcador.
+A sessão evidenciou uma limitação de desempenho, especialmente na apresentação do vídeo.
 
-Não foram registados erros pelo diagnóstico.
+### 13.2. Versão otimizada
+
+Foi realizada uma nova sessão de diagnóstico em 8 de dezembro de 2026, às 09h14.
+
+**Ambiente:** Android, Google Chrome 158, 360 × 780 píxeis.
+
+| Indicador | Resultado |
+|---|---:|
+| Tamanho do vídeo | 1,30 MB |
+| Arranque da câmara | 6,71 s |
+| Primeiro fotograma | 3,07 s |
+| FPS navegador | 31,0 |
+| FPS vídeo no compositor | 12,1 |
+| Recursos locais conhecidos | 2,70 MB |
+| Transferência observável | 2,97 MB |
+| Reconhecimentos | 1 |
+| Perdas do marcador | 1 |
+| Erros registados | 0 |
+
+### 13.3. Comparação antes e depois
+
+| Indicador | Antes | Depois |
+|---|---:|---:|
+| Vídeo MP4 | 15,90 MB | 1,30 MB |
+| Arranque da câmara | 36,11 s | 6,71 s |
+| Primeiro fotograma | 3,57 s | 3,07 s |
+| FPS navegador | 17,1 | 31,0 |
+| FPS vídeo no compositor | 1,2 | 12,1 |
+| Recursos locais conhecidos | 17,31 MB | 2,70 MB |
+
+O tamanho do ficheiro de vídeo foi reduzido aproximadamente 91,8%.
+
+O novo relatório confirmou que a versão de 1,30 MB estava a ser utilizada pelo navegador.
+
+Foi observada uma melhoria dos valores de desempenho face à sessão anterior.
+
+A animação foi também visualmente testada e considerada fluida, sem paragens percetíveis.
+
+Apesar destas melhorias, uma única sessão posterior não permite atribuir todas as diferenças exclusivamente à compressão do vídeo, uma vez que o desempenho também depende das condições do dispositivo, do navegador e da rede.
+
+## 14. Interpretação dos resultados
+
+### Inicialização
+
+O tempo de arranque da câmara variou consideravelmente entre os testes.
+
+Na sessão posterior à otimização, foi registado um arranque de 6,71 segundos.
+
+Este valor corresponde ao ambiente e à sessão observados, não constituindo uma garantia para todos os dispositivos.
 
 ### Reprodução
 
-Os testes 2 e 3 registaram, respetivamente, 4,7 e 2,4 FPS no compositor.
+O compositor registou 12,1 FPS após a otimização, comparativamente aos 1,2 FPS da sessão anterior.
 
-Durante o terceiro teste, foi observada uma animação lenta e com interrupções visíveis.
+Os FPS apresentados pelo compositor não representam necessariamente a taxa de atualização efetiva da textura 3D.
 
-Estes resultados identificam uma limitação de desempenho na versão então testada.
+A avaliação visual indicou uma animação fluida no telemóvel utilizado.
 
-### Otimização
+### Reconhecimento
 
-Foi preparada uma versão mais leve do vídeo em MP4, com codificação H.264.
+O reconhecimento e a perda do marcador foram registados pelo diagnóstico.
 
-Segundo o registo técnico anterior, a versão otimizada tem aproximadamente 1,18 MB e mantém 25 FPS nominais.
+Num teste funcional posterior, foi confirmado que a animação desaparecia quando a estrela deixava de ser reconhecida e podia recomeçar após novo reconhecimento.
 
-No terceiro teste, o servidor ainda apresentava o ficheiro original de 15,90 MB.
+### Erros
 
-Assim, os resultados anteriores não demonstram o desempenho da versão otimizada.
+Os relatórios técnicos referidos não registaram erros JavaScript durante as sessões.
 
-É necessário confirmar qual a versão efetivamente publicada e repetir os testes.
+## 15. Recursos e transferência
 
-## 13. Recursos e transferência
-
-Medições do terceiro teste:
+### Versão otimizada — 8 de dezembro de 2026
 
 | Recurso | Tamanho |
 |---|---:|
-| Vídeo original | 15,90 MB |
-| Música | 1,32 MB |
+| Vídeo MP4 | 1,30 MB |
+| Música MP3 | 1,32 MB |
 | Marcador MindAR | 0,08 MB |
-| Outros ficheiros locais | Cerca de 0,01 MB |
-| Soma contabilizada | 17,31 MB |
-| Transferência observável | 11,64 MB |
+| JavaScript | 0,01 MB |
+| CSS e HTML | Inferiores à precisão apresentada |
+| Soma conhecida | 2,70 MB |
+| Transferência observável | 2,97 MB |
 
-Os valores apresentados correspondem à sessão medida.
+A soma dos recursos locais contabilizados não representa necessariamente o peso total da página.
 
-Não representam necessariamente o peso total da página, porque podem existir recursos externos, dados em cache e transferências não contabilizadas.
+As medições podem não incluir todas as bibliotecas externas, dados de cache, overhead de rede ou outros recursos.
 
-## 14. Demonstração e versão sem câmara
+O peso total exato da primeira visita, sem cache, não foi determinado.
 
-### Demonstração da experiência
+## 16. Testes funcionais finais
 
-A página do projeto apresenta uma gravação de aproximadamente 28 segundos:
+Durante a revisão de 8 de dezembro de 2026, foram realizadas verificações ao funcionamento da experiência.
+
+### Reconhecimento do marcador
+
+Foi confirmado que a estrela ativa a sequência AR quando é reconhecida pela câmara.
+
+### Fluidez da animação
+
+Após a otimização do MP4, a reprodução foi considerada visualmente fluida, sem interrupções visíveis.
+
+### Perda do marcador
+
+Foi confirmado que a animação desaparece quando o marcador sai do campo de reconhecimento.
+
+### Recuperação do marcador
+
+Foi confirmado que a animação pode iniciar uma nova sequência quando o marcador volta a ser reconhecido.
+
+### Recusa de acesso à câmara
+
+Foi testado o bloqueio da permissão da câmara no Google Chrome.
+
+A experiência apresentou um ecrã de erro, permitindo ao visitante tentar novamente ou regressar ao portefólio.
+
+### Tutorial de permissões
+
+Foi posteriormente acrescentada uma aba interativa com instruções para permitir a utilização da câmara no navegador.
+
+A aba pode ser expandida e recolhida pelo visitante.
+
+A apresentação e a interação deste elemento foram verificadas visualmente.
+
+## 17. Demonstração e versão sem câmara
+
+### Demonstração da experiência real
+
+A página do projeto disponibiliza uma gravação de aproximadamente 28 segundos:
 
 `material do processo/video da ar a dar.mp4`
 
-A demonstração apresenta a utilização da experiência no telemóvel.
+A demonstração apresenta a utilização da experiência num telemóvel.
 
 ### Versão sem câmara
 
@@ -325,9 +467,9 @@ Esta versão permite conhecer a animação sem utilizar o reconhecimento do marc
 
 A experiência AR e a versão sem câmara são recursos distintos.
 
-## 15. Diagnóstico técnico
+## 18. Diagnóstico técnico
 
-O ficheiro `diagnostico.js` permite recolher informações sobre o funcionamento da experiência.
+O ficheiro `diagnostico.js` permite recolher informações sobre o desempenho da experiência.
 
 Para ativar o diagnóstico, utiliza-se:
 
@@ -335,32 +477,51 @@ Para ativar o diagnóstico, utiliza-se:
 
 O relatório apresenta:
 
-- Tempo de arranque da câmara
-- Reconhecimentos e perdas do marcador
-- Tempo até ao primeiro fotograma
-- FPS do navegador
-- FPS do vídeo no compositor
-- Recursos locais
-- Transferência observável
-- Erros registados
+- Ambiente de execução e resolução CSS.
+- Tempo de arranque da câmara.
+- Reconhecimentos e perdas do marcador.
+- Tempo até ao primeiro fotograma.
+- FPS aproximados do navegador.
+- FPS do vídeo no compositor.
+- Recursos locais contabilizados.
+- Transferência observável.
+- Erros registados.
 
-O diagnóstico foi desenvolvido para observar o comportamento da experiência sem modificar intencionalmente a reprodução.
+O diagnóstico foi desenvolvido para observar o funcionamento da experiência e apoiar a identificação de dificuldades técnicas.
 
-## 16. Limitações e melhorias futuras
+## 19. Limitações e melhorias futuras
 
-Foram identificadas as seguintes limitações:
+Apesar dos resultados positivos, existem limitações próprias da utilização de realidade aumentada em navegadores.
 
-- Variações na fluidez da animação.
-- Diferenças no desempenho entre sessões.
-- Dependência da iluminação e da visibilidade do marcador.
-- Possíveis restrições de reprodução automática do áudio.
-- Ausência de confirmação do desempenho da versão otimizada.
+### Desempenho
 
-Como melhorias futuras, considero importante validar o desempenho em diferentes telemóveis, melhorar a estabilidade do seguimento e reduzir o tempo de carregamento.
+O tempo de inicialização e a fluidez podem variar entre dispositivos.
 
-## 17. Créditos e referências
+### Reconhecimento
 
-### Autoria
+O seguimento visual depende da iluminação, da qualidade do marcador, da distância à câmara e da estabilidade do dispositivo.
+
+### Compatibilidade
+
+Os testes documentados concentram-se num ambiente Android com Google Chrome.
+
+Será útil alargar a avaliação a outros telemóveis e navegadores.
+
+### Áudio
+
+A reprodução musical pode depender das políticas de reprodução automática do navegador.
+
+### Medição
+
+Os FPS do compositor não garantem a mesma taxa de atualização da textura 3D.
+
+O peso total exato da página sem cache também não foi determinado.
+
+Como melhorias futuras, considero importante alargar os testes de compatibilidade e continuar a aperfeiçoar a estabilidade do reconhecimento.
+
+## 20. Créditos e referências
+
+### Conceção e desenvolvimento
 
 Eva Guedelha — conceito, ilustração, animação e integração da experiência.
 
@@ -370,10 +531,10 @@ Adobe After Effects.
 
 ### Bibliotecas
 
-MindAR:  
+**MindAR**  
 https://hiukim.github.io/mind-ar-js-doc/
 
-A-Frame:  
+**A-Frame**  
 https://aframe.io/
 
 ### Tipografia
@@ -384,20 +545,39 @@ Shrikhand e Arial.
 
 A experiência utiliza um ficheiro musical separado da animação e uma versão MP4 com áudio incorporado.
 
-A fonte, a identificação da obra musical e as condições de reutilização devem ser confirmadas antes da entrega final.
+A identificação completa da obra musical, a autoria e as condições de utilização ainda precisam de ser confirmadas antes da entrega final.
 
-## 18. Estado atual
+## 21. Estado atual do projeto
 
-A Estrela Viva está implementada, integrada no portefólio e dispõe de página de projeto, marcador digital, demonstração e versão sem câmara.
+A Estrela Viva encontra-se implementada e integrada no portefólio publicado através do GitHub Pages.
 
-A experiência já foi submetida a testes de reconhecimento.
+Estão disponíveis:
 
-Permanecem por validar:
+- Página de apresentação da experiência.
+- Experiência AR digital com marcador.
+- Contagem inicial de três segundos.
+- Animação e reprodução musical.
+- Tratamento da perda e recuperação do marcador.
+- Ecrãs de carregamento e erro.
+- Tutorial interativo de permissões da câmara.
+- Demonstração real da experiência.
+- Versão alternativa sem câmara.
+- Diagnóstico técnico.
 
-- O desempenho efetivo do MP4 otimizado.
-- O comportamento em diferentes dispositivos.
-- A recusa e recuperação da permissão da câmara.
-- A estabilidade do marcador durante a apresentação.
-- Os créditos e direitos de utilização da música.
+A versão otimizada do vídeo foi testada e apresentou resultados positivos.
 
-A experiência será novamente testada antes da entrega definitiva.
+O comportamento visual e funcional principal foi verificado no dispositivo utilizado.
+
+### Verificações ainda recomendadas
+
+- Confirmar a identificação e os direitos de utilização da música.
+- Repetir os testes noutros dispositivos, se disponíveis.
+- Confirmar que todas as ligações e ficheiros continuam acessíveis na versão publicada.
+- Preparar e integrar as evidências finais na entrega académica.
+
+A experiência encontra-se funcionalmente validada no ambiente testado, mantendo as limitações de compatibilidade e medição anteriormente identificadas.
+
+---
+
+**Eva Guedelha**  
+Produção Multimédia | 2026/2027

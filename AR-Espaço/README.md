@@ -15,11 +15,11 @@
 
 Universo em Movimento é uma experiência de realidade aumentada física integrada no meu portefólio artístico.
 
-A experiência parte de uma animação espacial e utiliza um planeta impresso como marcador para apresentar o conteúdo digital através da webcam do computador.
+A experiência parte de uma animação de temática espacial e utiliza um planeta impresso como marcador para apresentar conteúdo digital através da webcam do computador.
 
-Ao posicionar o planeta perante a câmara, o visitante estabelece uma ligação entre a imagem física e a animação.
+Ao posicionar o planeta perante a câmara, o visitante estabelece uma ligação entre a imagem física e a animação digital.
 
-O projeto combina animação 2D, música, programação web e reconhecimento de imagem.
+O projeto combina animação 2D, música, programação web e reconhecimento de imagem, explorando diferentes formas de interação com conteúdos audiovisuais.
 
 ## 2. Conceito e intenção artística
 
@@ -29,7 +29,7 @@ O planeta impresso representa o ponto de partida para a apresentação da anima�
 
 A intenção foi permitir que o visitante descobrisse o conteúdo através de uma ação física, aproximando o suporte impresso da linguagem audiovisual.
 
-O projeto explora a relação entre movimento, imagem, música e interação.
+O projeto explora a relação entre movimento, imagem, música e interação, procurando transformar uma ilustração estática num elemento que permite aceder a uma experiência digital.
 
 ## 3. Justificação da realidade aumentada
 
@@ -41,37 +41,48 @@ Ao ser apresentado à webcam, passa a ser o elemento que permite reconhecer e po
 
 A animação acompanha a posição e a orientação estimadas para o marcador, estabelecendo uma ligação visual entre o objeto físico e a composição digital.
 
+O visitante participa ativamente na experiência, controlando a presença do conteúdo através do posicionamento do planeta.
+
 ### Porque não utilizar apenas um vídeo?
 
 Um vídeo convencional permite assistir à animação, mas não exige interação com um objeto físico.
 
 No Universo em Movimento, o visitante participa na apresentação do conteúdo ao posicionar o planeta perante a webcam.
 
-A realidade aumentada transforma o impresso numa interface de interação e permite explorar a relação entre o mundo físico e a animação.
+A realidade aumentada transforma o impresso numa interface de interação.
+
+A animação está associada ao reconhecimento do marcador e reage à sua presença ou ausência.
+
+Esta característica permite explorar a relação entre o mundo físico e a animação digital, acrescentando uma dimensão interativa à apresentação artística.
 
 ## 4. Funcionamento da experiência
 
 A experiência foi concebida para ser utilizada num computador com webcam.
 
-O funcionamento segue a sequência:
+A sequência de utilização é a seguinte:
 
-1. O visitante abre a página da experiência.
-2. Seleciona "Iniciar experiência".
-3. O navegador prepara as bibliotecas e os recursos.
+1. O visitante abre a página da experiência AR.
+2. Seleciona o botão "Iniciar experiência".
+3. O navegador prepara as bibliotecas e os recursos necessários.
 4. É solicitado o acesso à webcam.
 5. O visitante apresenta o planeta impresso à câmara.
 6. O MindAR reconhece o marcador.
 7. O sistema tenta iniciar a música.
-8. Dois segundos depois, é programado o início do vídeo.
-9. A composição surge com entrada gradual.
-10. Quando o marcador deixa de ser reconhecido, a versão atual cancela a sequência de reprodução.
-11. Ao reconhecer novamente o marcador, uma nova sequência pode ser iniciada.
+8. Surge uma contagem decrescente de 3, 2, 1.
+9. Após três segundos, a animação aparece imediatamente no seu tamanho definitivo.
+10. O vídeo é reproduzido durante aproximadamente dez segundos.
+11. Após a animação, a música continua durante dois segundos.
+12. A experiência apresenta uma mensagem de conclusão.
 
-A reprodução do som depende também das permissões e políticas do navegador.
+Quando o planeta deixa de ser reconhecido durante a sequência, a reprodução é interrompida.
+
+Ao apresentar novamente o marcador, pode iniciar-se uma nova sequência.
+
+A reprodução musical depende também das permissões e políticas do navegador.
 
 ## 5. Tecnologias utilizadas
 
-### Desenvolvimento
+### Desenvolvimento web
 
 - HTML5
 - CSS3
@@ -87,6 +98,7 @@ A reprodução do som depende também das permissões e políticas do navegador.
 ### Produção audiovisual
 
 - Adobe After Effects
+- Animação 2D
 - Vídeo MP4
 - Áudio MP3
 
@@ -128,6 +140,8 @@ Estrutura funcional principal:
 
 A pasta de imagens do portefólio principal contém também o planeta utilizado na apresentação do projeto.
 
+A estrutura acima identifica os principais ficheiros de execução, documentação e apresentação da experiência.
+
 ## 7. Marcador físico
 
 A experiência utiliza uma imagem impressa de um planeta como marcador.
@@ -140,6 +154,8 @@ A página do projeto disponibiliza o PDF:
 
 `AR FISICO.pdf`
 
+Este ficheiro permite ao visitante obter o marcador para utilizar na experiência.
+
 ### Recomendações de utilização
 
 - Imprimir o marcador com boa definição.
@@ -148,8 +164,9 @@ A página do projeto disponibiliza o PDF:
 - Utilizar boa iluminação.
 - Apoiar o impresso numa superfície estável.
 - Evitar movimentos demasiado rápidos.
+- Ajustar a distância entre o marcador e a webcam quando necessário.
 
-A correspondência exata entre a imagem impressa e o ficheiro `.mind` deve ser confirmada no teste final com webcam.
+O reconhecimento depende da correspondência entre a imagem impressa e a informação visual contida no ficheiro `.mind`.
 
 ## 8. Estados da experiência
 
@@ -161,19 +178,68 @@ A webcam encontra-se ativa e o sistema aguarda pelo reconhecimento do planeta.
 
 ### Estado 2 — Encontrado
 
-Quando o marcador é reconhecido, o JavaScript inicia a sequência musical e programa a entrada da animação.
+Quando o marcador é reconhecido, inicia-se a sequência musical.
 
-### Estado 3 — Perdido
+O visitante visualiza uma contagem decrescente de três segundos.
 
-Na versão atual do código, a perda do marcador cancela os temporizadores ativos, interrompe o vídeo e a música e oculta a composição.
+Após a contagem, a animação aparece imediatamente no seu tamanho definitivo.
 
-Quando o marcador é novamente reconhecido, o sistema pode iniciar uma nova sequência.
+### Estado 3 — Em reprodução
 
-Esta alteração foi introduzida depois dos cinco testes documentados e ainda precisa de validação prática.
+A animação é apresentada sobre o marcador reconhecido.
 
-## 9. Configuração técnica atual
+O sistema mantém o acompanhamento da posição estimada do planeta através do MindAR.
 
-Parâmetros identificados na versão de otimização do ficheiro `script.js`:
+A duração programada da reprodução visual é de aproximadamente dez segundos.
+
+### Estado 4 — Perdido
+
+Quando o marcador deixa de ser reconhecido, a sequência é cancelada.
+
+O JavaScript interrompe o vídeo e a música, cancela os temporizadores ativos e oculta a composição.
+
+### Estado 5 — Novo reconhecimento
+
+Quando o planeta volta a ser reconhecido, pode iniciar-se uma nova sequência, começando novamente pela contagem 3, 2, 1.
+
+Este comportamento permite controlar a apresentação da animação através da presença do marcador físico.
+
+## 9. Ecrãs e gestão de erros
+
+A experiência está organizada em quatro ecrãs principais:
+
+1. Ecrã inicial, com apresentação e botão de entrada.
+2. Ecrã de carregamento, com indicação de progresso.
+3. Ecrã de erro, com possibilidade de tentar novamente.
+4. Ecrã de realidade aumentada, com a imagem da webcam e mensagens de estado.
+
+### Ecrã de erro
+
+Foi desenvolvido um ecrã para comunicar problemas que impeçam o início da experiência.
+
+A interface apresenta uma mensagem de erro e permite ao visitante tentar novamente ou regressar ao portefólio.
+
+### Tutorial interativo de permissões
+
+Foi acrescentada uma aba interativa com o título:
+
+"Como permitir o acesso à webcam?"
+
+Ao selecionar a opção, o visitante pode consultar um pequeno tutorial com instruções para verificar as permissões no Google Chrome.
+
+O tutorial explica como aceder às definições do site, permitir a utilização da câmara e atualizar a página.
+
+Inclui também orientações para verificar as permissões da webcam no Windows.
+
+A aba pode ser expandida e recolhida, permitindo consultar as instruções sem ocupar permanentemente o ecrã.
+
+Esta solução foi implementada para melhorar a autonomia do visitante e manter a coerência funcional com o ecrã de erro da experiência Estrela Viva.
+
+A presença e apresentação visual da aba foram confirmadas durante a revisão do projeto em 8 de dezembro de 2026.
+
+## 10. Configuração técnica atual
+
+A configuração da versão final trabalhada apresenta os seguintes parâmetros:
 
 | Parâmetro | Valor |
 |---|---|
@@ -181,11 +247,14 @@ Parâmetros identificados na versão de otimização do ficheiro `script.js`:
 | A-Frame | 1.5.0 |
 | Tipo de seguimento | Image tracking |
 | Largura da composição | 0.85 |
-| Velocidade do vídeo | 0.70 |
+| Velocidade do vídeo | 1.00 |
+| Reprodução do MP4 | Repetição automática |
+| Duração visual programada | 10 segundos |
+| Contagem antes do vídeo | 3 segundos |
+| Música após o vídeo | 2 segundos |
+| Entrada gradual | Removida |
+| Escala da composição | 1 1 1 |
 | Volume | 0.85 |
-| Música antes do vídeo | 2 segundos |
-| Música após o vídeo | 3 segundos |
-| Entrada gradual | 3000 ms |
 | Cor da moldura | #153E54 |
 | Espessura da moldura | 0.025 |
 | filterMinCF | 0.003 |
@@ -194,11 +263,13 @@ Parâmetros identificados na versão de otimização do ficheiro `script.js`:
 | missTolerance | 12 |
 | maxTrack | 1 |
 
-Os valores de suavização foram introduzidos experimentalmente.
+A configuração procura equilibrar estabilidade, reconhecimento e apresentação visual da animação.
 
-A sua eficácia ainda deve ser avaliada através de novos testes.
+Os filtros de seguimento foram definidos experimentalmente para reduzir oscilações provocadas por pequenas variações na posição estimada do marcador.
 
-## 10. Características da animação
+O resultado depende também das condições de utilização, especialmente da iluminação e da qualidade da webcam.
+
+## 11. Características da animação
 
 O vídeo original apresenta as seguintes características:
 
@@ -210,50 +281,121 @@ O vídeo original apresenta as seguintes características:
 | Proporção | 16:9 |
 | FPS nominais | 25 |
 | Duração original | 5 segundos |
-| Velocidade na AR | 0.70 |
-| Duração teórica na AR | Cerca de 7,14 segundos |
+| Velocidade atual | 1.00 |
+| Duração visual programada na AR | 10 segundos |
 
-A duração teórica é calculada dividindo a duração original pela velocidade de reprodução.
+### Gestão da duração
 
-A reprodução real pode apresentar pequenas diferenças de temporização.
+Durante o desenvolvimento, o vídeo foi inicialmente reproduzido a uma velocidade inferior à original, prolongando a duração da animação.
 
-## 11. Processo criativo
+Posteriormente, foi decidido recuperar a velocidade normal do MP4 e prolongar a apresentação visual para aproximadamente dez segundos.
 
-### 11.1. Conceito
+Como o ficheiro original tem cinco segundos, a versão atual utiliza repetição automática durante o período programado.
+
+Desta forma, a experiência apresenta aproximadamente dez segundos de conteúdo visual, embora os movimentos do vídeo original se repitam.
+
+A duração é controlada pelo JavaScript a partir do início da reprodução.
+
+Pequenas diferenças podem ocorrer devido ao desempenho do navegador.
+
+### Eliminação do efeito de crescimento
+
+Numa versão anterior, a composição surgia com uma animação de escala, aumentando progressivamente até atingir o tamanho final.
+
+Durante os testes, foi decidido eliminar esse comportamento.
+
+Na versão atual, o vídeo permanece invisível durante a contagem e aparece diretamente no tamanho definitivo quando a reprodução começa.
+
+Esta alteração tornou a apresentação mais imediata e visualmente coerente com a experiência Estrela Viva.
+
+O comportamento foi confirmado visualmente durante os testes de 8 de dezembro de 2026.
+
+## 12. Sequência audiovisual
+
+A sequência programada encontra-se organizada da seguinte forma:
+
+| Etapa | Duração |
+|---|---:|
+| Introdução musical e contagem 3, 2, 1 | 3 segundos |
+| Animação AR | 10 segundos |
+| Encerramento musical | 2 segundos |
+| Total programado | 15 segundos |
+
+A música é iniciada no momento do reconhecimento do planeta, quando a reprodução é autorizada pelo navegador.
+
+Após três segundos, o vídeo começa.
+
+A animação permanece ativa durante aproximadamente dez segundos.
+
+Quando termina a reprodução visual, a composição é ocultada e a música continua durante mais dois segundos.
+
+Após esse período, o sistema apresenta a mensagem de conclusão.
+
+Se o marcador for perdido durante a sequência, os temporizadores e a reprodução audiovisual são interrompidos.
+
+Os tempos apresentados correspondem à configuração programada, não a uma medição instrumental da duração final em todas as sessões.
+
+## 13. Processo criativo
+
+### 13.1. Conceito
 
 O projeto foi desenvolvido a partir de uma temática espacial, procurando explorar o movimento e a apresentação digital de elementos visuais.
 
-### 11.2. Storyboard
+A intenção foi criar uma experiência que estabelecesse uma ligação entre uma imagem física e uma composição audiovisual.
 
-Foi criado um storyboard para organizar a sequência da animação e planear os elementos da composição.
+### 13.2. Storyboard
 
-### 11.3. Animação
+Foi desenvolvido um storyboard para organizar a sequência da animação e planear os elementos da composição.
+
+Esta etapa permitiu definir a estrutura narrativa e os movimentos antes da integração em realidade aumentada.
+
+### 13.3. Animação
 
 A animação foi desenvolvida no Adobe After Effects.
 
-Nesta etapa, foram trabalhados os movimentos dos elementos espaciais e a organização temporal da composição.
+Foram trabalhados os movimentos dos elementos espaciais e a organização temporal da composição.
 
-### 11.4. Integração em realidade aumentada
+### 13.4. Integração em realidade aumentada
 
 O vídeo foi integrado numa cena tridimensional com A-Frame e associado ao marcador do planeta através do MindAR.
 
 Foi também criada uma moldura azul para enquadrar visualmente a animação.
 
-### 11.5. Ajustes visuais
+### 13.5. Ajustes visuais
 
 Durante o desenvolvimento, a animação foi considerada demasiado grande para o enquadramento pretendido.
 
-A largura foi reduzida de 1.5 para 0.85 unidades de cena.
+A largura da composição foi reduzida de 1.5 para 0.85 unidades de cena.
 
-A velocidade também foi reduzida para 70% da velocidade original, prolongando o tempo de visualização.
+Foi também experimentada uma redução da velocidade de reprodução para 0.70, com o objetivo de prolongar a visualização.
 
-### 11.6. Otimização
+Posteriormente, a velocidade foi reposta em 1.00.
 
-Posteriormente, foram preparados ajustes aos filtros de seguimento e ao comportamento da animação perante a perda do marcador.
+### 13.6. Contagem decrescente
 
-Foi também desenvolvido um diagnóstico por etapas para analisar o tempo de carregamento.
+Foi acrescentada uma contagem visual de três segundos antes da animação.
 
-## 12. Testes técnicos
+Esta solução permite preparar o visitante para o início da reprodução e manter uma lógica de interação semelhante à Estrela Viva.
+
+### 13.7. Remoção da entrada gradual
+
+A animação de crescimento foi removida.
+
+O vídeo passou a aparecer diretamente no tamanho definitivo, após a contagem.
+
+### 13.8. Tratamento da perda do marcador
+
+Foi ajustado o comportamento da experiência quando o planeta deixa de ser reconhecido.
+
+A reprodução audiovisual e os temporizadores são interrompidos para evitar que a animação continue após a perda do marcador.
+
+### 13.9. Diagnóstico técnico
+
+Foi desenvolvido um sistema de diagnóstico para recolher indicadores de desempenho.
+
+Este sistema permite observar o tempo de carregamento, o reconhecimento do marcador, a apresentação do vídeo e os recursos utilizados.
+
+## 14. Testes técnicos iniciais
 
 ### Ambiente
 
@@ -263,7 +405,7 @@ Foi também desenvolvido um diagnóstico por etapas para analisar o tempo de car
 **Resolução CSS:** 360 × 653 píxeis  
 **Número de sessões:** 5
 
-O modelo exato do telemóvel não foi identificado.
+O modelo exato do telemóvel não foi identificado nos relatórios.
 
 Os três primeiros testes foram realizados antes do ajuste do tamanho e da velocidade do vídeo.
 
@@ -294,7 +436,9 @@ Os dois últimos testes foram realizados após esses ajustes.
 | FPS compositor | 24,6 | 17,5 |
 | Observação vídeo | 4,98 s | 7,09 s |
 
-## 13. Interpretação dos resultados
+Os resultados representam as configurações utilizadas nessas sessões e não devem ser confundidos com as medições da versão final.
+
+## 15. Interpretação dos testes iniciais
 
 ### Reconhecimento
 
@@ -310,7 +454,7 @@ Não foram registados erros pelo diagnóstico.
 
 O tempo de arranque apresentou uma grande variação, entre 18,05 e 57,67 segundos.
 
-Esta variabilidade representa uma limitação técnica da versão testada.
+Esta variabilidade representa uma limitação técnica das versões então testadas.
 
 Os resultados não permitem determinar com certeza qual a operação responsável pela maior demora.
 
@@ -318,13 +462,13 @@ Os resultados não permitem determinar com certeza qual a operação responsáve
 
 O primeiro fotograma foi apresentado entre 2,46 e 3,33 segundos após o reconhecimento.
 
-Estes resultados incluem a espera inicial de dois segundos programada no JavaScript.
+Estes resultados incluem a espera inicial de dois segundos que estava programada nessa versão.
 
 ### Reprodução
 
-A redução da velocidade para 0.70 aumentou o tempo de observação médio de 4,98 para 7,09 segundos.
+A redução da velocidade para 0.70 aumentou o tempo médio de observação de 4,98 para 7,09 segundos.
 
-O valor é coerente com a nova velocidade.
+O valor é coerente com a velocidade de reprodução utilizada.
 
 ### FPS
 
@@ -336,39 +480,150 @@ Os FPS medidos correspondem aos fotogramas apresentados ao compositor do navegad
 
 Não representam necessariamente a taxa de atualização da textura tridimensional na cena AR.
 
-## 14. Recursos e transferência
+## 16. Teste técnico no computador
 
-### Recursos locais contabilizados
+Foi realizado um novo diagnóstico do Universo em Movimento em 8 de dezembro de 2026, às 09h30.
+
+### Ambiente
+
+**Sistema operativo:** Windows 10  
+**Navegador:** Google Chrome 158  
+**Resolução CSS:** 767 × 791 píxeis  
+**Dispositivo de captura:** Webcam do computador
+
+### Carregamento por etapas
+
+| Etapa | Tempo registado |
+|---|---:|
+| Bibliotecas A-Frame / MindAR | 0,81 s |
+| Preparação do vídeo MP4 | 0,00 s |
+| Criação da cena 3D | 0,12 s |
+| Inicialização MindAR / webcam | 0,00 s |
+| Total até experiência pronta | 0,93 s |
+
+O relatório apresentou um tempo total de 0,93 segundos.
+
+Contudo, o valor de 0,00 segundos para a inicialização MindAR/webcam deve ser interpretado com cautela, pois pode refletir a forma como o diagnóstico regista os eventos.
+
+Por este motivo, o resultado não demonstra que o acesso físico à webcam esteja sempre concluído em menos de um segundo.
+
+### Reconhecimento
+
+| Indicador | Resultado |
+|---|---:|
+| Reconhecimentos | 2 |
+| Perdas do marcador | 2 |
+| Marcador visível no final | Não |
+| Primeiro fotograma após reconhecimento | 1,55 s |
+| Erros registados | 0 |
+
+### Reprodução
+
+| Indicador | Resultado |
+|---|---:|
+| Resolução do vídeo | 1920 × 1080 |
+| Duração original | 5,00 s |
+| Velocidade testada | 0.70 |
+| FPS navegador | 112,3 |
+| FPS compositor | 17,5 |
+| Sessões de vídeo medidas | 1 |
+| Duração observada | 7,08 s |
+
+O valor de 7,08 segundos corresponde à versão com velocidade de reprodução 0.70.
+
+Não representa a duração da configuração final de dez segundos.
+
+### Interpretação
+
+O teste demonstrou o reconhecimento do marcador e a apresentação da animação no computador.
+
+O diagnóstico não registou erros.
+
+A duração observada foi coerente com a velocidade configurada naquela sessão.
+
+A versão final foi posteriormente alterada para utilizar velocidade 1.00, contagem inicial de três segundos e dez segundos programados de reprodução visual.
+
+## 17. Testes funcionais da versão final
+
+Durante a revisão de 8 de dezembro de 2026, foram realizadas alterações e verificações ao funcionamento da experiência.
+
+### Contagem decrescente
+
+Foi implementada uma contagem visual 3, 2, 1 após o reconhecimento do planeta.
+
+A contagem antecede o início da animação.
+
+### Duração da animação
+
+O tempo de apresentação visual foi configurado para aproximadamente dez segundos.
+
+O vídeo original, com cinco segundos, utiliza repetição automática durante esse período.
+
+A duração resulta de um temporizador JavaScript, podendo apresentar pequenas variações no navegador.
+
+### Entrada visual
+
+Foi removido o efeito de aproximação e crescimento da composição.
+
+Após a atualização do JavaScript publicado, foi confirmado visualmente que a animação aparece diretamente no seu tamanho definitivo.
+
+### Reconhecimento do marcador
+
+A experiência foi utilizada com o marcador do planeta e a webcam do computador.
+
+O funcionamento visual foi confirmado durante a revisão.
+
+### Perda do marcador
+
+O código prevê a interrupção do vídeo, da música e dos temporizadores quando o planeta deixa de ser reconhecido.
+
+A recuperação do reconhecimento permite iniciar novamente a sequência.
+
+### Ecrã de erro
+
+Foi acrescentado um tutorial interativo que permite consultar instruções para autorizar o acesso à webcam.
+
+O tutorial utiliza uma aba expansível, semelhante à solução adotada na Estrela Viva.
+
+A apresentação visual foi confirmada durante a revisão.
+
+### Limitações da validação
+
+Os testes documentados confirmam o funcionamento observado nos ambientes utilizados.
+
+Não existe ainda um novo relatório quantitativo da versão final com dez segundos de animação e entrada imediata.
+
+Os resultados das versões anteriores são mantidos como evidência do processo de desenvolvimento, não como métricas definitivas da última configuração.
+
+## 18. Recursos e transferência
+
+### Recursos locais contabilizados no teste de 8 de dezembro
 
 | Recurso | Tamanho |
 |---|---:|
 | Vídeo MP4 | 3,37 MB |
 | Música MP3 | 1,30 MB |
 | Marcador MindAR | 0,09 MB |
-| Outros ficheiros locais | Cerca de 0,01 MB |
-| Total contabilizado | 4,77 MB |
+| JavaScript e outros ficheiros locais | Cerca de 0,02 MB |
+| Soma conhecida | 4,78 MB |
 
 ### Transferência observável
 
-Os cinco testes móveis registaram valores entre 1,31 e 9,77 MB.
-
-Estas diferenças podem estar relacionadas com a cache, bibliotecas externas e outros fatores de carregamento.
-
-### Medição adicional no Chrome DevTools
-
-Foi também analisada uma sessão no computador:
+O relatório apresentou:
 
 | Indicador | Resultado |
-|---|---|
-| Pedidos registados | 10 |
-| Transferência observada | 9,2 MB |
-| Recursos contabilizados | 13,7 MB |
-| Cache desativada | Não |
-| Peso total exato sem cache | Não determinado |
+|---|---:|
+| Transferência observável | 4,79 MB |
+| Recursos mensuráveis | 13 de 16 |
+| Peso total exato da página | Não determinado |
 
-Estes resultados não permitem atribuir à página um peso total definitivo de primeira visita.
+Estes valores correspondem à sessão observada.
 
-## 15. Diagnóstico técnico
+Podem existir diferenças devido à utilização de cache, bibliotecas externas e outros fatores de carregamento.
+
+A soma dos recursos locais conhecidos não representa necessariamente o peso total da página na primeira visita.
+
+## 19. Diagnóstico técnico
 
 Foi desenvolvido o ficheiro:
 
@@ -380,29 +635,31 @@ O diagnóstico é ativado com:
 
 ### Indicadores recolhidos
 
-- Ambiente de execução
-- Resolução CSS
-- Tempo de carregamento
-- Reconhecimento e perda do marcador
-- Primeiro fotograma após reconhecimento
-- FPS do navegador
-- FPS do vídeo no compositor
-- Recursos locais
-- Transferência observável
-- Erros JavaScript
+- Ambiente de execução.
+- Resolução CSS.
+- Tempo de carregamento.
+- Reconhecimento e perda do marcador.
+- Primeiro fotograma após reconhecimento.
+- FPS do navegador.
+- FPS do vídeo no compositor.
+- Recursos locais.
+- Transferência observável.
+- Erros JavaScript.
 
 ### Diagnóstico por etapas
 
-A versão atual procura distinguir quatro operações:
+O sistema procura distinguir quatro operações:
 
 1. Preparação das bibliotecas A-Frame e MindAR.
 2. Preparação do vídeo MP4.
 3. Criação da cena tridimensional.
 4. Inicialização do MindAR e da webcam.
 
-Ainda é necessário recolher um novo relatório com estas medições para identificar a etapa de maior duração.
+Os resultados permitem comparar sessões e identificar possíveis dificuldades de desempenho.
 
-## 16. Experiência sem câmara
+As medições devem ser interpretadas tendo em conta as limitações do navegador e do próprio sistema de diagnóstico.
+
+## 20. Experiência sem câmara
 
 Para permitir visualizar a animação sem utilizar a webcam, foi preparada uma versão com música incorporada.
 
@@ -410,25 +667,29 @@ Ficheiro:
 
 `material do processo/Universo_em_Movimento_com_musica.mp4`
 
-### Características
+### Características da versão disponível
 
-- Resolução Full HD
-- 25 FPS
-- Aproximadamente 12,16 segundos
-- Música integrada
-- Animação à velocidade de 0.70
+- Resolução Full HD.
+- 25 FPS nominais.
+- Aproximadamente 12,16 segundos.
+- Música integrada.
+- Animação à velocidade 0.70.
 
-### Estrutura audiovisual
+### Estrutura audiovisual desta versão
 
 1. Dois segundos de introdução musical.
 2. Aproximadamente 7,14 segundos de animação.
 3. Três segundos de encerramento musical.
 
+Esta versão foi produzida antes dos últimos ajustes à experiência AR.
+
+Por esse motivo, a duração do vídeo alternativo não coincide exatamente com a configuração final da experiência com webcam.
+
 A versão sem câmara constitui uma alternativa de visualização.
 
-Não substitui a demonstração da experiência real com webcam.
+Não substitui a demonstração da experiência real.
 
-## 17. Demonstração da experiência
+## 21. Demonstração da experiência
 
 O enunciado solicita uma gravação entre 20 e 50 segundos da experiência AR em funcionamento.
 
@@ -437,30 +698,51 @@ A gravação deverá mostrar:
 - A webcam do computador.
 - O planeta impresso.
 - O reconhecimento do marcador.
+- A contagem inicial.
 - A reprodução da animação.
 - A perda e recuperação do marcador.
 
-A gravação ainda não foi integrada.
+A gravação real da experiência com webcam ainda não foi integrada.
 
 Esta etapa será concluída quando estiver disponível uma câmara adequada para obter uma demonstração de boa qualidade.
 
-## 18. Limitações e melhorias futuras
+## 22. Limitações e melhorias futuras
 
-Foram identificados os seguintes aspetos:
+Apesar do desenvolvimento e dos testes realizados, existem limitações próprias da realidade aumentada em navegadores.
 
-- Variabilidade elevada no tempo de arranque.
-- Oscilações no seguimento visual do marcador.
-- Dependência da qualidade da iluminação.
-- Possíveis limitações de reprodução automática do áudio.
-- Necessidade de validar os novos filtros de estabilização.
-- Necessidade de testar a interrupção e o reinício da animação após perda do alvo.
-- Ausência de uma medição definitiva do peso total da página sem cache.
+### Tempo de carregamento
 
-Como melhorias futuras, pretendo otimizar o carregamento, testar a experiência em diferentes computadores e aperfeiçoar a estabilidade do reconhecimento.
+Os primeiros testes em ambiente móvel apresentaram grande variabilidade no tempo de inicialização.
 
-## 19. Créditos e referências
+O relatório posterior no computador apresentou valores inferiores, mas a medição da etapa MindAR/webcam necessita de interpretação cautelosa.
 
-### Autoria
+### Estabilidade do reconhecimento
+
+O seguimento visual pode apresentar oscilações quando existem alterações de iluminação, reflexos ou movimentos rápidos.
+
+### Compatibilidade
+
+A experiência foi concebida principalmente para um computador com webcam.
+
+Será útil alargar os testes a outros computadores e navegadores.
+
+### Reprodução audiovisual
+
+As políticas de reprodução automática podem impedir o início imediato da música.
+
+O vídeo original tem cinco segundos, pelo que a experiência de dez segundos utiliza repetição automática.
+
+### Medição
+
+Os FPS do compositor não garantem a mesma taxa de atualização da textura tridimensional na cena AR.
+
+O peso total exato da página sem cache não foi determinado.
+
+Como melhorias futuras, considero importante aperfeiçoar a estabilidade do reconhecimento, testar diferentes webcams e continuar a otimizar o carregamento.
+
+## 23. Créditos e referências
+
+### Conceção e desenvolvimento
 
 Eva Guedelha — conceito, animação e integração da realidade aumentada.
 
@@ -470,10 +752,10 @@ Adobe After Effects.
 
 ### Bibliotecas
 
-MindAR:  
+**MindAR**  
 https://hiukim.github.io/mind-ar-js-doc/
 
-A-Frame:  
+**A-Frame**  
 https://aframe.io/
 
 ### Tipografia
@@ -486,31 +768,50 @@ Ficheiro utilizado:
 
 `animacao-espaco/musica/musica.mp3`
 
-Fonte indicada:
+Fonte anteriormente indicada:
 
 https://www.youtube.com/watch?v=bXeyQ7klvk4
 
-A identificação da obra, a autoria e as condições de utilização ainda carecem de confirmação.
+A identificação completa da obra, a autoria e as condições de reutilização ainda precisam de ser confirmadas.
 
-A disponibilidade no YouTube não constitui autorização automática para reutilização.
+A disponibilidade de uma música no YouTube não constitui autorização automática para reutilização.
 
-## 20. Estado atual
+## 24. Estado atual do projeto
 
-O Universo em Movimento está implementado e integrado no portefólio.
+O Universo em Movimento encontra-se implementado e integrado no portefólio publicado através do GitHub Pages.
 
-A página do projeto inclui conceito, instruções, marcador, versão sem câmara, processo criativo e ficha técnica.
+Estão disponíveis:
 
-Foram realizados cinco testes técnicos de reconhecimento e reprodução em ambiente móvel.
+- Página de apresentação do projeto.
+- Experiência AR física com webcam.
+- Marcador imprimível em PDF.
+- Reconhecimento através do MindAR.
+- Contagem inicial 3, 2, 1.
+- Animação programada para dez segundos.
+- Reprodução à velocidade original.
+- Apresentação imediata da composição, sem crescimento.
+- Moldura azul associada à animação.
+- Reprodução musical antes e depois do vídeo.
+- Tratamento da perda e recuperação do marcador.
+- Ecrãs de carregamento e erro.
+- Tutorial interativo de permissões da webcam.
+- Versão alternativa sem câmara.
+- Diagnóstico técnico por etapas.
 
-Após esses testes, foram introduzidos novos parâmetros de estabilização e alterações ao comportamento da perda do marcador.
+A apresentação visual pretendida foi confirmada nos testes realizados em 8 de dezembro de 2026.
 
-Permanecem por concluir:
+### Verificações finais pendentes
 
-- Gravação de demonstração de 20 a 50 segundos com webcam.
-- Validação da nova versão com marcador impresso.
-- Teste de recusa de acesso à câmara.
-- Novo relatório de carregamento por etapas.
-- Identificação e confirmação dos direitos da música.
-- Verificação final dos recursos e das ligações.
+- Gravar a demonstração real de 20 a 50 segundos.
+- Confirmar a identificação e os direitos de utilização da música.
+- Recolher, se possível, um diagnóstico da versão final de dez segundos.
+- Confirmar o funcionamento noutros computadores, se disponíveis.
+- Verificar todas as ligações e recursos antes da entrega académica.
+- Preparar as evidências para a apresentação oral.
 
-A documentação será considerada concluída após estas validações.
+A experiência encontra-se funcional nos testes realizados, permanecendo pendentes a demonstração final e as verificações documentais indicadas.
+
+---
+
+**Eva Guedelha**  
+Produção Multimédia | 2026/2027
