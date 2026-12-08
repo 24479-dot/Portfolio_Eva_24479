@@ -83,8 +83,13 @@ body {
 }
 
 @keyframes aparecer {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 /* PEQUENAS ESTRELAS NO FUNDO */
@@ -185,7 +190,8 @@ body {
 }
 
 @keyframes flutuar {
-    0%, 100% {
+    0%,
+    100% {
         transform: translateY(0);
         opacity: 0.65;
     }
@@ -277,7 +283,7 @@ body {
     border-radius: 22px;
 
     font-family: Georgia, serif;
-    font-size: clamp(17px,3.5vw,21px);
+    font-size: clamp(17px, 3.5vw, 21px);
     font-weight: bold;
 
     cursor: pointer;
@@ -296,7 +302,8 @@ body {
 
 .botao-principal:focus-visible,
 .botao-scanner:focus-visible,
-.voltar:focus-visible {
+.voltar:focus-visible,
+.ajuda-webcam-titulo:focus-visible {
     outline: 3px solid var(--amarelo-estrela);
     outline-offset: 4px;
 }
@@ -361,7 +368,7 @@ body {
 }
 
 .barra-progresso {
-    width: min(100%,440px);
+    width: min(100%, 440px);
     height: 9px;
 
     overflow: hidden;
@@ -383,7 +390,7 @@ body {
     font-size: 15px;
 }
 
-/* ERRO */
+/* ECRÃ DE ERRO */
 
 .icone-erro {
     width: 130px;
@@ -403,6 +410,140 @@ body {
     max-width: 460px;
     font-size: 18px;
     line-height: 1.6;
+}
+
+/* AJUDA COM A WEBCAM */
+
+#ecra-erro {
+    align-items: flex-start;
+}
+
+.conteudo-erro {
+    margin: auto;
+    max-width: 580px;
+    gap: 18px;
+}
+
+.ajuda-webcam {
+    width: 100%;
+    max-width: 540px;
+
+    border: 1px solid rgba(175, 203, 131, 0.48);
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.11);
+
+    box-shadow:
+        0 10px 30px rgba(9, 28, 45, 0.16);
+
+    overflow: hidden;
+    text-align: left;
+}
+
+.ajuda-webcam-titulo {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 19px 22px;
+
+    color: #FFFFFF;
+
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.45;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.ajuda-webcam-titulo::-webkit-details-marker {
+    display: none;
+}
+
+.ajuda-webcam-titulo::after {
+    content: "+";
+
+    margin-left: auto;
+
+    color: var(--verde-planeta);
+
+    font-family: Arial, sans-serif;
+    font-size: 27px;
+    font-weight: 400;
+}
+
+.ajuda-webcam[open] .ajuda-webcam-titulo::after {
+    content: "−";
+}
+
+.ajuda-webcam[open] .ajuda-webcam-titulo {
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.18);
+}
+
+.ajuda-webcam-icone {
+    flex-shrink: 0;
+
+    color: var(--amarelo-estrela);
+    font-size: 24px;
+}
+
+.ajuda-webcam-conteudo {
+    padding: 20px 24px 24px;
+
+    color: #EFF5F8;
+
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.ajuda-introducao {
+    margin-bottom: 15px;
+}
+
+.lista-ajuda-webcam {
+    padding-left: 21px;
+}
+
+.lista-ajuda-webcam li {
+    padding-left: 4px;
+    margin-bottom: 12px;
+}
+
+.lista-ajuda-webcam li::marker {
+    color: var(--amarelo-estrela);
+    font-weight: bold;
+}
+
+.ajuda-webcam-conteudo strong {
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.ajuda-webcam-nota {
+    margin-top: 19px;
+    padding: 17px 18px;
+
+    border-left:
+        3px solid var(--verde-planeta);
+
+    border-radius: 0 12px 12px 0;
+
+    background: rgba(9, 28, 45, 0.22);
+}
+
+.ajuda-webcam-nota p + p {
+    margin-top: 11px;
+}
+
+#ecra-erro .botao-principal {
+    margin-top: 8px;
 }
 
 /* CÂMARA MINDAR */
@@ -462,9 +603,9 @@ body {
     justify-content: center;
 
     color: white;
-    background: rgba(9,28,45,0.9);
+    background: rgba(9, 28, 45, 0.9);
 
-    border: 1px solid rgba(255,255,255,0.6);
+    border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: 35px;
 
     font: bold 13px Arial, sans-serif;
@@ -491,19 +632,51 @@ body {
     padding: 13px 20px;
 
     color: white;
-    background: rgba(9,28,45,0.9);
+    background: rgba(9, 28, 45, 0.9);
 
-    border: 1px solid rgba(255,255,255,0.55);
+    border: 1px solid rgba(255, 255, 255, 0.55);
     border-radius: 35px;
 
     font: 14px/1.4 Arial, sans-serif;
     text-align: center;
 }
 
+/* CONTAGEM DECRESCENTE */
+
+.contagem-espaco {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 25;
+
+    color: #FFFFFF;
+
+    font:
+        800 clamp(72px, 12vw, 110px)/1
+        Arial, sans-serif;
+
+    text-shadow:
+        0 3px 22px rgba(0, 0, 0, 0.75);
+
+    pointer-events: none;
+    text-align: center;
+}
+
+.contagem-espaco[hidden] {
+    display: none !important;
+}
+
+/* TABLETS */
+
 @media (max-width: 700px) {
     .planeta-decorativo {
         width: 290px;
         height: 290px;
+
         right: -100px;
         bottom: -120px;
     }
@@ -513,6 +686,8 @@ body {
         display: none;
     }
 }
+
+/* TELEMÓVEIS */
 
 @media (max-width: 500px) {
     .conteudo-ecra {
@@ -544,7 +719,33 @@ body {
     .aviso {
         font-size: 13px;
     }
+
+    .icone-erro {
+        width: 95px;
+        height: 95px;
+        font-size: 54px;
+    }
+
+    .ajuda-webcam-titulo {
+        padding: 16px;
+        font-size: 16px;
+    }
+
+    .ajuda-webcam-conteudo {
+        padding: 16px;
+        font-size: 14px;
+    }
+
+    .ajuda-webcam-nota {
+        padding: 13px;
+    }
+
+    .conteudo-erro {
+        gap: 16px;
+    }
 }
+
+/* ACESSIBILIDADE */
 
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -553,23 +754,4 @@ body {
         animation: none !important;
         transition: none !important;
     }
-}
-
-/* CONTAGEM DECRESCENTE */
-
-.contagem-espaco {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 25;
-    color: #FFFFFF;
-    font: 800 clamp(72px, 12vw, 110px)/1 Arial, sans-serif;
-    text-shadow: 0 3px 22px rgba(0,0,0,0.75);
-    pointer-events: none;
-    text-align: center;
-}
-
-.contagem-espaco[hidden] {
-    display: none !important;
 }
