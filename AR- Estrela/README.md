@@ -23,6 +23,8 @@ Ao apontar o telemóvel para a estrela apresentada no ecrã, o visitante descobr
 
 O projeto combina ilustração digital, animação 2D, música e programação web.
 
+---
+
 ## 2. Conceito e intenção artística
 
 A ideia surgiu da vontade de acrescentar movimento às minhas ilustrações e explorar uma forma diferente de apresentar o meu trabalho artístico.
@@ -30,6 +32,8 @@ A ideia surgiu da vontade de acrescentar movimento às minhas ilustrações e ex
 A estrela representa um elemento visual do meu universo criativo, estabelecendo uma ligação entre a identidade do portefólio e a animação digital.
 
 A experiência procura despertar a curiosidade do visitante e incentivar a exploração da imagem para além da sua apresentação estática.
+
+---
 
 ## 3. Justificação da realidade aumentada
 
@@ -53,6 +57,8 @@ A animação depende do reconhecimento do marcador e reage à sua presença ou a
 
 Esta associação acrescenta uma dimensão de descoberta e participação à apresentação dos trabalhos artísticos.
 
+---
+
 ## 4. Funcionamento da experiência
 
 A experiência utiliza a câmara do telemóvel para reconhecer a estrela apresentada no ecrã do computador.
@@ -73,11 +79,13 @@ A sequência de utilização é a seguinte:
 
 Quando o marcador deixa de ser reconhecido, a experiência interrompe a sequência audiovisual.
 
-Ao voltar a reconhecer a estrela, pode iniciar uma nova reprodução.
+Ao voltar a reconhecer a estrela, pode iniciar-se uma nova reprodução.
 
 A música começa antes do vídeo e está programada para continuar durante três segundos após a animação.
 
 O navegador pode restringir a reprodução automática do áudio. Quando necessário, é disponibilizado um controlo para ativar o som.
+
+---
 
 ## 5. Tecnologias utilizadas
 
@@ -108,38 +116,46 @@ O navegador pode restringir a reprodução automática do áudio. Quando necess�
 - GitHub Pages
 - HTTPS
 
+---
+
 ## 6. Organização dos ficheiros
 
 Estrutura funcional principal:
 
-    AR- Estrela/
-    |
-    |-- ar.html
-    |-- ar.css
-    |-- ar.js
-    |-- diagnostico.js
-    |
-    |-- projeto.html
-    |-- projeto.css
-    |-- README.md
-    |
-    |-- target/
-    |   |-- target.mind
-    |
-    |-- animacao-portfolio/
-    |   |-- Estrela animada.mp4
-    |   |-- musica/
-    |       |-- musica do portefolio.mp3
-    |
-    |-- material do processo/
-        |-- video da ar a dar.mp4
-        |-- AR_Estrela_animacao_com_musica.mp4
-        |-- storyboard ar estrela.png
-        |-- Imagem da estrela .pdf
+```text
+AR- Estrela/
+|
+|-- ar.html
+|-- ar.css
+|-- ar.js
+|-- diagnostico.js
+|
+|-- projeto.html
+|-- projeto.css
+|-- README.md
+|
+|-- target/
+|   |-- target.mind
+|
+|-- animacao-portfolio/
+|   |-- Estrela animada.mp4
+|   |-- musica/
+|       |-- musica do portefolio.mp3
+|
+|-- material do processo/
+    |-- video da ar a dar.mp4
+    |-- AR_Estrela_animacao_com_musica.mp4
+    |-- storyboard ar estrela.png
+    |-- Imagem da estrela .pdf
+```
 
 A ilustração utilizada como marcador também é apresentada no portefólio principal.
 
 A estrutura identifica os principais ficheiros de execução, documentação e apresentação do projeto.
+
+Os nomes das pastas e dos ficheiros devem ser preservados para evitar problemas nas referências utilizadas pelo código.
+
+---
 
 ## 7. Marcador digital
 
@@ -161,6 +177,8 @@ O sistema analisa as características visuais da imagem para identificar e acomp
 - Ajustar a distância entre o telemóvel e o ecrã quando necessário.
 
 A página de documentação disponibiliza também a imagem do marcador em PDF.
+
+---
 
 ## 8. Estados da experiência
 
@@ -188,6 +206,8 @@ Quando a estrela volta a ser identificada, a sequência pode recomeçar.
 
 Este comportamento foi testado e confirmado durante a revisão funcional de 8 de dezembro de 2026.
 
+---
+
 ## 9. Ecrãs e gestão de erros
 
 A interface da experiência está organizada em quatro ecrãs principais:
@@ -205,7 +225,7 @@ Foi acrescentado um tutorial interativo para orientar o visitante na resolução
 
 O tutorial apresenta uma aba com o título:
 
-"Como permitir o acesso à câmara?"
+**"Como permitir o acesso à câmara?"**
 
 Ao selecionar essa opção, o visitante pode consultar as instruções para verificar as permissões no Google Chrome.
 
@@ -216,6 +236,8 @@ O teste de recusa de acesso à câmara foi realizado num telemóvel Android em 8
 A apresentação do ecrã de erro foi confirmada.
 
 A versão com o tutorial interativo foi posteriormente testada visualmente, mantendo a identidade azul da experiência.
+
+---
 
 ## 10. Configuração técnica
 
@@ -241,6 +263,8 @@ A configuração procura equilibrar reconhecimento, estabilidade e apresentaçã
 Os filtros de seguimento procuram suavizar oscilações provocadas por pequenas variações na posição estimada do marcador.
 
 O resultado depende também das condições de iluminação, da distância à imagem e do desempenho do dispositivo.
+
+---
 
 ## 11. Processo criativo
 
@@ -278,6 +302,8 @@ A alteração permitiu reduzir significativamente o volume de dados associado à
 
 Foram também realizados testes de reconhecimento, perda e recuperação do marcador e gestão das permissões da câmara.
 
+---
+
 ## 12. Testes técnicos iniciais
 
 ### Ambiente
@@ -305,6 +331,8 @@ O modelo exato do telemóvel não foi identificado nos relatórios.
 O primeiro fotograma foi medido após o reconhecimento e inclui a espera inicial de três segundos.
 
 Os FPS do vídeo correspondem a medições no compositor do navegador e não garantem os mesmos valores na textura 3D.
+
+---
 
 ## 13. Otimização e comparação de desempenho
 
@@ -365,6 +393,8 @@ A animação foi também visualmente testada e considerada fluida, sem paragens 
 
 Apesar destas melhorias, uma única sessão posterior não permite atribuir todas as diferenças exclusivamente à compressão do vídeo, uma vez que o desempenho também depende das condições do dispositivo, do navegador e da rede.
 
+---
+
 ## 14. Interpretação dos resultados
 
 ### Inicialização
@@ -393,6 +423,8 @@ Num teste funcional posterior, foi confirmado que a animação desaparecia quand
 
 Os relatórios técnicos referidos não registaram erros JavaScript durante as sessões.
 
+---
+
 ## 15. Recursos e transferência
 
 ### Versão otimizada — 8 de dezembro de 2026
@@ -412,6 +444,8 @@ A soma dos recursos locais contabilizados não representa necessariamente o peso
 As medições podem não incluir todas as bibliotecas externas, dados de cache, overhead de rede ou outros recursos.
 
 O peso total exato da primeira visita, sem cache, não foi determinado.
+
+---
 
 ## 16. Testes funcionais finais
 
@@ -447,6 +481,8 @@ A aba pode ser expandida e recolhida pelo visitante.
 
 A apresentação e a interação deste elemento foram verificadas visualmente.
 
+---
+
 ## 17. Demonstração e versão sem câmara
 
 ### Demonstração da experiência real
@@ -466,6 +502,8 @@ Foi também disponibilizada uma versão em MP4 com música incorporada:
 Esta versão permite conhecer a animação sem utilizar o reconhecimento do marcador ou autorizar o acesso à câmara.
 
 A experiência AR e a versão sem câmara são recursos distintos.
+
+---
 
 ## 18. Diagnóstico técnico
 
@@ -488,6 +526,8 @@ O relatório apresenta:
 - Erros registados.
 
 O diagnóstico foi desenvolvido para observar o funcionamento da experiência e apoiar a identificação de dificuldades técnicas.
+
+---
 
 ## 19. Limitações e melhorias futuras
 
@@ -518,6 +558,8 @@ Os FPS do compositor não garantem a mesma taxa de atualização da textura 3D.
 O peso total exato da página sem cache também não foi determinado.
 
 Como melhorias futuras, considero importante alargar os testes de compatibilidade e continuar a aperfeiçoar a estabilidade do reconhecimento.
+
+---
 
 ## 20. Créditos e referências
 
@@ -550,15 +592,19 @@ A experiência utiliza um ficheiro musical separado da animação e uma versão 
 **Fonte:**  
 https://www.youtube.com/watch?v=HvQa5tolWro
 
-Na descrição do vídeo original, o autor permite o uso como música de fundo desde que lhe seja atribuída a autoria, mas proíbe a republicação independente noutros serviços ou canais.
+Segundo a documentação recolhida, a descrição do vídeo original permite o uso como música de fundo com atribuição, mas proíbe a republicação independente noutros serviços ou canais.
+
+Esta indicação deve ser confirmada na fonte original.
 
 A permissão não esclarece expressamente o alojamento do MP3 em repositório público.
+
+---
 
 ## 21. Estado atual do projeto
 
 A Estrela Viva encontra-se implementada e integrada no portefólio publicado através do GitHub Pages.
 
-Estão disponíveis:
+### Componentes disponíveis
 
 - Página de apresentação da experiência.
 - Experiência AR digital com marcador.
@@ -575,9 +621,9 @@ A versão otimizada do vídeo foi testada e apresentou resultados positivos.
 
 O comportamento visual e funcional principal foi verificado no dispositivo utilizado.
 
-### Verificações ainda recomendadas
+### Verificações finais recomendadas
 
-- Confirmar, se necessário, as condições de alojamento público do MP3.
+- Confirmar as condições de alojamento público do MP3.
 - Repetir os testes noutros dispositivos, se disponíveis.
 - Confirmar que todas as ligações e ficheiros continuam acessíveis na versão publicada.
 - Preparar e integrar as evidências finais na entrega académica.

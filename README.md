@@ -15,7 +15,7 @@ Ano letivo 2026/2027
 
 Este projeto consiste no desenvolvimento de um portefólio web pessoal, dedicado à apresentação dos meus trabalhos de ilustração digital e à exploração de novas formas de comunicação através da realidade aumentada.
 
-O portefólio reúne uma apresentação pessoal, contactos, uma galeria de ilustrações e duas experiências de realidade aumentada integradas na página.
+O portefólio reúne uma apresentação pessoal, contactos, uma galeria de ilustrações e duas experiências de realidade aumentada.
 
 As experiências foram desenvolvidas com MindAR e A-Frame, utilizando dois tipos distintos de marcadores e dispositivos de visualização.
 
@@ -66,10 +66,10 @@ Disponibiliza formas de contacto e acesso ao meu perfil artístico.
 
 ### Experiências AR
 
-Apresenta os dois projetos de realidade aumentada:
+Apresenta dois projetos de realidade aumentada:
 
-1. Estrela Viva — realidade aumentada digital.
-2. Universo Vivo — realidade aumentada física.
+1. **Estrela Viva** — realidade aumentada digital.
+2. **Universo Vivo** — realidade aumentada física.
 
 Cada experiência possui uma página própria de execução e uma página de documentação.
 
@@ -83,9 +83,9 @@ Reúne uma seleção de ilustrações digitais da minha autoria.
 
 As duas experiências exploram a integração de animações digitais em suportes distintos.
 
-A primeira utiliza uma imagem apresentada no ecrã do computador, reconhecida pela câmara do telemóvel.
+A **Estrela Viva** utiliza uma imagem apresentada no ecrã do computador, reconhecida pela câmara do telemóvel.
 
-A segunda utiliza uma imagem física impressa, reconhecida pela webcam do computador.
+O **Universo Vivo** utiliza uma imagem física impressa, reconhecida pela webcam do computador.
 
 Em conjunto, demonstram como a realidade aumentada pode estabelecer relações entre o papel, o ecrã e a câmara.
 
@@ -97,7 +97,7 @@ Em conjunto, demonstram como a realidade aumentada pode estabelecer relações e
 
 Estrela Viva é uma experiência baseada numa ilustração original de uma personagem associada a uma estrela azul.
 
-A imagem é apresentada no próprio portefólio e funciona como marcador para ativar uma animação através da câmara de um telemóvel.
+A imagem é apresentada no portefólio e funciona como marcador para ativar uma animação através da câmara de um telemóvel.
 
 ### Funcionamento
 
@@ -105,7 +105,7 @@ A imagem é apresentada no próprio portefólio e funciona como marcador para at
 2. Localizar a ilustração da estrela.
 3. Abrir a experiência AR no telemóvel.
 4. Selecionar "Iniciar experiência".
-5. Autorizar a câmara.
+5. Autorizar o acesso à câmara.
 6. Apontar o telemóvel para a estrela no ecrã.
 7. Aguardar pelo reconhecimento e observar a animação.
 
@@ -115,14 +115,12 @@ A experiência transforma uma ilustração estática num elemento interativo.
 
 O visitante participa na apresentação do conteúdo através do reconhecimento da imagem, em vez de assistir apenas à reprodução de um vídeo.
 
-A animação passa a estar diretamente associada a um elemento visual do portefólio.
-
-Esta associação permite acrescentar uma camada de descoberta e interação ao trabalho artístico.
+A animação passa a estar diretamente associada a um elemento visual do portefólio, acrescentando uma camada de descoberta e interação ao trabalho artístico.
 
 ### Tecnologias
 
-- HTML
-- CSS
+- HTML5
+- CSS3
 - JavaScript
 - MindAR
 - A-Frame
@@ -172,8 +170,8 @@ Ao contrário de um vídeo convencional, a experiência depende da interação c
 
 ### Tecnologias
 
-- HTML
-- CSS
+- HTML5
+- CSS3
 - JavaScript
 - MindAR
 - A-Frame
@@ -193,7 +191,7 @@ Ao contrário de um vídeo convencional, a experiência depende da interação c
 
 ## 7. Relação entre as duas experiências
 
-As duas experiências foram desenvolvidas com o objetivo de explorar diferentes formas de interação com um portefólio web.
+As experiências foram desenvolvidas para explorar diferentes formas de interação com um portefólio web.
 
 | Característica | Estrela Viva | Universo Vivo |
 |---|---|---|
@@ -252,7 +250,11 @@ Ferramentas associadas à exploração e edição gráfica.
 
 Utilizado no desenvolvimento das animações das experiências AR.
 
-### Publicação
+### Desenvolvimento e publicação
+
+**Visual Studio Code**
+
+Editor utilizado no desenvolvimento do código.
 
 **GitHub**
 
@@ -266,7 +268,7 @@ Utilizado para disponibilizar o portefólio através de uma ligação HTTPS.
 
 ## 9. Organização dos ficheiros
 
-O repositório está dividido em três componentes principais:
+O repositório está dividido em três componentes principais.
 
 ### Portefolio/
 
@@ -282,6 +284,8 @@ Contém a experiência de realidade aumentada física, o marcador compilado, os 
 
 Na raiz do repositório existe também um ficheiro `index.html` que encaminha o visitante para a página principal do portefólio.
 
+Os nomes das pastas e dos ficheiros devem ser preservados para manter as ligações utilizadas pelas páginas.
+
 ---
 
 ## 10. Decisões de desenvolvimento
@@ -290,7 +294,7 @@ Durante a execução do trabalho foram tomadas decisões para equilibrar a ident
 
 ### Portefólio
 
-Optou-se por uma página principal com navegação vertical, permitindo apresentar os conteúdos num percurso contínuo.
+Optei por uma página principal com navegação vertical, permitindo apresentar os conteúdos num percurso contínuo.
 
 As experiências de realidade aumentada foram integradas como projetos independentes, mantendo ligação à página principal.
 
@@ -298,7 +302,7 @@ As experiências de realidade aumentada foram integradas como projetos independe
 
 A animação foi associada a uma imagem já presente no portefólio, permitindo utilizar a própria página como suporte para o marcador digital.
 
-Foram também desenvolvidos mecanismos de carregamento e acompanhamento dos estados de reconhecimento.
+Foram desenvolvidos mecanismos de carregamento, acompanhamento dos estados de reconhecimento e tratamento da perda do marcador.
 
 ### Universo Vivo
 
@@ -306,13 +310,15 @@ A experiência foi associada a um marcador impresso.
 
 Durante o desenvolvimento, foram realizados ajustes ao tamanho da composição, à velocidade de reprodução, aos parâmetros de seguimento e à sincronização musical.
 
-Na versão final, o MP4 é reproduzido à velocidade normal (1,00×) e repetido para completar cerca de dez segundos de apresentação visual.
+Na configuração final trabalhada, o MP4 é reproduzido à velocidade normal (1,00×) e repetido para completar aproximadamente dez segundos de apresentação visual.
 
 ---
 
 ## 11. Testes e desempenho
 
-Foram realizados diagnósticos da Estrela Viva em Android e do Universo Vivo em computador com webcam; existem também resultados anteriores do Universo em dispositivo móvel.
+Foram realizados diagnósticos da Estrela Viva em Android e do Universo Vivo em computador com webcam.
+
+Existem também resultados anteriores do Universo Vivo em dispositivo móvel.
 
 Os resultados encontram-se detalhados nos README individuais.
 
@@ -322,19 +328,39 @@ Foram realizadas três sessões de diagnóstico em 6 de dezembro de 2026, num di
 
 Os testes permitiram recolher indicadores de reconhecimento, tempo de arranque da câmara, primeiro fotograma e desempenho do vídeo.
 
-Foi identificada uma limitação de fluidez na versão testada.
+Foi identificada uma limitação de fluidez na versão inicialmente testada.
 
-A versão otimizada de 1,30 MB foi testada em 8 de dezembro de 2026: 6,71 s até à inicialização da câmara, 3,07 s até ao primeiro fotograma após reconhecimento, 31,0 FPS aproximados do navegador e 12,1 FPS do compositor. Estes últimos não representam os FPS da textura 3D.
+Uma versão otimizada do MP4, com aproximadamente 1,30 MB, foi posteriormente testada em 8 de dezembro de 2026.
+
+**Resultados da sessão otimizada:**
+
+| Indicador | Resultado |
+|---|---:|
+| Inicialização da câmara | 6,71 s |
+| Primeiro fotograma após reconhecimento | 3,07 s |
+| FPS aproximados do navegador | 31,0 |
+| FPS do vídeo no compositor | 12,1 |
+| Tamanho do vídeo | 1,30 MB |
+
+Os FPS do compositor não representam necessariamente os FPS efetivos da textura tridimensional.
+
+A avaliação visual dessa sessão indicou uma reprodução fluida, sem paragens percetíveis.
 
 ### Universo Vivo
 
 Foram realizadas cinco sessões de diagnóstico em 7 de dezembro de 2026, num dispositivo Android com Google Chrome 158.
 
-Foram analisados o tempo de arranque, o reconhecimento do marcador, a apresentação da animação e os FPS.
+Os testes analisaram o tempo de arranque, o reconhecimento do marcador, a apresentação da animação e os FPS.
 
-Os testes demonstraram reconhecimento do marcador, mas também variabilidade no tempo de inicialização.
+Os resultados demonstraram o reconhecimento do marcador, mas também variabilidade no tempo de inicialização.
 
-A configuração final utiliza velocidade 1,00× e reprodução visual durante cerca de dez segundos; o funcionamento foi confirmado visualmente em 8 de dezembro, mas não foi feita uma nova medição quantitativa dessa configuração.
+Foi ainda realizado um diagnóstico no computador, em 8 de dezembro de 2026, utilizando Windows 10 e Chrome 158.
+
+Essa medição correspondeu a uma versão anterior, com velocidade do vídeo de 0,70×.
+
+A configuração final trabalhada utiliza velocidade 1,00× e reprodução visual durante aproximadamente dez segundos.
+
+O funcionamento foi confirmado visualmente em 8 de dezembro, mas não foi realizada uma nova medição quantitativa dessa configuração.
 
 ### Limitações das medições
 
@@ -342,7 +368,7 @@ Os resultados representam os ambientes e as versões efetivamente testados.
 
 As medições de FPS obtidas no compositor do navegador não comprovam necessariamente a mesma taxa de apresentação na textura tridimensional.
 
-O peso total exato de primeira visita, sem cache, ainda não foi determinado.
+O peso total exato da primeira visita, sem cache, ainda não foi determinado.
 
 É necessário realizar testes finais nos dispositivos previstos para a apresentação.
 
@@ -368,9 +394,15 @@ O enunciado prevê um vídeo de demonstração de 20 a 50 segundos para cada exp
 
 A página do projeto disponibiliza um vídeo de demonstração de aproximadamente 28 segundos.
 
+Esta duração encontra-se dentro do intervalo indicado no enunciado.
+
 ### Universo Vivo
 
-A página do projeto inclui a gravação real da experiência com webcam, com cerca de 15 segundos. Este vídeo fica abaixo do intervalo de 20 a 50 segundos previsto no enunciado.
+A página do projeto inclui uma gravação real da experiência com webcam, com aproximadamente 15 segundos.
+
+Esta duração é inferior ao intervalo de 20 a 50 segundos previsto no enunciado.
+
+Antes da entrega, deverá ser preparada ou confirmada uma demonstração que cumpra a duração exigida.
 
 As versões sem câmara das animações não substituem os vídeos de demonstração das experiências reais.
 
@@ -439,12 +471,18 @@ Shrikhand e Arial.
 
 As experiências incluem ficheiros musicais associados às animações.
 
-Ambas as experiências utilizam música de fundo de **Aerygarden**. O autor permite a utilização como música de fundo desde que lhe seja atribuída a autoria; não permite a republicação independente da música noutros serviços ou canais. O alojamento autónomo dos ficheiros MP3 num repositório público não está expressamente esclarecido.
+Ambas utilizam música de fundo de **Aerygarden**.
 
-- **Universo Vivo:** https://www.youtube.com/watch?v=bXeyQ7klvk4
-- **Estrela Viva:** https://www.youtube.com/watch?v=HvQa5tolWro
+Segundo as condições descritas nos ficheiros de documentação, o autor permite a utilização como música de fundo com atribuição de autoria e não permite a republicação independente da música noutros serviços ou canais.
 
-As condições específicas também estão descritas nos README individuais.
+A autorização para alojar os ficheiros MP3 num repositório público não está expressamente esclarecida.
+
+**Fontes indicadas na documentação:**
+
+- Universo Vivo: https://www.youtube.com/watch?v=bXeyQ7klvk4
+- Estrela Viva: https://www.youtube.com/watch?v=HvQa5tolWro
+
+As condições específicas devem ser confirmadas nas fontes originais antes de uma eventual redistribuição pública dos ficheiros musicais.
 
 ---
 
@@ -452,7 +490,7 @@ As condições específicas também estão descritas nos README individuais.
 
 O portefólio está publicado através do GitHub Pages.
 
-Estão implementados:
+### Componentes implementados
 
 - Página principal do portefólio.
 - Apresentação pessoal.
@@ -466,11 +504,13 @@ Estão implementados:
 
 ### Verificações finais pendentes
 
-- Verificar a acessibilidade real de todos os ficheiros e ligações na versão publicada.
-- Confirmar o reconhecimento dos marcadores e as permissões em ambos os dispositivos da apresentação.
-- Rever a duração da demonstração do Universo Vivo (aproximadamente 15 s, abaixo dos 20–50 s exigidos no enunciado).
-- Confirmar a organização da pasta partilhada na Drive e preparar a apresentação oral.
-- Se possível, confirmar expressamente o alojamento dos MP3 no repositório público.
+- Confirmar a acessibilidade de todos os ficheiros e ligações na versão publicada.
+- Testar o reconhecimento dos marcadores nos dispositivos previstos para a apresentação.
+- Verificar as permissões e os ecrãs de erro.
+- Confirmar a duração do vídeo de demonstração do Universo Vivo.
+- Rever a organização da pasta partilhada na Drive.
+- Preparar a apresentação oral.
+- Confirmar, se possível, as condições de alojamento público dos ficheiros MP3.
 
 ---
 
@@ -480,16 +520,18 @@ Estão implementados:
 
 **Entrega final:** 18 de dezembro de 2026, até às 23h59.
 
-A entrega será efetuada através do PAE, mediante ligação para uma pasta partilhada na Drive.
+Segundo a documentação do projeto, a entrega será efetuada através do PAE, mediante ligação para uma pasta partilhada na Drive.
 
-A pasta final deverá incluir:
+### Materiais previstos para entrega
 
 - Código e recursos do portefólio.
-- As duas experiências AR.
+- As duas experiências de realidade aumentada.
 - Os dois vídeos de demonstração.
-- Os marcadores e ficheiros MindAR.
-- Documentação e README.
+- Marcadores e ficheiros MindAR.
+- Documentação e ficheiros README.
 - Recursos necessários à reprodução das experiências.
+
+Antes da submissão, deverá ser confirmada a correspondência entre estes materiais e o enunciado oficial.
 
 ---
 

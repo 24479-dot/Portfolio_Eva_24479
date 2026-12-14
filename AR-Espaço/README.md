@@ -21,15 +21,19 @@ Ao posicionar o planeta perante a câmara, o visitante estabelece uma ligação 
 
 O projeto combina animação 2D, música, programação web e reconhecimento de imagem, explorando diferentes formas de interação com conteúdos audiovisuais.
 
+---
+
 ## 2. Conceito e intenção artística
 
 A ideia surgiu da vontade de explorar o universo espacial através de uma experiência que combinasse suportes físicos e digitais.
 
 O planeta impresso representa o ponto de partida para a apresentação da animação.
 
-A intenção foi permitir que o visitante descobrisse o conteúdo através de uma ação física, aproximando o suporte impresso da linguagem audiovisual.
+A minha intenção foi permitir que o visitante descobrisse o conteúdo através de uma ação física, aproximando o suporte impresso da linguagem audiovisual.
 
 O projeto explora a relação entre movimento, imagem, música e interação, procurando transformar uma ilustração estática num elemento que permite aceder a uma experiência digital.
+
+---
 
 ## 3. Justificação da realidade aumentada
 
@@ -55,11 +59,13 @@ A animação está associada ao reconhecimento do marcador e reage à sua presen
 
 Esta característica permite explorar a relação entre o mundo físico e a animação digital, acrescentando uma dimensão interativa à apresentação artística.
 
+---
+
 ## 4. Funcionamento da experiência
 
 A experiência foi concebida para ser utilizada num computador com webcam.
 
-A sequência de utilização é a seguinte:
+### Sequência de utilização
 
 1. O visitante abre a página da experiência AR.
 2. Seleciona o botão "Iniciar experiência".
@@ -79,6 +85,8 @@ Quando o planeta deixa de ser reconhecido durante a sequência, a reprodução �
 Ao apresentar novamente o marcador, pode iniciar-se uma nova sequência.
 
 A reprodução musical depende também das permissões e políticas do navegador.
+
+---
 
 ## 5. Tecnologias utilizadas
 
@@ -107,6 +115,8 @@ A reprodução musical depende também das permissões e políticas do navegador
 - GitHub
 - GitHub Pages
 - HTTPS
+
+---
 
 ## 6. Organização dos ficheiros
 
@@ -141,7 +151,11 @@ Estrutura funcional principal:
 
 A pasta de imagens do portefólio principal contém também o planeta utilizado na apresentação do projeto.
 
-A estrutura acima identifica os principais ficheiros de execução, documentação e apresentação da experiência.
+Esta estrutura identifica os principais ficheiros de execução, documentação e apresentação da experiência.
+
+Os nomes e os caminhos devem ser preservados para manter as referências utilizadas nas páginas HTML e no JavaScript.
+
+---
 
 ## 7. Marcador físico
 
@@ -151,7 +165,7 @@ O ficheiro de reconhecimento utilizado pelo MindAR é:
 
 `target.mind`
 
-A página do projeto disponibiliza o PDF:
+A página do projeto disponibiliza também o PDF:
 
 `AR FISICO.pdf`
 
@@ -168,6 +182,8 @@ Este ficheiro permite ao visitante obter o marcador para utilizar na experiênci
 - Ajustar a distância entre o marcador e a webcam quando necessário.
 
 O reconhecimento depende da correspondência entre a imagem impressa e a informação visual contida no ficheiro `.mind`.
+
+---
 
 ## 8. Estados da experiência
 
@@ -205,6 +221,8 @@ Quando o planeta volta a ser reconhecido, pode iniciar-se uma nova sequência, c
 
 Este comportamento permite controlar a apresentação da animação através da presença do marcador físico.
 
+---
+
 ## 9. Ecrãs e gestão de erros
 
 A experiência está organizada em quatro ecrãs principais:
@@ -224,9 +242,9 @@ A interface apresenta uma mensagem de erro e permite ao visitante tentar novamen
 
 Foi acrescentada uma aba interativa com o título:
 
-"Como permitir o acesso à webcam?"
+**"Como permitir o acesso à webcam?"**
 
-Ao selecionar a opção, o visitante pode consultar um pequeno tutorial com instruções para verificar as permissões no Google Chrome.
+Ao selecionar esta opção, o visitante pode consultar um pequeno tutorial com instruções para verificar as permissões no Google Chrome.
 
 O tutorial explica como aceder às definições do site, permitir a utilização da câmara e atualizar a página.
 
@@ -237,6 +255,8 @@ A aba pode ser expandida e recolhida, permitindo consultar as instruções sem o
 Esta solução foi implementada para melhorar a autonomia do visitante e manter a coerência funcional com o ecrã de erro da experiência Estrela Viva.
 
 A presença e apresentação visual da aba foram confirmadas durante a revisão do projeto em 8 de dezembro de 2026.
+
+---
 
 ## 10. Configuração técnica atual
 
@@ -270,6 +290,8 @@ Os filtros de seguimento foram definidos experimentalmente para reduzir oscilaç
 
 O resultado depende também das condições de utilização, especialmente da iluminação e da qualidade da webcam.
 
+---
+
 ## 11. Características da animação
 
 O vídeo original apresenta as seguintes características:
@@ -289,7 +311,7 @@ O vídeo original apresenta as seguintes características:
 
 Durante o desenvolvimento, o vídeo foi inicialmente reproduzido a uma velocidade inferior à original, prolongando a duração da animação.
 
-Posteriormente, foi decidido recuperar a velocidade normal do MP4 e prolongar a apresentação visual para aproximadamente dez segundos.
+Posteriormente, decidi recuperar a velocidade normal do MP4 e prolongar a apresentação visual para aproximadamente dez segundos.
 
 Como o ficheiro original tem cinco segundos, a versão atual utiliza repetição automática durante o período programado.
 
@@ -303,13 +325,15 @@ Pequenas diferenças podem ocorrer devido ao desempenho do navegador.
 
 Numa versão anterior, a composição surgia com uma animação de escala, aumentando progressivamente até atingir o tamanho final.
 
-Durante os testes, foi decidido eliminar esse comportamento.
+Durante os testes, decidi eliminar esse comportamento.
 
 Na versão atual, o vídeo permanece invisível durante a contagem e aparece diretamente no tamanho definitivo quando a reprodução começa.
 
 Esta alteração tornou a apresentação mais imediata e visualmente coerente com a experiência Estrela Viva.
 
 O comportamento foi confirmado visualmente durante os testes de 8 de dezembro de 2026.
+
+---
 
 ## 12. Sequência audiovisual
 
@@ -335,6 +359,8 @@ Após esse período, o sistema apresenta a mensagem de conclusão.
 Se o marcador for perdido durante a sequência, os temporizadores e a reprodução audiovisual são interrompidos.
 
 Os tempos apresentados correspondem à configuração programada, não a uma medição instrumental da duração final em todas as sessões.
+
+---
 
 ## 13. Processo criativo
 
@@ -396,6 +422,8 @@ Foi desenvolvido um sistema de diagnóstico para recolher indicadores de desempe
 
 Este sistema permite observar o tempo de carregamento, o reconhecimento do marcador, a apresentação do vídeo e os recursos utilizados.
 
+---
+
 ## 14. Testes técnicos iniciais
 
 ### Ambiente
@@ -439,6 +467,8 @@ Os dois últimos testes foram realizados após esses ajustes.
 
 Os resultados representam as configurações utilizadas nessas sessões e não devem ser confundidos com as medições da versão final.
 
+---
+
 ## 15. Interpretação dos testes iniciais
 
 ### Reconhecimento
@@ -480,6 +510,8 @@ A redução é compatível com a diminuição da velocidade do vídeo.
 Os FPS medidos correspondem aos fotogramas apresentados ao compositor do navegador.
 
 Não representam necessariamente a taxa de atualização da textura tridimensional na cena AR.
+
+---
 
 ## 16. Teste técnico no computador
 
@@ -544,6 +576,8 @@ A duração observada foi coerente com a velocidade configurada naquela sessão.
 
 A versão final foi posteriormente alterada para utilizar velocidade 1.00, contagem inicial de três segundos e dez segundos programados de reprodução visual.
 
+---
+
 ## 17. Testes funcionais da versão final
 
 Durante a revisão de 8 de dezembro de 2026, foram realizadas alterações e verificações ao funcionamento da experiência.
@@ -596,6 +630,8 @@ Não existe ainda um novo relatório quantitativo da versão final com dez segun
 
 Os resultados das versões anteriores são mantidos como evidência do processo de desenvolvimento, não como métricas definitivas da última configuração.
 
+---
+
 ## 18. Recursos e transferência
 
 ### Recursos locais contabilizados no teste de 8 de dezembro
@@ -610,8 +646,6 @@ Os resultados das versões anteriores são mantidos como evidência do processo 
 
 ### Transferência observável
 
-O relatório apresentou:
-
 | Indicador | Resultado |
 |---|---:|
 | Transferência observável | 4,79 MB |
@@ -623,6 +657,8 @@ Estes valores correspondem à sessão observada.
 Podem existir diferenças devido à utilização de cache, bibliotecas externas e outros fatores de carregamento.
 
 A soma dos recursos locais conhecidos não representa necessariamente o peso total da página na primeira visita.
+
+---
 
 ## 19. Diagnóstico técnico
 
@@ -660,6 +696,8 @@ Os resultados permitem comparar sessões e identificar possíveis dificuldades d
 
 As medições devem ser interpretadas tendo em conta as limitações do navegador e do próprio sistema de diagnóstico.
 
+---
+
 ## 20. Experiência sem câmara
 
 Para permitir visualizar a animação sem utilizar a webcam, foi preparada uma versão com música incorporada.
@@ -690,11 +728,15 @@ A versão sem câmara constitui uma alternativa de visualização.
 
 Não substitui a demonstração da experiência real.
 
+**Nota de revisão:** a existência deste ficheiro está documentada, mas a ligação da página `projeto.html` atualmente aponta para o MP4 original sem música. A integração da versão com áudio deve ser confirmada antes da entrega.
+
+---
+
 ## 21. Demonstração da experiência
 
 O enunciado solicita uma gravação entre 20 e 50 segundos da experiência AR em funcionamento.
 
-A gravação prevista no enunciado deverá mostrar:
+A gravação prevista deverá mostrar:
 
 - A webcam do computador.
 - O planeta impresso.
@@ -705,11 +747,17 @@ A gravação prevista no enunciado deverá mostrar:
 
 A gravação real com webcam foi integrada na página do projeto, nas secções Demonstração e Processo criativo.
 
-O ficheiro mantém o nome técnico:
+O ficheiro mantém o nome:
 
 `material do processo/video da ar do espaço.mp4`
 
-A duração aproximada de 15 segundos é inferior ao intervalo de 20 a 50 segundos previsto no enunciado.
+A duração documentada é de aproximadamente 15 segundos.
+
+**Esta duração é inferior ao intervalo de 20 a 50 segundos indicado no enunciado.**
+
+Antes da entrega, deverá ser preparada ou confirmada uma gravação que cumpra esse requisito.
+
+---
 
 ## 22. Limitações e melhorias futuras
 
@@ -745,6 +793,8 @@ O peso total exato da página sem cache não foi determinado.
 
 Como melhorias futuras, considero importante aperfeiçoar a estabilidade do reconhecimento, testar diferentes webcams e continuar a otimizar o carregamento.
 
+---
+
 ## 23. Créditos e referências
 
 ### Conceção e desenvolvimento
@@ -757,10 +807,12 @@ Adobe After Effects.
 
 ### Bibliotecas
 
-**MindAR**  
+**MindAR**
+
 https://hiukim.github.io/mind-ar-js-doc/
 
-**A-Frame**  
+**A-Frame**
+
 https://aframe.io/
 
 ### Tipografia
@@ -773,21 +825,25 @@ Ficheiro utilizado:
 
 `animacao-espaco/musica/musica.mp3`
 
-Fonte:
+Fonte indicada na documentação:
 
 https://www.youtube.com/watch?v=bXeyQ7klvk4
 
 **Autor:** Aerygarden.
 
-Na descrição do vídeo original, o autor permite a utilização como música de fundo com atribuição, mas proíbe a republicação independente noutros serviços ou canais.
+Segundo as condições registadas na documentação do projeto, a descrição do vídeo original permite a utilização como música de fundo com atribuição, mas proíbe a republicação independente noutros serviços ou canais.
 
-Essa indicação não esclarece expressamente o alojamento do ficheiro MP3 em repositório público.
+Esta indicação deve ser confirmada na fonte original.
+
+A autorização não esclarece expressamente o alojamento do ficheiro MP3 num repositório público.
+
+---
 
 ## 24. Estado atual do projeto
 
 O Universo Vivo encontra-se implementado e integrado no portefólio publicado através do GitHub Pages.
 
-Estão disponíveis:
+### Componentes disponíveis
 
 - Página de apresentação do projeto.
 - Experiência AR física com webcam.
@@ -802,21 +858,22 @@ Estão disponíveis:
 - Tratamento da perda e recuperação do marcador.
 - Ecrãs de carregamento e erro.
 - Tutorial interativo de permissões da webcam.
-- Versão alternativa sem câmara.
+- Vídeo alternativo sem câmara.
 - Diagnóstico técnico por etapas.
 
-A apresentação visual pretendida foi confirmada nos testes realizados em 8 de dezembro de 2026.
+A apresentação visual pretendida foi confirmada nos testes documentados de 8 de dezembro de 2026.
 
 ### Verificações finais pendentes
 
-- Rever, se possível, a demonstração de aproximadamente 15 s para cumprir os 20–50 s do enunciado.
-- Confirmar, se necessário, as condições de alojamento público do MP3.
+- Rever a demonstração de aproximadamente 15 segundos para cumprir os 20–50 segundos do enunciado.
+- Confirmar a ligação da versão sem câmara com música incorporada.
+- Confirmar as condições de alojamento público do MP3.
 - Recolher, se possível, um diagnóstico da versão final de dez segundos.
 - Confirmar o funcionamento noutros computadores, se disponíveis.
 - Verificar todas as ligações e recursos antes da entrega académica.
 - Preparar as evidências para a apresentação oral.
 
-A experiência encontra-se funcional nos testes realizados, permanecendo as verificações finais de publicação e entrega indicadas.
+A experiência encontra-se funcional nos testes documentados, permanecendo as verificações finais de publicação e entrega indicadas.
 
 ---
 
