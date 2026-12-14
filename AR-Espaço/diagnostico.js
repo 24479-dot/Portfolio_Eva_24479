@@ -1,15 +1,10 @@
 
 /*
- * AR ESPAÇO — DIAGNÓSTICO TÉCNICO
+ * UNIVERSO VIVO — DIAGNÓSTICO TÉCNICO
  * Eva Guedelha | Produção Multimédia
  *
- * Versão com medição por etapas.
- *
- * Ativação:
- * index.html?diagnostico=1
- *
- * Este ficheiro apenas observa a experiência.
- * Não altera o MindAR, o vídeo ou a música.
+ * Ativação: index.html?diagnostico=1
+ * Monitorização independente da experiência AR.
  */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -22,12 +17,9 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    /* =====================================
-       1. CONFIGURAÇÃO
-    ===================================== */
+    // 1. CONFIGURAÇÃO
 
     const $ = id => document.getElementById(id);
-
     const agora = () => performance.now();
 
     const recursos = {
@@ -85,9 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let sessaoVideoAtiva = false;
     let cameraRegistada = false;
 
-    /* =====================================
-       2. FORMATAÇÃO
-    ===================================== */
+    // 2. FORMATAÇÃO DOS VALORES
 
     function numero(valor, casas = 2) {
         if (!Number.isFinite(valor)) {
@@ -121,9 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* =====================================
-       3. INTERFACE DO DIAGNÓSTICO
-    ===================================== */
+    // 3. INTERFACE DO DIAGNÓSTICO
 
     const estilo = document.createElement("style");
 
@@ -278,9 +266,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const campoEstado =
         $("diagnostico-espaco-estado");
 
-    /* =====================================
-       4. RECEBER MEDIÇÕES DO SCRIPT
-    ===================================== */
+    // 4. RECEBER MEDIÇÕES DO SCRIPT
 
     window.addEventListener(
         "eva-espaco-diagnostico",
@@ -336,17 +322,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     break;
 
                 case "aviso":
-                    // Um aviso não é necessariamente
-                    // um erro funcional.
                     console.warn(detalhe.mensagem);
                     break;
             }
         }
     );
 
-    /* =====================================
-       5. ERROS JAVASCRIPT
-    ===================================== */
+    // 5. ERROS JAVASCRIPT
 
     window.addEventListener("error", evento => {
         registarErro(
@@ -364,13 +346,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     );
 
-    /* =====================================
-       6. RECONHECIMENTO DO MARCADOR
-    ===================================== */
+    // 6. RECONHECIMENTO DO MARCADOR
 
     function ligarMarcador() {
-        const alvo =
-            $("alvo-espaco");
+        const alvo = $("alvo-espaco");
 
         if (!alvo || alvo === alvoLigado) {
             return;
@@ -399,9 +378,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-    /* =====================================
-       7. FPS DO NAVEGADOR
-    ===================================== */
+    // 7. FPS DO NAVEGADOR
 
     let contadorFrames = 0;
     let inicioFPS = agora();
@@ -425,9 +402,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     requestAnimationFrame(medirFPS);
 
-    /* =====================================
-       8. FPS DO VÍDEO
-    ===================================== */
+    // 8. FPS DO VÍDEO
 
     function iniciarSessaoVideo() {
         dados.sessaoAtual = {
@@ -539,8 +514,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function ligarVideo() {
-        const video =
-            $("video-espaco-ar");
+        const video = $("video-espaco-ar");
 
         if (!video || video === videoLigado) {
             return;
@@ -586,9 +560,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* =====================================
-       9. RECURSOS LOCAIS
-    ===================================== */
+    // 9. RECURSOS LOCAIS
 
     async function medirRecurso(nome, caminho) {
         try {
@@ -628,9 +600,7 @@ document.addEventListener("DOMContentLoaded", () => {
         )
     ).catch(() => {});
 
-    /* =====================================
-       10. OBSERVAR ELEMENTOS DINÂMICOS
-    ===================================== */
+    // 10. OBSERVAR ELEMENTOS DINÂMICOS
 
     const observador = setInterval(() => {
         ligarMarcador();
@@ -645,9 +615,7 @@ document.addEventListener("DOMContentLoaded", () => {
         () => clearInterval(observador)
     );
 
-    /* =====================================
-       11. TRANSFERÊNCIA OBSERVÁVEL
-    ===================================== */
+    // 11. TRANSFERÊNCIA OBSERVÁVEL
 
     function obterTransferencia() {
         const entradas =
@@ -675,9 +643,7 @@ document.addEventListener("DOMContentLoaded", () => {
         };
     }
 
-    /* =====================================
-       12. RELATÓRIO
-    ===================================== */
+    // 12. RELATÓRIO TÉCNICO
 
     function gerarRelatorio() {
         const transferencia =
@@ -845,9 +811,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ].join("\n");
     }
 
-    /* =====================================
-       13. ABRIR E FECHAR
-    ===================================== */
+    // 13. ABRIR E FECHAR RELATÓRIO
 
     function abrirRelatorio() {
         campoRelatorio.textContent =
@@ -869,10 +833,7 @@ document.addEventListener("DOMContentLoaded", () => {
         abrirRelatorio
     );
 
-    /*
-     * Proteção caso a camada da câmara
-     * se sobreponha ao botão.
-     */
+    // Proteção contra sobreposição da câmara ao botão.
 
     document.addEventListener(
         "pointerdown",
@@ -903,9 +864,7 @@ document.addEventListener("DOMContentLoaded", () => {
         fecharRelatorio
     );
 
-    /* =====================================
-       14. COPIAR RELATÓRIO
-    ===================================== */
+    // 14. COPIAR RELATÓRIO
 
     async function copiarRelatorio() {
         const texto = gerarRelatorio();
@@ -947,3 +906,4 @@ document.addEventListener("DOMContentLoaded", () => {
         copiarRelatorio
     );
 });
+

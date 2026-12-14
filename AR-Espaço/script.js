@@ -2,9 +2,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     "use strict";
 
-    /* =====================================
-       1. CONFIGURAÇÕES
-    ===================================== */
+    // 1. CONFIGURAÇÕES
 
     const CONFIG = {
         video: "./animacao-espaco/espaco animado.mp4",
@@ -41,9 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const $ = id => document.getElementById(id);
 
-    /* =====================================
-       2. ELEMENTOS HTML
-    ===================================== */
+    // 2. ELEMENTOS HTML
 
     const inicio = $("ecra-inicio");
     const carregamento = $("ecra-carregamento");
@@ -65,9 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const barraProgresso = $("barra-progresso");
     const textoCarregamento = $("texto-carregamento");
 
-    /* =====================================
-       3. ESTADO
-    ===================================== */
+    // 3. ESTADO
 
     let cena = null;
     let alvo = null;
@@ -89,9 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let botaoSom = null;
     let inicioAudio = 0;
 
-    /* =====================================
-       4. DIAGNÓSTICO
-    ===================================== */
+    // 4. DIAGNÓSTICO
 
     const metricas = {
         inicio: null,
@@ -156,9 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* =====================================
-       5. VÍDEO
-    ===================================== */
+    // 5. VÍDEO
 
     const video = document.createElement("video");
 
@@ -194,9 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.body.appendChild(video);
 
-    /* =====================================
-       6. MÚSICA
-    ===================================== */
+    // 6. MÚSICA
 
     const musica = document.createElement("audio");
 
@@ -219,9 +207,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    /* =====================================
-       7. ECRÃS
-    ===================================== */
+    // 7. ECRÃS
 
     function mostrarEcra(elementoAtivo) {
         [inicio, carregamento, erro]
@@ -282,9 +268,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* =====================================
-       8. TEMPORIZADORES
-    ===================================== */
+    // 8. TEMPORIZADORES
 
     function agendar(funcao, tempo) {
         const id = setTimeout(funcao, tempo);
@@ -299,9 +283,7 @@ document.addEventListener("DOMContentLoaded", () => {
         temporizadores = [];
     }
 
-    /* =====================================
-       9. CARREGAR BIBLIOTECAS
-    ===================================== */
+    // 9. CARREGAR BIBLIOTECAS
 
     function carregarScript(url) {
         return new Promise((resolve, reject) => {
@@ -354,9 +336,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* =====================================
-       10. PREPARAR VÍDEO
-    ===================================== */
+    // 10. PREPARAR VÍDEO
 
     function carregarVideo() {
         return new Promise((resolve, reject) => {
@@ -455,9 +435,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    /* =====================================
-       11. CENA MINDAR
-    ===================================== */
+    // 11. CENA MINDAR
 
     function criarCena() {
         if (!areaAR) {
@@ -561,9 +539,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    /* =====================================
-       12. TEXTURA E MOLDURA
-    ===================================== */
+    // 12. TEXTURA E MOLDURA
 
     function prepararTextura() {
         const THREE = AFRAME.THREE;
@@ -677,9 +653,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-    /* =====================================
-       13. PARAR REPRODUÇÃO
-    ===================================== */
+    // 13. PARAR REPRODUÇÃO
 
     function pararVideo() {
         video.pause();
@@ -719,9 +693,7 @@ document.addEventListener("DOMContentLoaded", () => {
         estado = "parado";
     }
 
-    /* =====================================
-       14. CONTROLO DO SOM
-    ===================================== */
+    // 14. CONTROLO DO SOM
 
     function mostrarBotaoSom() {
         if (!botaoSom) {
@@ -812,9 +784,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* =====================================
-       15. CONTAGEM 3, 2, 1
-    ===================================== */
+    // 15. CONTAGEM 3, 2, 1
 
     function iniciarContagem(idCiclo) {
         if (!contagem) return;
@@ -847,9 +817,7 @@ document.addEventListener("DOMContentLoaded", () => {
         agendar(avancar, 1000);
     }
 
-    /* =====================================
-       16. INICIAR ANIMAÇÃO
-    ===================================== */
+    // 16. INICIAR ANIMAÇÃO
 
     async function iniciarVideo(idCiclo) {
         if (
@@ -935,9 +903,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* =====================================
-       17. FINAL DA ANIMAÇÃO
-    ===================================== */
+    // 17. FINAL DA ANIMAÇÃO
 
     function finalizarVideo(idCiclo) {
         if (
@@ -977,9 +943,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }, CONFIG.segundosDepois * 1000);
     }
 
-    /* =====================================
-       18. RECONHECIMENTO DO PLANETA
-    ===================================== */
+    // 18. RECONHECIMENTO DO PLANETA
 
     function reconhecerMarcador() {
         marcadorVisivel = true;
@@ -1008,9 +972,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-    /* =====================================
-       19. INICIAR SEQUÊNCIA
-    ===================================== */
+    // 19. INICIAR SEQUÊNCIA
 
     function iniciarSequencia() {
         if (
@@ -1046,9 +1008,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }, CONFIG.segundosAntes * 1000);
     }
 
-    /* =====================================
-       20. ERROS
-    ===================================== */
+    // 20. ERROS
 
     function apresentarErro(falha) {
         console.error(
@@ -1079,9 +1039,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* =====================================
-       21. INICIAR EXPERIÊNCIA
-    ===================================== */
+    // 21. INICIAR EXPERIÊNCIA
 
     async function iniciarExperiencia() {
         if (iniciado) return;
@@ -1225,9 +1183,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* =====================================
-       22. BOTÕES
-    ===================================== */
+    // 22. BOTÕES
 
     if (botaoIniciar) {
         botaoIniciar.addEventListener(
@@ -1243,9 +1199,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-    /* =====================================
-       23. PREPARAÇÃO INICIAL
-    ===================================== */
+    // 23. PREPARAÇÃO INICIAL
 
     mostrarEcra(inicio);
 

@@ -1,9 +1,18 @@
 
+/* ========================================
+   UNIVERSO VIVO — AR FÍSICA
+   ESTILOS DA EXPERIÊNCIA
+======================================== */
+
+/* TIPOGRAFIA */
+
 @font-face {
     font-family: "Shrikhand";
     src: url("../Portefolio/fontes/Shrikhand-Regular.ttf") format("truetype");
     font-display: swap;
 }
+
+/* CORES E FUNDO ESPACIAL */
 
 :root {
     --marinho: #091C2D;
@@ -32,6 +41,8 @@
             #765183 100%
         );
 }
+
+/* CONFIGURAÇÕES GERAIS */
 
 * {
     margin: 0;
@@ -92,11 +103,10 @@ body {
     }
 }
 
-/* PEQUENAS ESTRELAS NO FUNDO */
+/* ESTRELAS DO FUNDO */
 
 .ecra::before {
     content: "";
-
     position: absolute;
     inset: 0;
     pointer-events: none;
@@ -118,7 +128,7 @@ body {
     opacity: 0.32;
 }
 
-/* CONTEÚDO */
+/* CONTEÚDO DOS ECRÃS */
 
 .conteudo-ecra {
     position: relative;
@@ -133,7 +143,6 @@ body {
 
     gap: 22px;
     padding: 32px 12px;
-
     text-align: center;
 }
 
@@ -202,7 +211,7 @@ body {
     }
 }
 
-/* PLANETA ABSTRATO DE FUNDO */
+/* PLANETA DECORATIVO */
 
 .planeta-decorativo {
     position: absolute;
@@ -263,7 +272,7 @@ body {
     line-height: 1.3;
 }
 
-/* BOTÃO */
+/* BOTÃO PRINCIPAL */
 
 .botao-principal {
     width: min(100%, 400px);
@@ -300,6 +309,8 @@ body {
     cursor: default;
 }
 
+/* ACESSIBILIDADE DOS BOTÕES */
+
 .botao-principal:focus-visible,
 .botao-scanner:focus-visible,
 .voltar:focus-visible,
@@ -308,7 +319,7 @@ body {
     outline-offset: 4px;
 }
 
-/* AVISO E VOLTAR */
+/* AVISO E LIGAÇÃO AO PORTEFÓLIO */
 
 .aviso {
     max-width: 420px;
@@ -329,7 +340,7 @@ body {
     color: var(--amarelo-estrela);
 }
 
-/* PROGRESSO */
+/* CÍRCULO DE PROGRESSO */
 
 .circulo-progresso {
     --valor: 0%;
@@ -366,6 +377,8 @@ body {
     font-size: 43px;
     font-weight: bold;
 }
+
+/* BARRA DE PROGRESSO */
 
 .barra-progresso {
     width: min(100%, 440px);
@@ -430,7 +443,6 @@ body {
 
     border: 1px solid rgba(175, 203, 131, 0.48);
     border-radius: 22px;
-
     background: rgba(255, 255, 255, 0.11);
 
     box-shadow:
@@ -445,11 +457,9 @@ body {
 
     display: flex;
     align-items: center;
-
     gap: 12px;
 
     padding: 19px 22px;
-
     color: #FFFFFF;
 
     font-family: Georgia, serif;
@@ -467,7 +477,6 @@ body {
 
 .ajuda-webcam-titulo::after {
     content: "+";
-
     margin-left: auto;
 
     color: var(--verde-planeta);
@@ -488,7 +497,6 @@ body {
 
 .ajuda-webcam-icone {
     flex-shrink: 0;
-
     color: var(--amarelo-estrela);
     font-size: 24px;
 }
@@ -534,7 +542,6 @@ body {
         3px solid var(--verde-planeta);
 
     border-radius: 0 12px 12px 0;
-
     background: rgba(9, 28, 45, 0.22);
 }
 
@@ -616,7 +623,7 @@ body {
     pointer-events: none;
 }
 
-/* INSTRUÇÃO INFERIOR */
+/* INSTRUÇÃO INFERIOR DA CÂMARA */
 
 .mensagem-scanner {
     position: absolute;
@@ -650,7 +657,6 @@ body {
     top: 50%;
 
     transform: translate(-50%, -50%);
-
     z-index: 25;
 
     color: #FFFFFF;
@@ -664,10 +670,6 @@ body {
 
     pointer-events: none;
     text-align: center;
-}
-
-.contagem-espaco[hidden] {
-    display: none !important;
 }
 
 /* TABLETS */
